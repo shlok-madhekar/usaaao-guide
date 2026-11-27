@@ -150,3 +150,5 @@ sup { font-size: 0.6em; vertical-align: 0.7em; line-height: 0; margin-left: 1px;
 .body blockquote p + p { margin-top: 10px; }
 .body .katex { color: var(--fg); }
 .body .katex-display { margin: 20px 0 0; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
+.body pre { margin-top: 18px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; line-height: 1.55; }
+.body pre code { font-size: inherit; }

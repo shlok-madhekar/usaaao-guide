@@ -1,0 +1,243 @@
+## Same sky, different rulers
+
+Equatorial coordinates are great for a star catalogue. They're not great for everything. If you're tracking Mars, the equator is a weird thing to measure from, because Mars doesn't care about it. If you're counting dust clouds, same story. The equator is Earth's idea, and a lot of the sky has its own ideas about what's flat.
+
+So astronomers keep a few coordinate systems around and pick the one where the question gets easy. This lesson adds two more: one built on the plane the planets live in, and one built on the plane the Milky Way lives in.
+
+By the end you should be able to:
+
+- describe how any celestial coordinate system is built, from three choices,
+- use **ecliptic latitude and longitude**, and know where the ecliptic sits against the equator,
+- use **galactic latitude and longitude**, and know the numbers that define them,
+- say which system fits which problem, and why the tilt between the planes matters.
+
+We won't convert between systems yet. That's lesson 1.4, after the spherical trig in 1.3. Here we just meet the systems and get a feel for where things sit.
+
+## The recipe for any coordinate system
+
+Every system on the sky is built from the same three choices:
+
+1. **A fundamental plane.** A great circle that plays the role of the "equator".
+2. **A pole.** This comes free: it's the point $90^\circ$ from every spot on the plane. The only thing you choose is which of the two is "north".
+3. **A zero point** on the plane, plus a direction for angles to increase.
+
+Then you measure two angles: one latitude-like (how far above or below the plane, from $-90^\circ$ to $+90^\circ$), and one longitude-like (how far around from the zero point).
+
+Here's how the four systems fit that mould:
+
+- **Horizon:** plane is your horizon, pole is your zenith, zero is the north point. Coordinates are altitude and azimuth.
+- **Equatorial:** plane is the celestial equator, pole is the NCP, zero is the vernal equinox. Coordinates are declination and right ascension.
+- **Ecliptic:** plane is the ecliptic, pole is the ecliptic pole, zero is the vernal equinox. Coordinates are ecliptic latitude $\beta$ and longitude $\lambda$.
+- **Galactic:** plane is the Milky Way's mid-plane, pole is the north galactic pole, zero is the direction of the galactic centre. Coordinates are galactic latitude $b$ and longitude $l$.
+
+Notice that the equatorial and ecliptic systems share the same zero point. That's a bigger deal than it looks, and it's why converting between them will turn out to be easy.
+
+And here's what each one is stuck to, which is really the answer to "when do I use this one":
+
+- Horizon is stuck to **you**, so it changes every minute.
+- Equatorial is stuck to **Earth's spin axis**, so it's fixed against the stars (apart from slow drift).
+- Ecliptic is stuck to **Earth's orbit**, so it's the natural frame for the Solar System.
+- Galactic is stuck to **the Milky Way**, so it's the natural frame for anything bigger than a few hundred parsecs.
+
+## The ecliptic system
+
+Over a year the Sun seems to crawl once around the sky along a great circle. That circle is the **ecliptic**. It's also Earth's orbital plane projected onto the sky: seen from Earth, the Sun always sits in that plane.
+
+The ecliptic isn't the same as the celestial equator. Earth's axis is tilted, so the two circles are tilted against each other by the **obliquity** $\varepsilon \approx 23.44^\circ$. They cross at two points, the equinoxes. The vernal equinox is the zero of both RA and ecliptic longitude.
+
+{/* FIGURE: celestial sphere with the equator and the ecliptic drawn as two great circles tilted by epsilon, crossing at the vernal and autumnal equinoxes. Mark the solstice points and the two poles (NCP and K). */}
+
+Two coordinates:
+
+- **Ecliptic latitude** $\beta$ runs from $-90^\circ$ to $+90^\circ$, measured north (positive) or south of the ecliptic.
+- **Ecliptic longitude** $\lambda$ runs from $0^\circ$ to $360^\circ$, measured **eastward** along the ecliptic from the vernal equinox.
+
+### Where the ecliptic pole is
+
+The ecliptic is tilted by $\varepsilon$ from the equator, so its pole $K$ is tilted by $\varepsilon$ away from the NCP. Which way? Take the June solstice point, which is on the ecliptic at $(\alpha, \delta) = (6^{\mathrm h}, +\varepsilon)$. The pole has to be $90^\circ$ from it. Go straight up over the celestial pole from there and down the opposite hour circle, and you arrive at
+
+$$
+K:\ (\alpha, \delta) = (18^{\mathrm h},\ 90^\circ - \varepsilon) = (18^{\mathrm h},\ +66.56^\circ).
+$$
+
+Quick check: its distance from the NCP is $\varepsilon$, and its distance from the June solstice point is $(90^\circ - \varepsilon) + \varepsilon = 90^\circ$. ✓ (It sits in Draco. The south ecliptic pole is in Dorado.)
+
+### The four special points
+
+The Sun passes four places on the ecliptic that you should know in both languages:
+
+- $\lambda = 0^\circ$: the March (vernal) equinox, at $\alpha = 0^{\mathrm h}$, $\delta = 0^\circ$.
+- $\lambda = 90^\circ$: the June solstice, at $\alpha = 6^{\mathrm h}$, $\delta = +\varepsilon$.
+- $\lambda = 180^\circ$: the September (autumnal) equinox, at $\alpha = 12^{\mathrm h}$, $\delta = 0^\circ$.
+- $\lambda = 270^\circ$: the December solstice, at $\alpha = 18^{\mathrm h}$, $\delta = -\varepsilon$.
+
+### The Sun on the ecliptic
+
+The Sun is on the ecliptic by definition, so its ecliptic latitude is $\beta_\odot = 0$ always. Its longitude goes round at roughly a constant rate, about $360^\circ/365.242 \approx 0.9856^\circ$ per day. So if $n$ is the number of days since the March equinox,
+
+$$
+\lambda_\odot \approx \frac{360^\circ\, n}{365.242}.
+$$
+
+That's good to a couple of degrees. It's not exact, because Earth's orbit is slightly elliptical and the Sun's apparent speed changes a bit through the year. (Lesson 1.7 sorts that out.)
+
+In lesson 1.3 you'll see that this single longitude fixes the Sun's declination through $\sin\delta_\odot = \sin\varepsilon\,\sin\lambda_\odot$. That swing from $-\varepsilon$ to $+\varepsilon$ and back is the whole reason for the seasons.
+
+### Why planet watchers love it
+
+The planets all orbit in nearly the same plane as Earth does, so from here they never wander far from the ecliptic. Their orbital inclinations to it are tiny:
+
+- Mercury $7.0^\circ$, Venus $3.4^\circ$, Mars $1.85^\circ$, Jupiter $1.3^\circ$,
+- Saturn $2.5^\circ$, Uranus $0.8^\circ$, Neptune $1.8^\circ$, and the Moon $5.1^\circ$.
+
+So a planet's $\beta$ is just a small wobble, and $\lambda$ tells you where it is along its path. That's also why the zodiac constellations form a band around the sky, and why the Moon keeps passing in front of Regulus (which has $\beta \approx +0.46^\circ$). Fun side fact: the ecliptic actually clips a corner of Ophiuchus, and the Sun spends about 18 days a year there. It just isn't in the traditional zodiac list.
+
+One more subtlety. The **geocentric** ecliptic system is centred on Earth, and the **heliocentric** one is centred on the Sun. For stars it doesn't matter. For planets it does, and the two are related simply: Earth's heliocentric longitude is $\lambda_\odot + 180^\circ$, because seen from the Sun, Earth is on the opposite side of the sky from where the Sun appears seen from Earth.
+
+### Obliquity, precession and the word "epoch"
+
+The obliquity isn't constant. It's slowly shrinking, by about $47''$ per century:
+
+$$
+\varepsilon \approx 23.4393^\circ - 0.0130^\circ\, T ,
+$$
+
+where $T$ is the number of Julian centuries since J2000.0. For quick estimates we'll use $23.44^\circ$.
+
+The bigger deal is precession. Earth's axis wobbles like a spinning top, tracing a cone around the ecliptic pole once every $\approx 25\,800$ years, and the vernal equinox slides westward along the ecliptic at about $50.3''$ per year. For a fixed star, that means:
+
+- its ecliptic longitude $\lambda$ increases by about $50.3''$ per year,
+- its ecliptic latitude $\beta$ doesn't change (the ecliptic itself barely moves),
+- both its $\alpha$ and its $\delta$ change, because the equator and the equinox both moved.
+
+That's why catalogues quote coordinates for an **epoch**, and the modern default is J2000.0. Lesson 1.7 does the details.
+
+## The galactic system
+
+Now step outside the Solar System. If you care about where things sit relative to the Milky Way (dust, young stars, globular clusters, hydrogen gas), the Milky Way itself is the natural frame. From inside the disk, it looks like a milky band running all the way round the sky, which is a great circle. Make that circle the fundamental plane.
+
+- **Galactic latitude** $b$: north (positive) or south of the galactic plane, from $-90^\circ$ to $+90^\circ$. Positive $b$ points to the **north galactic pole (NGP)**, which is in Coma Berenices.
+- **Galactic longitude** $l$: the angle around the pole, measured from the direction of the **galactic centre** and increasing in the same eastward sense as right ascension, from $0^\circ$ to $360^\circ$.
+
+Some landmarks to hang on to:
+
+- $l = 0^\circ$ is the galactic centre, in Sagittarius.
+- $l = 90^\circ$ points toward Cygnus, the direction the Sun is carried by galactic rotation.
+- $l = 180^\circ$ is the anticentre, in Auriga.
+- $l = 270^\circ$ is the direction the Sun came from, in the southern sky near Vela.
+
+### The numbers that define it
+
+The galactic system is nailed down by three numbers, which fix how it's oriented against the equatorial system. In the modern (J2000) frame:
+
+$$
+\alpha_{\mathrm{NGP}} = 12^{\mathrm h}51^{\mathrm m}26.28^{\mathrm s} = 192.8595^\circ, \quad \delta_{\mathrm{NGP}} = +27^\circ 07' 41.7'' = +27.1283^\circ,
+$$
+
+$$
+l_{\mathrm{NCP}} = 122.9319^\circ \quad \text{(the galactic longitude of the north celestial pole).}
+$$
+
+Everything else follows from those. For example:
+
+- The galactic plane is tilted $90^\circ - \delta_{\mathrm{NGP}} = 62.87^\circ$ against the celestial equator. That's just the angular distance from the NCP to the NGP.
+- The galactic centre (where $l = b = 0$) is at $(\alpha, \delta) = (17^{\mathrm h}45^{\mathrm m}37^{\mathrm s}, -28^\circ 56')$. The radio source Sgr A\*, which marks the actual black hole, is about $0.07^\circ$ away, close enough that you can treat them as the same spot.
+- The galactic plane crosses the celestial equator at $\alpha = 18^{\mathrm h}51^{\mathrm m}$ (going north, the ascending node, which has $l = 32.93^\circ$) and at $\alpha = 6^{\mathrm h}51^{\mathrm m}$ (going south).
+- The NCP in galactic coordinates is $(l, b) = (122.93^\circ, +27.13^\circ)$. That's by construction: the NCP's latitude above the galactic plane equals the NGP's declination.
+
+### Three planes at once
+
+{/* FIGURE: the three fundamental planes on the celestial sphere seen from a direction in the galactic plane, so the Milky Way is edge-on. Celestial equator, ecliptic (tilted 23.44 degrees), galactic plane (tilted 62.87 degrees to the equator). Mark NCP, K, NGP, galactic centre, vernal equinox and the ascending node. */}
+
+The angle between two planes is the angle between their poles. Between the ecliptic and the galactic plane it works out to about $60.2^\circ$, and the north ecliptic pole $K$ sits at $(l, b) = (96.4^\circ, +29.8^\circ)$. That tilt matters: the planets and the Moon move along the ecliptic, which crosses the Milky Way at about $60^\circ$ at two opposite spots. One is near the direction of the galactic centre (the Sun passes it every December) and the other is near the anticentre, on the Taurus and Gemini side.
+
+### Why bother with galactic latitude?
+
+Dust in the disk dims background light. Model the dusty disk as a thin, flat slab, and looking at galactic latitude $b$ sends your line of sight through a path length proportional to $1/\sin|b|$. So the extinction goes as
+
+$$
+A(b) \approx \frac{A_\perp}{\sin|b|} ,
+$$
+
+where $A_\perp$ is the extinction straight out of the disk. In galactic coordinates this is a one-variable statement. In equatorial coordinates the disk is a tilted, wavy curve across the sky and the same statement is a mess. (The slab model falls apart really close to the plane, below $|b| \sim 10^\circ$, where the geometry stops being a slab.) We'll come back to extinction properly in lesson 3.7.
+
+## Worked examples
+
+### Example 1: where is the ecliptic pole overhead?
+
+**Problem.** At what latitude does the north ecliptic pole pass through the zenith?
+
+**Solution.** From lesson 1.1, the zenith has declination equal to your latitude. The pole $K$ has $\delta = 90^\circ - \varepsilon = 66.56^\circ$. So it passes straight overhead at $\varphi = 66.56^\circ\,\mathrm N$. That's the Arctic Circle, which is no coincidence: the polar circles sit at $90^\circ - \varepsilon$ because that's where the Sun can just stay up all day.
+
+### Example 2: the Sun on 1 May
+
+**Problem.** Estimate the Sun's ecliptic longitude on 1 May, and then its declination.
+
+**Solution.** From 20 March to 1 May is $11 + 30 + 1 = 42$ days, so
+
+$$
+\lambda_\odot \approx \frac{360^\circ\times 42}{365.242} = 41.4^\circ .
+$$
+
+For the declination, use $\sin\delta_\odot = \sin\varepsilon\sin\lambda_\odot = 0.3978\times 0.6613 = 0.2631$, which gives $\delta_\odot \approx +15^\circ$. The Sun really is at about $+15^\circ$ on 1 May, so the quick estimate does the job.
+
+### Example 3: the galactic centre from latitude $40^\circ$ N
+
+**Problem.** The galactic centre has $\delta = -28.94^\circ$. How high does it get at $\varphi = 40^\circ\,\mathrm N$? From which northern latitudes is it never visible, and where does it pass through the zenith?
+
+**Solution.** Use lesson 1.1's culmination formula:
+
+$$
+h_{\text{upper}} = 90^\circ - |\varphi - \delta| = 90^\circ - |40^\circ + 28.94^\circ| = 21.06^\circ .
+$$
+
+So it only scrapes up to about $21^\circ$. It never rises when $h_{\text{upper}} \lt 0$, which means $\varphi \gt 90^\circ - 28.94^\circ = 61.06^\circ\,\mathrm N$. And it passes through the zenith when $\varphi = \delta = 28.94^\circ\,\mathrm S$. That's why the galactic centre is such a southern-hemisphere show.
+
+### Example 4: dust at different latitudes
+
+**Problem.** The extinction straight out of the disk is $A_\perp = 0.1$ mag. Use the slab model to estimate the extinction toward $b = 30^\circ$ and $b = 10^\circ$.
+
+**Solution.** At $b = 30^\circ$, $\sin b = 0.5$, so $A = 0.1/0.5 = 0.2$ mag. At $b = 10^\circ$, $\sin b = 0.1736$, so $A = 0.58$ mag. Going from $30^\circ$ to $10^\circ$ nearly triples the dust. Just remember the slab model gets unreliable below about $10^\circ$.
+
+## Common mistakes
+
+- **Mixing up declination and ecliptic latitude.** They're different angles from different planes. A star can be at $\delta = +20^\circ$ and $\beta = -3^\circ$ at the same time.
+- **Confusing the poles.** The north celestial pole, the north ecliptic pole and the north galactic pole are three different points.
+- **Measuring galactic longitude from the vernal equinox.** It's measured from the galactic centre.
+- **Forgetting the epoch.** Ecliptic longitudes of fixed stars drift about $50''$ per year. If a problem gives you J2000 coordinates and asks about today, account for that.
+- **Using $\varepsilon = 23.5^\circ$ when four digits matter.** For quick estimates it's fine. For anything precise use $23.44^\circ$.
+
+## Practice problems
+
+1. Find the Sun's ecliptic longitude 200 days after the March equinox. Is that before or after the September equinox?
+2. Use the idea from Example 1 to find the latitude where the north **galactic** pole passes through the zenith, given $\delta_{\mathrm{NGP}} = +27.13^\circ$.
+3. For which northern latitudes is the north galactic pole circumpolar?
+4. For an observer at $\varphi = 52^\circ\,\mathrm N$, find the maximum altitude of the galactic centre ($\delta = -28.94^\circ$). At what latitude does it pass through the zenith?
+5. With $A_\perp = 0.1$ mag, estimate the extinction toward $b = 20^\circ$ and $b = 60^\circ$ using the slab model.
+6. The Moon's orbit is inclined $5.1^\circ$ to the ecliptic, so (seen from Earth's centre) its ecliptic latitude never exceeds about $5.1^\circ$, and the observer's own parallax adds up to about $1^\circ$ more. Regulus has $\beta \approx +0.46^\circ$, Spica $\beta \approx -2.05^\circ$ and Pollux $\beta \approx +6.68^\circ$. Which of the three can the Moon pass in front of?
+7. When the Sun's ecliptic longitude is $100^\circ$, what is Earth's heliocentric ecliptic longitude?
+8. The equatorial and ecliptic systems can be converted with one rotation of the axes, but the equatorial-to-galactic conversion takes three. Using the "three choices" recipe, explain why.
+
+{/* TODO: link past USAAAO / IOAA problems on coordinate systems from the Problems page here. */}
+
+## Answers
+
+1. $\lambda_\odot \approx 360^\circ\times 200/365.242 = 197.1^\circ$. That's after the September equinox ($\lambda = 180^\circ$).
+2. The zenith has $\delta = \varphi$, so $\varphi = +27.13^\circ\,\mathrm N$.
+3. Circumpolar needs $\delta \gt 90^\circ - \varphi$, so $\varphi \gt 90^\circ - 27.13^\circ = 62.87^\circ\,\mathrm N$. Notice that's the same number as the tilt between the galactic plane and the celestial equator.
+4. $h_{\max} = 90^\circ - |52^\circ + 28.94^\circ| = 9.06^\circ$, barely above the horizon. It passes through the zenith at $\varphi = 28.94^\circ\,\mathrm S$.
+5. At $b = 20^\circ$: $0.1/\sin 20^\circ = 0.29$ mag. At $b = 60^\circ$: $0.1/\sin 60^\circ = 0.12$ mag.
+6. Regulus and Spica, both well inside the Moon's reach. Pollux at $6.68^\circ$ is out of reach even with parallax, so the Moon never occults it.
+7. $100^\circ + 180^\circ = 280^\circ$.
+8. The equatorial and ecliptic systems share a zero point (the vernal equinox), so their axes share the line through it, and only the pole needs tilting, by $\varepsilon$: one rotation. The galactic system shares neither the pole nor the zero point with the equatorial system, so you need three: one to line the axes up with the galactic plane's ascending node, one to tilt the plane, and one to move the zero point to the galactic centre.
+
+## Summary
+
+- Every coordinate system is a plane, a pole and a zero point. Pick the system where your problem is easy.
+- **Ecliptic** $(\lambda, \beta)$: plane of Earth's orbit, tilted $\varepsilon \approx 23.44^\circ$ to the equator, zero at the vernal equinox. The north ecliptic pole is at $(18^{\mathrm h}, +66.56^\circ)$. Great for the Sun, Moon and planets.
+- The Sun has $\beta = 0$ and $\lambda_\odot \approx 360^\circ n/365.242$.
+- **Galactic** $(l, b)$: plane of the Milky Way, zero at the galactic centre. The NGP is at $(12^{\mathrm h}51^{\mathrm m}, +27.13^\circ)$, the plane is tilted $62.87^\circ$ to the equator, and the ecliptic is tilted $60.2^\circ$ to the galactic plane.
+- Precession changes $\lambda$ of fixed stars by about $50''$ per year, which is why catalogues quote an epoch.
+- Dust follows the slab law $A(b) \approx A_\perp/\sin|b|$ away from the plane.
+
+**Next:** lesson 1.3 brings in spherical trigonometry and the astronomical triangle, and lesson 1.4 uses it all to convert between these systems.

@@ -1,0 +1,310 @@
+## One direction, many sets of numbers
+
+A direction in space doesn't care what coordinate system you use. Vega is where Vega is. What changes is the pair of numbers you attach to it, and that depends on which ruler you laid down: the equator, the ecliptic, the Milky Way, your own horizon.
+
+So converting between systems is really just this: same arrow, different axes. The cleanest way to do it is to stop thinking in angles for a minute, turn the direction into an actual arrow with three components, and rotate the axes. After that, any system is one, two or three rotations away from any other.
+
+By the end of this lesson you should be able to:
+
+- turn a pair of coordinates into a unit vector, and back, without getting the quadrant wrong,
+- convert between equatorial and ecliptic coordinates with one rotation,
+- convert between equatorial and galactic coordinates with the standard matrix,
+- find where any object is in your sky (altitude and azimuth) at a given time and place, and run the process backwards,
+- check any conversion quickly so you catch mistakes.
+
+You can do all of this by hand with the formulas from lesson 1.3. The vector version is the same maths packaged so it's harder to mess up and easy to chain together.
+
+## Directions as arrows
+
+Pick a system with a latitude-like angle $\phi'$ and a longitude-like angle $\ell$ (declination and RA, or altitude and azimuth, or whatever). The unit vector pointing that way is
+
+$$
+\hat r = \begin{pmatrix} \cos\phi'\cos\ell \\ \cos\phi'\sin\ell \\ \sin\phi' \end{pmatrix}.
+$$
+
+The $z$-axis is the pole of the system, and the $x$-axis points at the zero of longitude. For equatorial coordinates, that gives $\hat r = (\cos\delta\cos\alpha,\ \cos\delta\sin\alpha,\ \sin\delta)$.
+
+Going back is the part where people slip:
+
+$$
+\phi' = \arcsin(z), \qquad \ell = \operatorname{atan2}(y, x).
+$$
+
+Use $\arcsin$ for the latitude-like angle, because that one is always between $-90^\circ$ and $+90^\circ$, so there's no ambiguity. Use $\operatorname{atan2}(y, x)$ for the longitude-like angle, with $y$ first, so the quadrant comes out right. Add $360^\circ$ if you get a negative number. (This is the same trap from lesson 1.3: a bare $\arctan(y/x)$ can't tell the second quadrant from the fourth.)
+
+Why bother with vectors? Because **rotating axes doesn't change lengths or angles between arrows**. So $x^2 + y^2 + z^2$ stays equal to $1$, and the dot product of two unit vectors, which is the cosine of the angle between them, comes out the same in every system.
+
+## Rotating the axes
+
+We need two basic moves. $R_x(\theta)$ means: spin the axes by $\theta$ about the $x$-axis, then give the new coordinates of the same arrow. $R_z(\theta)$ does the same about $z$:
+
+$$
+R_x(\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & \sin\theta \\ 0 & -\sin\theta & \cos\theta \end{pmatrix}, \qquad
+R_z(\theta) = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ -\sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
+Undoing a rotation is just rotating the other way: $R(-\theta)$ is the transpose of $R(\theta)$, and also its inverse. So you only ever need to remember one direction.
+
+## Equatorial and ecliptic: one rotation
+
+The equatorial and ecliptic systems share the same zero point, the vernal equinox. That means they share the $x$-axis, and the only difference is that the pole is tilted by the obliquity $\varepsilon$. One rotation about $x$ does it:
+
+$$
+\hat r_{\text{ecl}} = R_x(\varepsilon)\,\hat r_{\text{eq}}, \qquad \hat r_{\text{eq}} = R_x(-\varepsilon)\,\hat r_{\text{ecl}} .
+$$
+
+Multiply it out and you get the formulas written in angles. Equatorial to ecliptic:
+
+$$
+\begin{aligned}
+\cos\beta\cos\lambda &= \cos\delta\cos\alpha,\\
+\cos\beta\sin\lambda &= \sin\delta\sin\varepsilon + \cos\delta\cos\varepsilon\sin\alpha,\\
+\sin\beta &= \sin\delta\cos\varepsilon - \cos\delta\sin\varepsilon\sin\alpha .
+\end{aligned}
+$$
+
+And ecliptic to equatorial:
+
+$$
+\begin{aligned}
+\cos\delta\cos\alpha &= \cos\beta\cos\lambda,\\
+\cos\delta\sin\alpha &= \cos\varepsilon\cos\beta\sin\lambda - \sin\varepsilon\sin\beta,\\
+\sin\delta &= \cos\varepsilon\sin\beta + \sin\varepsilon\cos\beta\sin\lambda .
+\end{aligned}
+$$
+
+In both, the last line gives the latitude-like angle cleanly, and the first two together give the longitude-like angle through $\operatorname{atan2}$.
+
+**Quick sanity check.** Put in the June solstice point, $\alpha = 90^\circ$, $\delta = +\varepsilon$. The first set gives $\cos\beta\cos\lambda = 0$, $\cos\beta\sin\lambda = \sin^2\varepsilon + \cos^2\varepsilon = 1$, and $\sin\beta = 0$. So $\lambda = 90^\circ$, $\beta = 0$, which is exactly the June solstice on the ecliptic. ✓
+
+## Equatorial and galactic: three rotations
+
+The galactic system shares nothing with the equatorial one, neither the pole nor the zero point, so you need three rotations. Here's the physical story, starting from the equatorial axes:
+
+1. Spin about $z$ by $\alpha_{\mathrm{NGP}} + 90^\circ$, so the $x$-axis points at the ascending node of the galactic plane.
+2. Tilt about the new $x$-axis by $90^\circ - \delta_{\mathrm{NGP}}$, so the equatorial plane lies down onto the galactic plane.
+3. Spin about the new $z$-axis (now the galactic pole) by $90^\circ - l_{\mathrm{NCP}}$, so the $x$-axis points at the galactic centre instead of the node.
+
+As one matrix expression:
+
+$$
+\hat r_{\text{gal}} = R_z(90^\circ - l_{\mathrm{NCP}})\,R_x(90^\circ - \delta_{\mathrm{NGP}})\,R_z(\alpha_{\mathrm{NGP}} + 90^\circ)\ \hat r_{\text{eq}} = T\,\hat r_{\text{eq}} .
+$$
+
+Put in the J2000 numbers from lesson 1.2 ($\alpha_{\mathrm{NGP}} = 192.8595^\circ$, $\delta_{\mathrm{NGP}} = 27.1283^\circ$, $l_{\mathrm{NCP}} = 122.9319^\circ$) and you get one fixed matrix:
+
+$$
+T = \begin{pmatrix} -0.0549 & -0.8734 & -0.4838 \\ +0.4941 & -0.4448 & +0.7470 \\ -0.8677 & -0.1981 & +0.4560 \end{pmatrix}, \qquad \hat r_{\text{eq}} = T^{\mathsf T}\,\hat r_{\text{gal}} .
+$$
+
+The rows of $T$ mean something nice: they're the new axes written in the old coordinates. The third row, $(-0.8677, -0.1981, 0.4560)$, is the unit vector toward the north galactic pole, $(\cos\delta_{\mathrm{NGP}}\cos\alpha_{\mathrm{NGP}},\ \cos\delta_{\mathrm{NGP}}\sin\alpha_{\mathrm{NGP}},\ \sin\delta_{\mathrm{NGP}})$. The first row points at the galactic centre. That makes sense: $\sin b$ is how far along the galactic pole you are.
+
+**The hand-calculation version.** If matrices aren't your thing, the same conversion drops out of the triangle formed by the NCP, the NGP and your object. With the side between the NCP and NGP equal to $90^\circ - \delta_{\mathrm{NGP}}$:
+
+$$
+\begin{aligned}
+\sin b &= \sin\delta\sin\delta_{\mathrm{NGP}} + \cos\delta\cos\delta_{\mathrm{NGP}}\cos(\alpha - \alpha_{\mathrm{NGP}}),\\
+\cos b\,\sin(l_{\mathrm{NCP}} - l) &= \cos\delta\,\sin(\alpha - \alpha_{\mathrm{NGP}}),\\
+\cos b\,\cos(l_{\mathrm{NCP}} - l) &= \sin\delta\cos\delta_{\mathrm{NGP}} - \cos\delta\sin\delta_{\mathrm{NGP}}\cos(\alpha - \alpha_{\mathrm{NGP}}).
+\end{aligned}
+$$
+
+Solve the first for $b$, then feed the second and third into $\operatorname{atan2}$ to get $l_{\mathrm{NCP}} - l$, and subtract from $l_{\mathrm{NCP}}$.
+
+## From the sky to your sky
+
+So far the conversions were between systems that are glued to the stars. The last one is the one you use at the telescope: given where an object is in the equatorial system, where is it in *your* sky right now?
+
+You already have the ingredients from lessons 1.1 and 1.3. Here's the recipe.
+
+**Step 1: get the hour angle.** You need $H = \mathrm{LST} - \alpha$. (Getting LST from a clock is lesson 1.7. For now, LST is given.)
+
+**Step 2: write the object as an arrow in the hour-angle frame.** In this frame the $x$-axis points at the spot where the celestial equator crosses your meridian, the $y$-axis points west, and the $z$-axis points at the NCP. Longitude is $H$ and latitude is $\delta$:
+
+$$
+\hat r_H = \begin{pmatrix} \cos\delta\cos H \\ \cos\delta\sin H \\ \sin\delta \end{pmatrix}.
+$$
+
+**Step 3: tilt it into the horizon frame.** In the horizon frame $x$ points at the south point, $y$ points west, and $z$ points at the zenith. The pole is at altitude $\varphi$, so one rotation about the $y$-axis does it:
+
+$$
+\begin{pmatrix} x_h \\ y_h \\ z_h \end{pmatrix} = \begin{pmatrix} \sin\varphi & 0 & -\cos\varphi \\ 0 & 1 & 0 \\ \cos\varphi & 0 & \sin\varphi \end{pmatrix}\hat r_H .
+$$
+
+**Step 4: read off the angles.** The altitude is $h = \arcsin z_h$. Azimuth is measured from north through east, and the horizon frame's axes point south and west, so both horizontal components get a flipped sign:
+
+$$
+h = \arcsin(z_h), \qquad A = \operatorname{atan2}(-y_h,\ -x_h)\ \ (\text{add } 360^\circ \text{ if negative}).
+$$
+
+If you expand this, it's exactly the three equations from lesson 1.3. For instance, $z_h = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H$ is the altitude formula. Same maths, but now it's one matrix multiplication that you can chain with the others.
+
+**Going backwards.** Given $h$ and $A$ at a known place and time, rebuild the horizon-frame arrow, undo the tilt with the transpose, and read off the hour angle:
+
+$$
+\begin{pmatrix} x_h \\ y_h \\ z_h \end{pmatrix} = \begin{pmatrix} -\cos h\cos A \\ -\cos h\sin A \\ \sin h \end{pmatrix}, \qquad
+\hat r_H = \begin{pmatrix} \sin\varphi & 0 & \cos\varphi \\ 0 & 1 & 0 \\ -\cos\varphi & 0 & \sin\varphi \end{pmatrix}\begin{pmatrix} x_h \\ y_h \\ z_h \end{pmatrix}.
+$$
+
+Then $\delta = \arcsin(z_H)$, $H = \operatorname{atan2}(y_H, x_H)$, and $\alpha = \mathrm{LST} - H$.
+
+Because it's all matrices, you can go from horizon straight to galactic by multiplying: horizon $\to$ hour-angle frame $\to$ equatorial (add LST) $\to$ galactic via $T$. Each step is one multiplication.
+
+## Checking your work
+
+A few cheap checks catch most mistakes:
+
+- **Length.** $x^2 + y^2 + z^2$ should be $1$. If you get $1.07$, something went wrong, usually degrees and hours getting mixed.
+- **Known points.** Convert the galactic centre and you should get $(l, b) = (0^\circ, 0^\circ)$. Convert the NCP and you should get $(l, b) = (122.93^\circ, +27.13^\circ)$. For the horizon conversion, an object on your meridian ($H = 0$) should come out at azimuth $0^\circ$ or $180^\circ$.
+- **Round trip.** Convert forwards, then backwards. You should land where you started.
+- **Separation.** The angle between two objects is the same in every system. Work it out in two systems and compare.
+
+## A little code (optional)
+
+You don't need this for the exam, but it's the quickest way to check hand calculations at home. It's only a few lines:
+
+```python
+import numpy as np
+
+def to_vec(lon, lat):                      # degrees in
+    lon, lat = np.radians([lon, lat])
+    return np.array([np.cos(lat)*np.cos(lon), np.cos(lat)*np.sin(lon), np.sin(lat)])
+
+def to_angles(v):                          # degrees out
+    lat = np.degrees(np.arcsin(v[2]))
+    lon = np.degrees(np.arctan2(v[1], v[0])) % 360
+    return lon, lat
+
+def Rx(t):
+    t = np.radians(t); c, s = np.cos(t), np.sin(t)
+    return np.array([[1, 0, 0], [0, c, s], [0, -s, c]])
+
+def Rz(t):
+    t = np.radians(t); c, s = np.cos(t), np.sin(t)
+    return np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
+
+eps = 23.4393
+T = Rz(90 - 122.9319) @ Rx(90 - 27.1283) @ Rz(192.8595 + 90)
+
+print(to_angles(Rx(eps) @ to_vec(68.98, 16.51)))   # equatorial -> ecliptic
+print(to_angles(T @ to_vec(310.358, 45.2803)))     # equatorial -> galactic
+```
+
+Feed it the RA in degrees, not hours.
+
+## Worked examples
+
+### Example 1: equatorial to ecliptic
+
+**Problem.** Aldebaran has $\alpha = 68.98^\circ$ ($4^{\mathrm h}35^{\mathrm m}55^{\mathrm s}$) and $\delta = +16.51^\circ$. Find its ecliptic coordinates, with $\varepsilon = 23.44^\circ$.
+
+**Solution.** Build the arrow:
+
+$$
+\hat r_{\text{eq}} = (\cos\delta\cos\alpha,\ \cos\delta\sin\alpha,\ \sin\delta) = (0.3439,\ 0.8950,\ 0.2842).
+$$
+
+Now apply $R_x(\varepsilon)$, which keeps $x$ and mixes $y$ and $z$ (with $\cos\varepsilon = 0.9175$, $\sin\varepsilon = 0.3978$):
+
+$$
+x' = 0.3439, \quad y' = 0.9175\times 0.8950 + 0.3978\times 0.2842 = 0.9341, \quad z' = -0.3978\times 0.8950 + 0.9175\times 0.2842 = -0.0953 .
+$$
+
+So $\beta = \arcsin(-0.0953) = -5.47^\circ$ and $\lambda = \operatorname{atan2}(0.9341,\ 0.3439) = 69.8^\circ$.
+
+Aldebaran sits $5.5^\circ$ south of the ecliptic. Its ecliptic longitude ($69.8^\circ$) is close to its RA ($68.98^\circ$), which is what you'd expect: for objects near the ecliptic, the two only differ by a couple of degrees at most.
+
+### Example 2: equatorial to galactic
+
+**Problem.** Deneb has $\alpha = 310.36^\circ$ ($20^{\mathrm h}41^{\mathrm m}26^{\mathrm s}$) and $\delta = +45.28^\circ$. Where is it in galactic coordinates?
+
+**Solution.** The arrow is $\hat r_{\text{eq}} = (0.4556,\ -0.5362,\ 0.7106)$. Multiply by $T$ row by row:
+
+$$
+\hat r_{\text{gal}} = T\hat r_{\text{eq}} = (0.0995,\ 0.9944,\ 0.0349).
+$$
+
+Then $b = \arcsin(0.0349) = +2.00^\circ$ and $l = \operatorname{atan2}(0.9944,\ 0.0995) = 84.28^\circ$.
+
+Deneb has $b$ of only $2^\circ$, so it sits right in the Milky Way. You can see it for yourself: it's one of the stars in the middle of the summer Milky Way, in Cygnus, which fits $l \approx 90^\circ$ being the direction toward Cygnus from lesson 1.2.
+
+### Example 3: where is Vega right now?
+
+**Problem.** Vega has $\alpha = 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s}$ and $\delta = +38^\circ 47'$. For an observer at $\varphi = 40^\circ\,\mathrm N$ with $\mathrm{LST} = 20^{\mathrm h}00^{\mathrm m}$, find its altitude and azimuth.
+
+**Solution.** The hour angle is $H = 20^{\mathrm h}00^{\mathrm m} - 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s} = 1^{\mathrm h}23^{\mathrm m}04^{\mathrm s} = 20.77^\circ$, so Vega is just past the meridian. The hour-angle-frame arrow is
+
+$$
+\hat r_H = (\cos\delta\cos H,\ \cos\delta\sin H,\ \sin\delta) = (0.7289,\ 0.2764,\ 0.6264).
+$$
+
+Tilt with $\varphi = 40^\circ$ ($\sin\varphi = 0.6428$, $\cos\varphi = 0.7660$):
+
+$$
+x_h = 0.6428\times 0.7289 - 0.7660\times 0.6264 = -0.0113,
+$$
+
+$$
+y_h = 0.2764, \qquad z_h = 0.7660\times 0.7289 + 0.6428\times 0.6264 = 0.9610 .
+$$
+
+So $h = \arcsin(0.9610) = 73.9^\circ$ and $A = \operatorname{atan2}(-0.2764,\ +0.0113) = -87.7^\circ \to 272.3^\circ$.
+
+Vega is $74^\circ$ up, almost due west. Does it make sense? A positive hour angle means west of the meridian, and Vega is a near-zenith star at this latitude (lesson 1.1, Example 1), so being high and just past the meridian fits.
+
+### Example 4: going backwards, from a photo to coordinates
+
+**Problem.** An observer at $\varphi = 30^\circ\,\mathrm S$ with $\mathrm{LST} = 10^{\mathrm h}00^{\mathrm m}$ spots something at $h = 45^\circ$ and $A = 270^\circ$ (due west). What are its equatorial coordinates?
+
+**Solution.** Build the horizon-frame arrow: $x_h = -\cos 45^\circ\cos 270^\circ = 0$, $y_h = -\cos 45^\circ\sin 270^\circ = +0.7071$, and $z_h = \sin 45^\circ = 0.7071$. For the southern observer, $\sin\varphi = -0.5$ and $\cos\varphi = 0.8660$. Undo the tilt:
+
+$$
+x_H = 0 + 0.7071\times 0.8660 = 0.6124, \quad y_H = 0.7071, \quad z_H = 0 + 0.7071\times(-0.5) = -0.3536 .
+$$
+
+So $\delta = \arcsin(-0.3536) = -20.7^\circ$ and $H = \operatorname{atan2}(0.7071,\ 0.6124) = 49.1^\circ = 3^{\mathrm h}16^{\mathrm m}$. Then $\alpha = \mathrm{LST} - H = 10^{\mathrm h}00^{\mathrm m} - 3^{\mathrm h}16^{\mathrm m} = 6^{\mathrm h}44^{\mathrm m}$.
+
+The object is at about $(6^{\mathrm h}44^{\mathrm m},\ -20.7^\circ)$. Sanity check: it's west of the meridian, so $H$ should be positive, and it is.
+
+## Common mistakes
+
+- **Doing trig in the wrong mode.** Degrees versus radians, and RA in hours versus degrees. Convert RA to degrees before building a vector.
+- **Swapping the arguments of $\operatorname{atan2}$.** It's $\operatorname{atan2}(y, x)$, with $y$ first.
+- **Applying the rotation the wrong way round.** If your results look mirrored or off by a fixed tilt, you probably used $R(\theta)$ where you needed $R(-\theta)$. Test with a known point.
+- **Forgetting to reduce mod $360^\circ$ (or $24^{\mathrm h}$).** A negative azimuth or an RA bigger than $24^{\mathrm h}$ is fine as an intermediate step, but report the reduced value.
+- **Mixing up $H$ and $\alpha$.** $H = \mathrm{LST} - \alpha$ goes forward, and $\alpha = \mathrm{LST} - H$ goes back. They're the same equation, so don't flip the sign.
+- **Using $\varphi$ for the wrong hemisphere.** For a southern observer $\varphi$ is negative, and the matrix takes care of the rest.
+
+## Practice problems
+
+1. A star has $\alpha = 0^{\mathrm h}$ and $\delta = +10^\circ$. Find its ecliptic longitude and latitude, using $\varepsilon = 23.44^\circ$.
+2. Use the ecliptic-to-equatorial rotation to find the equatorial coordinates of the point with $\lambda = 270^\circ$, $\beta = 0$.
+3. Use the same inverse rotation to show that the north ecliptic pole ($\beta = 90^\circ$) is at $(\alpha, \delta) = (18^{\mathrm h},\ 90^\circ - \varepsilon)$.
+4. The north celestial pole has the equatorial vector $(0, 0, 1)$. Use the entries of $T$ to find its galactic coordinates.
+5. At $\varphi = 52^\circ\,\mathrm N$ and $\mathrm{LST} = 4^{\mathrm h}00^{\mathrm m}$, find the altitude and azimuth of a star with $\alpha = 2^{\mathrm h}00^{\mathrm m}$ and $\delta = +20^\circ$.
+6. At $\varphi = 40^\circ\,\mathrm N$ and $\mathrm{LST} = 2^{\mathrm h}00^{\mathrm m}$, an object is at $h = 60^\circ$, $A = 100^\circ$. Find its equatorial coordinates.
+7. You convert a coordinate pair to a vector and find $x^2 + y^2 + z^2 = 1.07$. What's the most likely thing that went wrong?
+8. Vega is at $(l, b) = (67.45^\circ,\ +19.24^\circ)$ and Deneb at $(84.28^\circ,\ +2.00^\circ)$. Find their angular separation using galactic coordinates, then check it using their equatorial coordinates, $(279.23^\circ, +38.78^\circ)$ and $(310.36^\circ, +45.28^\circ)$.
+
+{/* TODO: link past USAAAO / IOAA problems on coordinate transformations from the Problems page here. */}
+
+## Answers
+
+1. The arrow is $(\cos 10^\circ, 0, \sin 10^\circ) = (0.9848, 0, 0.1736)$. Apply $R_x(\varepsilon)$: $y' = 0.3978\times 0.1736 = 0.0691$ and $z' = 0.9175\times 0.1736 = 0.1593$. So $\lambda = \operatorname{atan2}(0.0691,\ 0.9848) = 4.0^\circ$ and $\beta = \arcsin(0.1593) = +9.2^\circ$.
+2. The ecliptic arrow is $(0, -1, 0)$. Apply $R_x(-\varepsilon)$: $x = 0$, $y = -\cos\varepsilon = -0.9175$, $z = -\sin\varepsilon = -0.3978$. So $\delta = -23.44^\circ$ and $\alpha = \operatorname{atan2}(-0.9175,\ 0) = 270^\circ = 18^{\mathrm h}$. That's the December solstice, $(18^{\mathrm h}, -\varepsilon)$.
+3. The ecliptic arrow is $(0, 0, 1)$. Apply $R_x(-\varepsilon)$: $x = 0$, $y = -\sin\varepsilon$, $z = \cos\varepsilon$. So $\delta = \arcsin(\cos\varepsilon) = 90^\circ - \varepsilon$ and $\alpha = \operatorname{atan2}(-\sin\varepsilon,\ 0) = 270^\circ = 18^{\mathrm h}$. ✓
+4. Multiplying $T$ by $(0, 0, 1)$ picks out the third column: $(-0.4838,\ 0.7470,\ 0.4560)$. So $b = \arcsin(0.4560) = +27.13^\circ$ and $l = \operatorname{atan2}(0.7470,\ -0.4838) = 122.93^\circ$. Matches the defining numbers. ✓
+5. $H = 4^{\mathrm h} - 2^{\mathrm h} = +2^{\mathrm h} = 30^\circ$. $\sin h = \sin 52^\circ\sin 20^\circ + \cos 52^\circ\cos 20^\circ\cos 30^\circ = 0.7706$, so $h \approx 50.4^\circ$. Azimuth: $\operatorname{atan2}(-\cos\delta\sin H,\ \sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H) = \operatorname{atan2}(-0.4699,\ -0.4307) \approx 227.5^\circ$, so it's in the south-west.
+6. Horizon arrow: $(-\cos 60^\circ\cos 100^\circ,\ -\cos 60^\circ\sin 100^\circ,\ \sin 60^\circ) = (0.0868,\ -0.4924,\ 0.8660)$. Undo the tilt with $\varphi = 40^\circ$: $x_H = 0.7192$, $y_H = -0.4924$, $z_H = 0.4902$. So $\delta = +29.4^\circ$ and $H = \operatorname{atan2}(-0.4924,\ 0.7192) = -34.4^\circ = -2^{\mathrm h}17.5^{\mathrm m}$. Then $\alpha = 2^{\mathrm h}00^{\mathrm m} + 2^{\mathrm h}17.5^{\mathrm m} \approx 4^{\mathrm h}18^{\mathrm m}$. The object is $(4^{\mathrm h}18^{\mathrm m},\ +29.4^\circ)$, east of the meridian, which fits $H \lt 0$.
+7. A unit vector should have length exactly $1$, and rotations preserve length. So the usual culprit is the input: the RA or an angle was in the wrong units (hours instead of degrees, or radians instead of degrees), or there's an arithmetic slip in one component.
+8. In galactic coordinates: $\cos\Theta = \sin 19.24^\circ\sin 2.00^\circ + \cos 19.24^\circ\cos 2.00^\circ\cos(84.28^\circ - 67.45^\circ)$, which gives $\Theta \approx 23.84^\circ$. In equatorial coordinates the same formula with the other numbers gives $\Theta \approx 23.85^\circ$. They match to within the rounding of the inputs, because the separation doesn't depend on the system.
+
+## Summary
+
+- A direction is a unit vector. Build it with $\hat r = (\cos\phi'\cos\ell,\ \cos\phi'\sin\ell,\ \sin\phi')$ and read it back with $\arcsin$ and $\operatorname{atan2}(y, x)$.
+- Changing coordinate system means rotating the axes. Lengths and angles between arrows don't change.
+- **Equatorial and ecliptic:** one rotation, $R_x(\varepsilon)$. **Equatorial and galactic:** three rotations, or the fixed matrix $T$. **Equatorial and horizon:** go through the hour angle $H = \mathrm{LST} - \alpha$ and tilt by the latitude.
+- For positioning: $H = \mathrm{LST} - \alpha$, build $\hat r_H$, tilt to the horizon frame, then $h = \arcsin z_h$ and $A = \operatorname{atan2}(-y_h, -x_h)$. Run it backwards with the transposed matrix.
+- Check every conversion: unit length, known reference points, round trips, and unchanged separations.
+
+**Next:** lesson 1.5 uses all of this for reading the real sky: constellations, bright stars, and working out your latitude, the date and the time from what you can see.

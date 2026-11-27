@@ -8,5 +8,7 @@ import type { ComponentType } from "react";
  */
 export const LESSON_BODIES: Record<string, () => Promise<{ default: ComponentType }>> = {
   "positional-1": () => import("./positional-1.mdx"),
+  "positional-2": () => import("./positional-2.mdx"),
   "positional-3": () => import("./positional-3.mdx"),
+  "positional-4": () => import("./positional-4.mdx"),
 };
