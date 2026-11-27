@@ -2,7 +2,7 @@
 
 A free, open-source guide to the USA Astronomy and Astrophysics Olympiad (USAAAO). Part of [Olympiad Commons](https://olympiad-commons.vercel.app).
 
-**Status: first run-through.** The full site UI is built, but there is no lesson content yet. The unit and lesson outline in `src/content/syllabus.ts` follows the astronomy lead's plan: 7 units, 31 lessons.
+**Status: first run-through.** The full site UI is built, but there is no lesson content yet. The unit and lesson outline in `src/content/syllabus.ts` follows the astronomy lead's plan: 8 units, 39 lessons.
 
 ## Run it
 

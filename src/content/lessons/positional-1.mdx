@@ -1,0 +1,208 @@
+## Where is it, though?
+
+Say you want to write down where Vega is, in a book, so anyone anywhere can find it. "High up and a bit to the left" is useless. It's high for you, low for someone a few thousand kilometres south, and by the time they read your book it's moved anyway.
+
+So before any real astronomy (when does it rise, how high does the Sun get, can I see Saturn tonight) we need a shared way of saying *where* something is on the sky. That's all a coordinate system is. There are several, and this lesson covers the two you'll use constantly: one that's about you, and one that's about the sky.
+
+Here's what makes this manageable. Stars are at wildly different distances, but when you point at one, only the direction matters. So pretend everything is painted on the inside of a giant ball with you at the centre. That's the **celestial sphere**. Nothing on it has a distance. The only thing you can measure is angles.
+
+By the end of this lesson you should be able to:
+
+- give a direction using **altitude and azimuth** (the horizon system),
+- give a direction using **declination and right ascension or hour angle** (the equatorial system),
+- say why one system changes with place and time while the other mostly doesn't,
+- work out how high a star gets, and whether it's circumpolar, never rises, or rises and sets.
+
+Lesson 1.3 gives us the maths to convert between the two systems exactly. Until then we're doing angle arithmetic, and it gets you further than you'd think.
+
+## The celestial sphere
+
+{/* FIGURE: observer at the centre of a sphere, with the zenith, nadir, horizon plane, north/south/east/west points and the celestial poles marked. */}
+
+A few words you'll see everywhere:
+
+- A **great circle** is the biggest circle you can draw on a sphere, one whose centre is the sphere's centre. The equator is one. So is any line of longitude. A **small circle** is any other circle, like a line of latitude away from the equator.
+- The **angular distance** between two points is the angle between your lines of sight to them, measured along the great circle through both.
+- Angles come in degrees, arcminutes and arcseconds: $1^\circ = 60'$ and $1' = 60''$. For scale, the full Moon is about half a degree across, so roughly $30'$.
+
+## The horizon system
+
+This is the one you already use without thinking. You're outside, you point at something, and you describe it as "that high, in that direction".
+
+Straight up is the **zenith**. Straight down is the **nadir**. The great circle halfway between them is your **horizon**. The **meridian** is the great circle that runs from the north point of the horizon, up through the zenith, and down to the south point. Any great circle through the zenith and nadir is a **vertical circle**, and the one through due east and due west has its own name, the **prime vertical**.
+
+You need two numbers to point at something:
+
+- **Altitude** $h$ (sometimes $a$) is how far above the horizon it is, measured up along the vertical circle through it. That's $0^\circ$ at the horizon and $+90^\circ$ at the zenith, and negative if it's below the horizon. People also use the **zenith distance** $z = 90^\circ - h$, which is the same thing counted down from the top.
+- **Azimuth** $A$ is which way you'd turn to face it. You measure along the horizon, starting at **north** and going **east**: north is $0^\circ$, east is $90^\circ$, south is $180^\circ$, west is $270^\circ$.
+
+> **Annoying but important.** Not everyone agrees on azimuth. Some books measure from the south, some go westward. Always check what a problem says before you use a formula. In this guide, north is zero and you go through east, which is what most olympiad problems use.
+
+Now the catch. Altitude and azimuth belong to *you*. Walk a few kilometres, or just wait a few minutes, and both change. Two people looking at the same star at the same instant get different numbers. That makes this system perfect for aiming a telescope and useless for a star catalogue.
+
+## The equatorial system
+
+For a catalogue we need coordinates glued to the sky, not to the ground. Earth's rotation gives us a frame for free.
+
+Imagine extending Earth's rotation axis out into space. It pokes through the celestial sphere at two points, the **north celestial pole (NCP)** and the **south celestial pole (SCP)**. Extend the plane of Earth's equator the same way and you get the **celestial equator**. Because the Earth spins, the whole sky appears to turn around the line joining the poles, once per sidereal day.
+
+Positions on this sphere need two numbers:
+
+- **Declination** $\delta$ is how far north (positive) or south (negative) of the celestial equator you are. It's latitude for the sky, running from $-90^\circ$ at the SCP to $+90^\circ$ at the NCP.
+- **Right ascension** $\alpha$ (RA) is the sky's longitude. Earth needs a zero line for longitude, and we picked Greenwich. The sky's zero is the **vernal equinox**, the point where the Sun crosses the celestial equator heading north, around 20 March. RA counts **eastward** from there.
+
+RA is almost always given in hours, minutes and seconds instead of degrees. The sky turns $15^\circ$ every hour, so it's convenient:
+
+$$
+24^{\mathrm h} = 360^\circ,\qquad 1^{\mathrm h} = 15^\circ,\qquad 1^{\mathrm m} = 15',\qquad 1^{\mathrm s} = 15''.
+$$
+
+Because $\alpha$ and $\delta$ are stuck to the stars, a catalogue line like "Vega: $\alpha = 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s}$, $\delta = +38^\circ 47'$" works for everyone on Earth. (Small cheat: precession and proper motion make these numbers creep over the years, so catalogues quote an **epoch**, usually J2000. We'll deal with that in lesson 1.7.)
+
+## Hour angle: connecting the two worlds
+
+A catalogue tells you *which* star. It doesn't tell you where that star is right now, relative to you. For that we need a third number that's tied to the equator and to your local meridian.
+
+The **hour angle** $H$ of an object is the angle along the celestial equator from your meridian to the object's hour circle (the great circle through it and the poles), measured **westward**.
+
+- $H = 0$ means it's on your meridian. We say it's **culminating** or **transiting**.
+- $H > 0$ means it's west of the meridian and has already passed.
+- $H < 0$ (or between $12^{\mathrm h}$ and $24^{\mathrm h}$) means it's east of the meridian and still on its way up.
+
+Hour angle grows by $15^\circ$ per sidereal hour, because that's how fast the sky turns. Declination doesn't change at all overnight.
+
+Here's the relation that ties everything together. **Local sidereal time** (LST) is the hour angle of the vernal equinox, or equivalently the right ascension of whatever is on your meridian right now. Then
+
+$$
+H = \mathrm{LST} - \alpha .
+$$
+
+Catalogue gives you $(\alpha, \delta)$, your watch and longitude give you LST (lesson 1.7), and now you know exactly where to look.
+
+A **sidereal day**, the time for the sky to turn a full $360^\circ$, is $23^{\mathrm h}56^{\mathrm m}04^{\mathrm s}$ of ordinary time. That's about four minutes shorter than a solar day. Why? Lesson 1.7 again.
+
+> **If you remember one thing.** $(\alpha, \delta)$ says *which star*. $(H, \delta)$ says *where it is right now relative to you*. $(A, h)$ says *where to point your finger*.
+
+## How the sky looks from latitude $\varphi$
+
+Put an observer at geographic latitude $\varphi$ (positive north, negative south). Four facts connect the two systems, and each one comes from simple geometry. They do most of the work in this lesson.
+
+{/* FIGURE: side view of the meridian plane. Horizon as a horizontal line, zenith up, NCP raised above the north point by angle phi, equator tilted down toward the south point. Label zenith distance of the equator = phi. */}
+
+**1. The altitude of the celestial pole equals your latitude.**
+Stand at the North Pole and the NCP is straight overhead, altitude $90^\circ$. Stand on the equator and it sits on your northern horizon, altitude $0^\circ$. In between it's just $\varphi$ (ignoring refraction).
+
+**2. The zenith has a declination equal to your latitude.**
+So a star with $\delta = \varphi$ passes straight overhead once a day. A star with any other declination never does.
+
+**3. Stars move along circles of constant declination.**
+Each star goes around the pole on a small circle of angular radius $90^\circ - |\delta|$, taking one sidereal day. Only stars with $\delta = 0$ rise exactly due east and set exactly due west.
+
+**4. Altitude at culmination is angle subtraction.**
+On the meridian everything lies in one plane, so altitudes are just sums and differences of angles. In the **northern hemisphere**:
+
+$$
+h_{\text{upper}} = 90^\circ - |\varphi - \delta| , \qquad h_{\text{lower}} = \varphi + \delta - 90^\circ .
+$$
+
+Upper culmination is south of the zenith if $\delta < \varphi$ and north of it if $\delta > \varphi$. Lower culmination is the star's lowest point, below the pole.
+
+**For the southern hemisphere, flip the sign of both $\varphi$ and $\delta$ and use the same formulas.** That way you only memorise one set.
+
+### Three kinds of star
+
+The lower culmination tells you whether a star ever sets. For a northern observer:
+
+- **Circumpolar** (never sets): $h_{\text{lower}} > 0$, which means $\delta > 90^\circ - \varphi$.
+- **Never rises**: $h_{\text{upper}} < 0$, which means $\delta < \varphi - 90^\circ$.
+- **Rises and sets**: everything else.
+
+Picture the star's little circle around the pole. It either fits completely above the horizon, completely below it, or the horizon cuts through it.
+
+> **Real-world fudge.** The atmosphere bends light, so things near the horizon look about $35'$ higher than they really are. A star that's geometrically just below the horizon can still be visible. Problems will tell you whether to include refraction. The formulas above are the pure geometry.
+
+## Worked examples
+
+### Example 1: culmination of Vega
+
+**Problem.** Vega has $\delta = +38^\circ 47'$. How high does it get for an observer at $\varphi = 40^\circ\,\mathrm N$, and is that north or south of the zenith?
+
+**Solution.** $\delta = 38.78^\circ$ is a bit less than $\varphi = 40^\circ$, so Vega culminates south of the zenith. Then
+
+$$
+h = 90^\circ - |40^\circ - 38.78^\circ| = 88.78^\circ \approx 88^\circ 47' .
+$$
+
+It passes only $1^\circ 13'$ from straight overhead. Basically a zenith star for that latitude.
+
+### Example 2: does it set?
+
+**Problem.** At $\varphi = 40^\circ\,\mathrm N$, find the lowest altitude reached by (a) Dubhe, $\delta = +61.75^\circ$, and (b) Capella, $\delta = +46.0^\circ$. Which one is circumpolar?
+
+**Solution.** Use $h_{\text{lower}} = \varphi + \delta - 90^\circ$.
+
+(a) $h_{\text{lower}} = 40^\circ + 61.75^\circ - 90^\circ = +11.75^\circ$. That's above the horizon, so Dubhe never sets. Circumpolar.
+
+(b) $h_{\text{lower}} = 40^\circ + 46.0^\circ - 90^\circ = -4.0^\circ$. That's below the horizon, so Capella does set, but only just. It dips $4^\circ$ below the northern horizon and comes right back up.
+
+Quick check with the threshold: circumpolar needs $\delta > 90^\circ - 40^\circ = 50^\circ$, and $61.75^\circ > 50^\circ > 46.0^\circ$. ✓
+
+### Example 3: hour angle
+
+**Problem.** Local sidereal time is $14^{\mathrm h}30^{\mathrm m}$. A star has $\alpha = 16^{\mathrm h}45^{\mathrm m}$. Where is it relative to the meridian?
+
+**Solution.**
+
+$$
+H = \mathrm{LST} - \alpha = 14^{\mathrm h}30^{\mathrm m} - 16^{\mathrm h}45^{\mathrm m} = -2^{\mathrm h}15^{\mathrm m}.
+$$
+
+Negative hour angle means the star is **east** of the meridian and hasn't culminated yet. It'll get there in $2^{\mathrm h}15^{\mathrm m}$ of sidereal time. In degrees, $H = -2.25\times 15^\circ = -33.75^\circ$.
+
+### Example 4: a southern observer
+
+**Problem.** At $\varphi = -35^\circ$, is a star with $\delta = -60^\circ$ circumpolar? How low does it get?
+
+**Solution.** Flip both signs, so the problem becomes $\varphi = +35^\circ$, $\delta = +60^\circ$. Then $h_{\text{lower}} = 35^\circ + 60^\circ - 90^\circ = +5^\circ$. That's positive, so the star never sets. It's circumpolar and bottoms out at $5^\circ$ altitude.
+
+## Common mistakes
+
+- **Mixing hours and degrees.** RA is in hours, declination is in degrees. Multiply by 15 before any trig.
+- **Getting the sign of $H$ wrong.** $H$ grows westward. A star that's already culminated has a *positive* hour angle.
+- **Using the wrong culmination formula.** $h = 90^\circ - \varphi + \delta$ only works if the star culminates south of the zenith. The $|\varphi - \delta|$ version handles both cases.
+- **Forgetting the southern hemisphere.** Flip both signs first, then use the northern formulas.
+- **Mixing up azimuth conventions.** North-based and south-based azimuths differ by $180^\circ$.
+
+## Practice problems
+
+Try these before looking at the answers. Everything here is doable with what's above.
+
+1. Convert $\alpha = 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s}$ to degrees, and convert $62.5^\circ$ to hours and minutes.
+2. An observer is at $\varphi = 52^\circ\,\mathrm N$. (a) Is a star with $\delta = +40^\circ$ circumpolar? If so, what's its lowest altitude? (b) Does a star with $\delta = -40^\circ$ ever rise?
+3. A star has $\delta = +20^\circ$. (a) For which northern latitudes is it circumpolar? (b) At what latitude does it pass through the zenith? (c) What's its maximum altitude at $\varphi = 60^\circ\,\mathrm N$?
+4. Local sidereal time is $3^{\mathrm h}20^{\mathrm m}$ and a star has $\alpha = 22^{\mathrm h}10^{\mathrm m}$. Find its hour angle. Which side of the meridian is it on, and how long ago did it culminate?
+5. An observer stands at the North Pole. What's the altitude of a star with $\delta = +30^\circ$, and how does it change over a day?
+6. An observer is at $\varphi = -34^\circ$. Is a star with $\delta = -58^\circ$ circumpolar? How low does it get?
+7. A star rises exactly due east. What's its declination? For an observer on the equator, what's the maximum altitude of a star with declination $\delta$?
+
+{/* TODO: link past USAAAO / IOAA problems on positional astronomy from the Problems page here. */}
+
+## Answers
+
+1. $279.23^\circ$ (that's $18 \times 15 + 36 \times 0.25 + 56 \times 0.25/60$ degrees), and $62.5^\circ = 4^{\mathrm h}10^{\mathrm m}$.
+2. (a) Yes, since $40^\circ > 90^\circ - 52^\circ = 38^\circ$. Lowest altitude is $52^\circ + 40^\circ - 90^\circ = 2^\circ$. (b) No. It never rises, because $-40^\circ < 52^\circ - 90^\circ = -38^\circ$.
+3. (a) $\varphi > 70^\circ$. (b) $\varphi = +20^\circ$. (c) $h = 90^\circ - |60^\circ - 20^\circ| = 50^\circ$.
+4. $H = 3^{\mathrm h}20^{\mathrm m} - 22^{\mathrm h}10^{\mathrm m} = -18^{\mathrm h}50^{\mathrm m} \equiv +5^{\mathrm h}10^{\mathrm m}$. It's west of the meridian and culminated $5^{\mathrm h}10^{\mathrm m}$ of sidereal time ago.
+5. $h = \delta = 30^\circ$, constant all day. At the pole every star just moves parallel to the horizon.
+6. Mirror to $\varphi = 34^\circ$, $\delta = 58^\circ$. It's circumpolar since $58^\circ > 56^\circ$. Lowest altitude is $34^\circ + 58^\circ - 90^\circ = 2^\circ$.
+7. $\delta = 0^\circ$ (only stars on the celestial equator rise due east). On the equator, $h_{\max} = 90^\circ - |\delta|$.
+
+## Summary
+
+- Directions on the sky are angles on the celestial sphere.
+- **Horizon system** $(A, h)$: local, changes with place and time.
+- **Equatorial system** $(\alpha, \delta)$: stuck to the stars. **Hour angle** $H = \mathrm{LST} - \alpha$ ties it back to you.
+- Pole altitude is $\varphi$, zenith declination is $\varphi$, and stars trace circles of constant $\delta$.
+- $h_{\text{upper}} = 90^\circ - |\varphi - \delta|$ and $h_{\text{lower}} = \varphi + \delta - 90^\circ$ tell you whether a star is circumpolar, never rises, or rises and sets.
+
+**Next:** lesson 1.2 adds two more coordinate systems, the ecliptic and the galactic. After that, lesson 1.3 brings in spherical trigonometry, which turns all these pictures into exact formulas for rising times, azimuths and coordinate conversions.

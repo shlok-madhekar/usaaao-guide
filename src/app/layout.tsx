@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SITE } from "@/site";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const sans = localFont({

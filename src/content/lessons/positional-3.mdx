@@ -1,0 +1,404 @@
+## Triangles that break the rules
+
+Start at the north pole. Walk straight down a meridian to the equator. Turn left $90^\circ$ and walk a quarter of the way around the equator. Turn left $90^\circ$ again and walk straight back up to the pole.
+
+You just walked a triangle with three right angles and three sides of $90^\circ$ each. Flat geometry says that's impossible, because the angles of a triangle add up to $180^\circ$, always. On a sphere it's perfectly fine. And the sky is a sphere, so every triangle we draw up there behaves like this one.
+
+Spherical trigonometry has a reputation for being scary. It really comes down to three formulas, one memory trick and one triangle. We'll do the formulas first, then spend most of the lesson on the triangle, because that's the one that connects everything from lesson 1.1.
+
+By the end you should be able to:
+
+- use the cosine rule, the sine rule and the five-part formula on a spherical triangle,
+- solve right spherical triangles with Napier's rules,
+- stop inverse trig functions from handing you the wrong quadrant,
+- set up the **astronomical triangle** and derive the relations between altitude, azimuth, declination, hour angle and latitude,
+- use those relations for rising and setting times, rising azimuths and angular separations.
+
+## Spherical triangles
+
+Take three points on a sphere that don't all sit on one great circle. Join each pair with the shorter arc of the great circle through them. That's a **spherical triangle**.
+
+{/* FIGURE: a spherical triangle with vertices A, B, C on a sphere, centre O marked, sides a, b, c drawn as great-circle arcs, with the planes AOB, AOC shaded to show the angle at A. */}
+
+Two ideas make everything work.
+
+**Sides are angles.** An arc on a sphere of radius $R$ has length $R$ times the angle it makes at the centre. On the celestial sphere the radius is whatever we like, so we just quote sides as angles. The side opposite vertex $A$ is called $a$, and so on. So $a$ is the angle $\angle BOC$ between the lines from the centre to $B$ and $C$.
+
+**Angles are angles between planes.** The angle at vertex $A$ is the angle between the two great circles meeting there. That's the same as the angle between the planes $AOB$ and $AOC$, or between the two tangent lines to the arcs at $A$.
+
+A few facts that differ from the flat case:
+
+- Every side is less than $180^\circ$, and $a + b + c \lt 360^\circ$.
+- The triangle inequality still works: $a + b \gt c$, and so on.
+- The three angles add up to **more** than $180^\circ$, and less than $540^\circ$.
+- The **spherical excess** $E = A + B + C - 180^\circ$ is a measure of area. On a sphere of radius $R$,
+
+$$
+\text{Area} = E\,R^2 \qquad (E \text{ in radians}).
+$$
+
+On the celestial sphere $R = 1$, so the area in steradians is just $E$ in radians. For square degrees, multiply $E$ in degrees by $180/\pi \approx 57.30$.
+
+> **Check it on the walk from the start.** That triangle has $E = 270^\circ - 180^\circ = 90^\circ = \pi/2$, so its area is $\pi/2$ steradians. The whole sphere is $4\pi$, so the triangle is exactly one eighth of the sky. In square degrees the whole sky is $4\pi(180/\pi)^2 \approx 41\,253$, so this octant is about $5157$.
+
+## Three formulas
+
+Almost everything below comes from these.
+
+### The cosine rule
+
+For any spherical triangle,
+
+$$
+\cos a = \cos b\cos c + \sin b \sin c \cos A .
+$$
+
+You don't have to memorise the proof, but this one is short, and it's the reason the formula isn't magic. Put the centre of a unit sphere at the origin and vertex $A$ at the north pole, $(0,0,1)$. Put $B$ in the $xz$-plane, at angle $c$ from the pole. Then $C$ is at angle $b$ from the pole, swung round by angle $A$ about the $z$-axis:
+
+$$
+\hat B = (\sin c,\ 0,\ \cos c), \qquad \hat C = (\sin b\cos A,\ \sin b \sin A,\ \cos b).
+$$
+
+The angle between these two unit vectors is the side $a$, so $\cos a = \hat B\cdot\hat C$. Do the dot product:
+
+$$
+\cos a = \sin c\sin b\cos A + \cos c \cos b .
+$$
+
+That's the cosine rule. It's a dot product in disguise.
+
+**A sanity check worth keeping.** For a really tiny triangle, $\cos x \approx 1 - x^2/2$ and $\sin x \approx x$. Plug those in and the cosine rule turns into $a^2 \approx b^2 + c^2 - 2bc\cos A$, the ordinary flat law of cosines. So flat geometry is just what spherical geometry looks like when you zoom in far enough. If a spherical answer doesn't reduce to the flat one for small triangles, something's wrong.
+
+### The sine rule
+
+$$
+\frac{\sin A}{\sin a} = \frac{\sin B}{\sin b} = \frac{\sin C}{\sin c}.
+$$
+
+The proof is mostly algebra, so here's the short version. Take the cosine rule, solve for $\cos A$, and square it to get $\sin^2 A = 1 - \cos^2 A$:
+
+$$
+\sin^2 A = 1 - \left(\frac{\cos a - \cos b\cos c}{\sin b\sin c}\right)^2 .
+$$
+
+Multiply through by $\sin^2 b\,\sin^2 c$ and expand. Everything messy cancels and you get
+
+$$
+\sin^2 A\,\sin^2 b\,\sin^2 c = 1 - \cos^2 a - \cos^2 b - \cos^2 c + 2\cos a\cos b\cos c .
+$$
+
+The right side doesn't care how you shuffle $a$, $b$ and $c$. So after dividing by $\sin^2 a\,\sin^2 b\,\sin^2 c$, the ratio $\sin^2 A/\sin^2 a$ is the same for all three vertices. That's the sine rule.
+
+### The five-part formula
+
+$$
+\sin a\cos B = \cos b\sin c - \sin b\cos c\cos A .
+$$
+
+Looks like somebody dropped a formula down the stairs. It's useful anyway, and it's quick to derive. Write the cosine rule for $b$, $\cos b = \cos a\cos c + \sin a\sin c\cos B$, then swap in the cosine rule for $\cos a$. Collect terms and you get $\cos b\,\sin^2 c = \sin b\sin c\cos c\cos A + \sin a\sin c\cos B$. Divide by $\sin c$ and that's the formula.
+
+When do you want it? When you know two sides and the angle *between* them and need another angle. The cosine rule finds sides easily. This one finds angles without a detour.
+
+## Right triangles and Napier's circle
+
+If one angle is $90^\circ$ things get a lot nicer. Set $C = 90^\circ$ and the cosine rule becomes a spherical Pythagoras:
+
+$$
+\cos c = \cos a\cos b ,
+$$
+
+and a whole family of neat relations falls out. You don't memorise them. **Napier's circle** generates all of them. It sounds like a magic trick, and honestly it kind of is, but it's one you can rebuild from scratch in about ten seconds, which is the point.
+
+{/* FIGURE: Napier's circle. A circle divided into five sectors in the order a, b, co-A, co-c, co-B, with the right angle omitted. */}
+
+**Build the circle.** Go around the triangle and list the five parts that aren't the right angle, in order: $a$, $b$, $A$, $c$, $B$. Put them around a circle in that order. Then swap the three parts that aren't legs ($A$, $c$, $B$) for their complements: $\overline A = 90^\circ - A$, $\overline c = 90^\circ - c$, $\overline B = 90^\circ - B$. The circle now reads $a,\ b,\ \overline A,\ \overline c,\ \overline B$.
+
+**Two rules.** Pick any part to be the "middle" one. Then:
+
+- the sine of the middle part equals the product of the **tangents** of the two parts **next to** it,
+- the sine of the middle part equals the product of the **cosines** of the two parts **opposite** it.
+
+Try it with $a$ as the middle part. Its neighbours are $\overline B$ and $b$, and the two parts opposite are $\overline A$ and $\overline c$. So
+
+$$
+\sin a = \tan b\cot B = \sin A\sin c .
+$$
+
+With $\overline c$ in the middle you get $\cos c = \cot A\cot B = \cos a\cos b$. With $\overline A$ in the middle you get $\cos A = \tan b\cot c = \cos a \sin B$.
+
+> **Quadrant tip.** In a right spherical triangle, an angle and the side opposite it are always in the same quadrant: both less than $90^\circ$, or both more. That clears up a lot of arcsin headaches.
+
+## Calculators lie to you (a bit)
+
+Not on purpose. Each inverse trig function throws away some information:
+
+- $\arcsin$ gives $-90^\circ$ to $+90^\circ$, so it can't tell an angle from its supplement.
+- $\arccos$ gives $0^\circ$ to $180^\circ$, so it can't tell an angle from its negative.
+- $\arctan$ gives $-90^\circ$ to $+90^\circ$, so it can't tell an angle from the same angle plus $180^\circ$.
+
+The fix: whenever you can, work out **both the sine and the cosine** of the angle you want, then find the angle from the pair. Calculators and programming languages call that $\operatorname{atan2}(\sin,\cos)$. It returns something in $(-180^\circ, 180^\circ]$, and you add $360^\circ$ if you want $0^\circ$ to $360^\circ$.
+
+This matters most for azimuth. $\arccos$ tells you how far an object is from north. It doesn't tell you whether it's to the east or the west.
+
+## The astronomical triangle
+
+Now the main event. Take the celestial sphere for an observer at latitude $\varphi$ and join three points:
+
+- $P$, the north celestial pole,
+- $Z$, the zenith,
+- $X$, a star.
+
+{/* FIGURE: the celestial sphere with the horizon, the meridian through P and Z, and a star X to the west. The triangle PZX highlighted, with sides 90 - phi, 90 - delta, 90 - h marked and the angles H at P, A at Z, q at X. */}
+
+That's the **astronomical triangle** (some books call it the parallactic triangle). Every part of it is something you already know:
+
+- Side $PZ = 90^\circ - \varphi$, because the pole sits at altitude $\varphi$ (lesson 1.1).
+- Side $PX = 90^\circ - \delta$, the star's distance from the pole.
+- Side $ZX = 90^\circ - h$, the star's distance from the zenith.
+- The angle at $P$ is the hour angle $H$.
+- The angle at $Z$ is tied to the azimuth $A$. The interior angle is $A$ if the star is east of the meridian, and $360^\circ - A$ if it's west.
+- The angle at $X$ is the **parallactic angle** $q$.
+
+Cosines don't care about that east/west business, since $\cos(360^\circ - A) = \cos A$ and $\cos(-H) = \cos H$. So the cosine-based formulas below work for any star without you checking which side of the meridian it's on. The sine formula needs a sign, and that comes from the fact that east of the meridian $H$ is negative while $A$ is between $0^\circ$ and $180^\circ$.
+
+### Deriving the relations
+
+**1. Cosine rule on the side $ZX$.** That side is opposite the angle $H$ at $P$, so
+
+$$
+\sin h = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H .
+$$
+
+(We used $\cos(90^\circ - x) = \sin x$ and $\sin(90^\circ - x) = \cos x$ to clean up.)
+
+**2. Cosine rule on the side $PX$.** This one is opposite the angle at $Z$:
+
+$$
+\sin\delta = \sin\varphi\sin h + \cos\varphi\cos h\cos A .
+$$
+
+**3. Sine rule.** The angle $H$ at $P$ is opposite the side $ZX$, and the angle at $Z$ is opposite the side $PX$:
+
+$$
+\frac{\sin H}{\cos h} = \frac{\sin A}{\cos\delta}\quad\text{(up to a sign)}.
+$$
+
+Fix the sign using the east/west check above and you get
+
+$$
+\cos h\,\sin A = -\cos\delta\,\sin H .
+$$
+
+**4. Five-part formula.** Two sides and the angle between them are enough to get the next angle. Using the formula at vertex $P$:
+
+$$
+\cos\delta\cos H = \sin h\cos\varphi - \cos h\sin\varphi\cos A ,
+$$
+
+and at vertex $Z$:
+
+$$
+\cos h\cos A = \sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H .
+$$
+
+### The toolkit
+
+Here's everything in two matching sets.
+
+**Equatorial to horizon** (you know $\delta$ and $H$, you want $h$ and $A$):
+
+$$
+\begin{aligned}
+\sin h &= \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H,\\
+\cos h\,\sin A &= -\cos\delta\,\sin H,\\
+\cos h\,\cos A &= \sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H .
+\end{aligned}
+$$
+
+**Horizon to equatorial** (you know $h$ and $A$, you want $\delta$ and $H$):
+
+$$
+\begin{aligned}
+\sin\delta &= \sin\varphi\sin h + \cos\varphi\cos h\cos A,\\
+\cos\delta\,\sin H &= -\cos h\,\sin A,\\
+\cos\delta\,\cos H &= \sin h\cos\varphi - \cos h\sin\varphi\cos A .
+\end{aligned}
+$$
+
+In each set, the first line gives the latitude-like angle ($h$ or $\delta$) with no ambiguity, because those always lie between $-90^\circ$ and $+90^\circ$. The second and third lines together give the longitude-like angle through $\operatorname{atan2}$:
+
+$$
+A = \operatorname{atan2}\!\big(-\cos\delta\sin H,\ \sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H\big),
+$$
+
+adding $360^\circ$ if you get a negative answer. $H$ works the same way. Lesson 1.4 turns this into a proper step-by-step method for converting coordinates.
+
+### Rising and setting
+
+An object rises or sets when $h = 0$. Put that into the first relation:
+
+$$
+0 = \sin\varphi\sin\delta + \cos\varphi\cos\delta\cos H \quad\Longrightarrow\quad \cos H = -\tan\varphi\tan\delta .
+$$
+
+That's the hour angle at setting, $+H$. At rising it's $-H$. Since $\mathrm{LST} = H + \alpha$, the object rises at $\mathrm{LST} = \alpha - H$, sets at $\mathrm{LST} = \alpha + H$, and spends $2H$ of sidereal time above the horizon. Nothing here is specific to the Sun. It works for anything.
+
+For the azimuth, set $h = 0$ in the formula for $\sin\delta$:
+
+$$
+\cos A_{\text{rise}} = \frac{\sin\delta}{\cos\varphi}, \qquad A_{\text{set}} = 360^\circ - A_{\text{rise}} .
+$$
+
+Things rise in the east, so $A_{\text{rise}}$ is between $0^\circ$ and $180^\circ$, and $\arccos$ gives the right answer directly.
+
+> **This is the circumpolar condition again.** $\cos H = -\tan\varphi\tan\delta$ only has a solution if $\lvert\tan\varphi\tan\delta\rvert \le 1$, which works out to $\lvert\delta\rvert \le 90^\circ - \lvert\varphi\rvert$. That's the same condition from lesson 1.1 for a star that both rises and sets. The azimuth formula agrees, since $\sin\delta/\cos\varphi$ stays at most $1$ under exactly that condition.
+
+> **Real-world fudge.** These are the geometric results. To include refraction and the size of the Sun, replace $h = 0$ with a slightly negative target altitude $h_0$ and use $\cos H = (\sin h_0 - \sin\varphi\sin\delta)/(\cos\varphi\cos\delta)$. Lesson 1.8 covers that.
+
+### The parallactic angle
+
+The sine rule on the angles at $P$ and $X$ gives the angle $q$ at the star, between the direction to the pole and the direction to the zenith:
+
+$$
+\sin q = \frac{\sin H\cos\varphi}{\cos h}.
+$$
+
+It tells you how tilted the sky's north-south direction is compared to "straight up" at that star. It matters for telescopes on altazimuth mounts, whose field of view rotates as the object crosses the sky, and for refraction, which smears starlight along the vertical.
+
+### Angular separation
+
+The cosine rule also gives the angle $\Theta$ between any two objects at $(\alpha_1,\delta_1)$ and $(\alpha_2,\delta_2)$. Use the triangle with the pole and the two objects as corners:
+
+$$
+\cos\Theta = \sin\delta_1\sin\delta_2 + \cos\delta_1\cos\delta_2\cos(\alpha_1 - \alpha_2).
+$$
+
+There's a trap. For small separations $\cos\Theta$ is incredibly close to $1$, and rounding on your calculator will wreck the answer. Use the haversine form instead, which stays accurate for tiny angles:
+
+$$
+\operatorname{hav}\Theta = \operatorname{hav}(\delta_1 - \delta_2) + \cos\delta_1\cos\delta_2\operatorname{hav}(\alpha_1 - \alpha_2), \qquad \operatorname{hav}x = \sin^2\frac{x}{2},
+$$
+
+with $\Theta = 2\arcsin\sqrt{\operatorname{hav}\Theta}$. If the two objects are within a degree or so, you can also just treat the sky as flat: $\Theta \approx \sqrt{(\Delta\delta)^2 + (\Delta\alpha\cos\bar\delta)^2}$, where $\bar\delta$ is the mean declination.
+
+## Worked examples
+
+### Example 1: altitude and azimuth of Sirius
+
+**Problem.** Sirius has $\delta = -16.72^\circ$. When its hour angle is $+2^{\mathrm h}$, where is it for an observer at $\varphi = +30^\circ$?
+
+**Solution.** Hour angle in degrees: $H = 2\times 15^\circ = 30^\circ$. Altitude first:
+
+$$
+\sin h = \sin 30^\circ\sin(-16.72^\circ) + \cos 30^\circ\cos(-16.72^\circ)\cos 30^\circ = -0.1439 + 0.7183 = 0.5744 ,
+$$
+
+so $h \approx 35.1^\circ$ and $\cos h \approx 0.8185$.
+
+Now the azimuth, using both components:
+
+$$
+\cos h\sin A = -\cos\delta\sin H = -0.9577\times 0.5 = -0.4789 ,
+$$
+
+$$
+\cos h\cos A = \sin\delta\cos\varphi - \cos\delta\sin\varphi\cos H = -0.2492 - 0.4147 = -0.6639 .
+$$
+
+Both are negative, so $A$ is in the third quadrant: $A = 180^\circ + \arctan(0.4789/0.6639) \approx 215.8^\circ$.
+
+So Sirius is $35.1^\circ$ up, in the south-west. Does that make sense? A positive hour angle means it's west of the meridian and already past culmination, so south-west is right.
+
+### Example 2: sunrise time and direction
+
+**Problem.** At $\varphi = 40^\circ\,\mathrm N$, find the hour angle at sunrise, the length of the day, and the sunrise azimuth when the Sun's declination is $+15^\circ$. Ignore refraction and the size of the Sun.
+
+**Solution.**
+
+$$
+\cos H = -\tan 40^\circ\tan 15^\circ = -0.8391\times 0.2679 = -0.2248 \ \Longrightarrow\ H = 102.99^\circ = 6^{\mathrm h}52^{\mathrm m}.
+$$
+
+The Sun is up from hour angle $-H$ to $+H$, so the day is $2H = 13^{\mathrm h}44^{\mathrm m}$ long. For the azimuth:
+
+$$
+\cos A_{\text{rise}} = \frac{\sin 15^\circ}{\cos 40^\circ} = \frac{0.2588}{0.7660} = 0.3379 \ \Longrightarrow\ A_{\text{rise}} = 70.3^\circ .
+$$
+
+The Sun rises about $19.7^\circ$ north of due east. Positive declination, so north of east is exactly what you'd expect.
+
+### Example 3: the Sun's coordinates from its ecliptic longitude
+
+This one uses a right spherical triangle. The ecliptic and its longitude $\lambda$ come from lesson 1.2.
+
+**Problem.** The obliquity of the ecliptic is $\varepsilon = 23.44^\circ$. Find the Sun's declination and right ascension when its ecliptic longitude is $\lambda = 60^\circ$.
+
+{/* FIGURE: right spherical triangle with vertices gamma (vernal equinox), S (Sun on the ecliptic) and D (the point on the equator with the same RA as the Sun). Right angle at D. Angle at gamma is epsilon, hypotenuse gamma-S is lambda, leg gamma-D is alpha, leg D-S is delta. */}
+
+**Solution.** Draw a triangle with three corners: the vernal equinox $\gamma$, the Sun $S$, and the point $D$ on the celestial equator directly below the Sun. The angle at $D$ is $90^\circ$. The angle at $\gamma$ is the tilt $\varepsilon$ between the ecliptic and the equator. The hypotenuse $\gamma S$ is $\lambda$, the leg $\gamma D$ is $\alpha$, and the leg $DS$ is $\delta$.
+
+Napier's circle then gives, straight off the wheel,
+
+$$
+\sin\delta = \sin\varepsilon\sin\lambda, \qquad \tan\alpha = \cos\varepsilon\tan\lambda, \qquad \tan\delta = \sin\alpha\tan\varepsilon .
+$$
+
+Numbers: $\sin\delta = 0.3978\times 0.8660 = 0.3445$, so $\delta = +20.15^\circ$. And $\tan\alpha = 0.9175\times 1.7321 = 1.589$, so $\alpha = 57.8^\circ = 3^{\mathrm h}51^{\mathrm m}$.
+
+The Sun's $\alpha$ and $\lambda$ always sit in the same quadrant, so the first-quadrant answer is right. For other values of $\lambda$, use that same-quadrant rule to choose between $\alpha$ and $\alpha + 180^\circ$.
+
+### Example 4: angular separation
+
+**Problem.** How far apart are a star at $(6^{\mathrm h}, +20^\circ)$ and one at $(8^{\mathrm h}, +40^\circ)$?
+
+**Solution.** The RAs differ by $2^{\mathrm h} = 30^\circ$. Then
+
+$$
+\cos\Theta = \sin 20^\circ\sin 40^\circ + \cos 20^\circ\cos 40^\circ\cos 30^\circ = 0.2198 + 0.6234 = 0.8433 ,
+$$
+
+so $\Theta \approx 32.5^\circ$. Check with haversines: $\operatorname{hav}\Theta = \sin^2 10^\circ + 0.7198\times\sin^2 15^\circ = 0.0302 + 0.0482 = 0.0784$, and $\Theta = 2\arcsin\sqrt{0.0784} = 32.5^\circ$. Same answer, so we're good.
+
+## Common mistakes
+
+- **Using $\arcsin$ for azimuth.** It can't tell east from west. Get $\sin A$ and $\cos A$ (or $\sin H$ and $\cos H$) and use $\operatorname{atan2}$, or check the signs by hand.
+- **Mixing hours and degrees.** Convert hour angle and RA to degrees before putting them in a trig function.
+- **Calculator in radians.** Check the mode. Everyone does this at least once.
+- **Dropping the minus sign in $\cos h\sin A = -\cos\delta\sin H$.** East of the meridian, $H$ is negative and $A$ is between $0^\circ$ and $180^\circ$.
+- **Rounding $\cos\Theta$ for tiny separations.** Use the haversine form.
+- **Forgetting the sides are complements.** The sides of the astronomical triangle are $90^\circ - \varphi$, $90^\circ - \delta$ and $90^\circ - h$, not $\varphi$, $\delta$ and $h$.
+
+## Practice problems
+
+1. A right spherical triangle has legs $a = 40^\circ$ and $b = 50^\circ$, with the right angle at $C$. Find the hypotenuse $c$ and the angles $A$ and $B$.
+2. Treat the Earth as a sphere of radius $6371\ \mathrm{km}$. Use the cosine rule with colatitudes to find the great-circle distance between a point at $51.5^\circ\,\mathrm N, 0^\circ$ and a point at $40.7^\circ\,\mathrm N, 74.0^\circ\,\mathrm W$.
+3. At $\varphi = 60^\circ\,\mathrm N$ the Sun's declination is $+10^\circ$. Find the hour angle of sunrise, the length of the day and the sunrise azimuth. Ignore refraction.
+4. At $\varphi = 45^\circ\,\mathrm N$ a star with $\delta = +30^\circ$ has hour angle $H = -3^{\mathrm h}$. Find its altitude and azimuth.
+5. A spherical triangle has angles $90^\circ$, $90^\circ$ and $60^\circ$. What fraction of the whole sphere does it cover, and what's its area in square degrees?
+6. At $\varphi = 52^\circ\,\mathrm N$ a star has $\delta = +30^\circ$. Find its rising azimuth, its hour angle at rising (as a positive number of hours), and how long it's above the horizon in sidereal hours.
+7. Find the Sun's declination and right ascension when its ecliptic longitude is $150^\circ$. Use $\varepsilon = 23.44^\circ$.
+8. Show that at the equator ($\varphi = 0$) a star rises at azimuth $A = 90^\circ - \delta$. Then explain why every star at the equator rises and sets, whatever its declination.
+
+{/* TODO: link past USAAAO / IOAA problems on spherical trigonometry from the Problems page here. */}
+
+## Answers
+
+1. $\cos c = \cos a\cos b = 0.4924$, so $c \approx 60.5^\circ$. Then $\sin A = \sin a/\sin c$ gives $A \approx 47.6^\circ$, and $\sin B = \sin b/\sin c$ gives $B \approx 61.7^\circ$. Both are under $90^\circ$ because $a$ and $b$ are.
+2. $\cos d = \sin 51.5^\circ\sin 40.7^\circ + \cos 51.5^\circ\cos 40.7^\circ\cos 74.0^\circ \approx 0.6403$, so $d \approx 50.2^\circ$. Distance is $6371\times 50.2\times\pi/180 \approx 5580\ \mathrm{km}$.
+3. $\cos H = -\tan 60^\circ\tan 10^\circ = -0.3054$, so $H = 107.8^\circ = 7^{\mathrm h}11^{\mathrm m}$. The day is $14^{\mathrm h}22^{\mathrm m}$ long. $\cos A = \sin 10^\circ/\cos 60^\circ = 0.3473$, so $A_{\text{rise}} \approx 69.7^\circ$.
+4. $H = -45^\circ$. $\sin h = 0.7071\times 0.5 + 0.7071\times 0.8660\times 0.7071 = 0.7866$, so $h \approx 51.9^\circ$. Then $\cos h\sin A = +0.6124$ and $\cos h\cos A = -0.0795$, so $A \approx 97.4^\circ$, just south of east.
+5. $E = 240^\circ - 180^\circ = 60^\circ$, so the area is $\pi/3$ steradians, which is $1/12$ of the sphere. In square degrees that's $60\times 57.30 \approx 3440$.
+6. $\cos A = \sin 30^\circ/\cos 52^\circ = 0.8122$, so $A_{\text{rise}} \approx 35.7^\circ$. $\cos H = -\tan 52^\circ\tan 30^\circ = -0.7390$, so $H \approx 137.7^\circ = 9^{\mathrm h}11^{\mathrm m}$. It's up for $2H \approx 18^{\mathrm h}21^{\mathrm m}$ of sidereal time.
+7. $\sin\delta = 0.3978\times 0.5 = 0.1989$, so $\delta \approx +11.5^\circ$. $\tan\alpha = 0.9175\times\tan 150^\circ = -0.5297$. $\alpha$ is in the same quadrant as $\lambda$ (the second), so $\alpha \approx 152.1^\circ = 10^{\mathrm h}08^{\mathrm m}$.
+8. With $\varphi = 0$, $\cos A_{\text{rise}} = \sin\delta/\cos 0^\circ = \sin\delta = \cos(90^\circ - \delta)$, so $A_{\text{rise}} = 90^\circ - \delta$. The condition for rising is $\lvert\delta\rvert \le 90^\circ - \lvert\varphi\rvert = 90^\circ$, which every star meets (the poles themselves sit exactly on the horizon). Same thing from the other side: $\cos H = -\tan 0^\circ\tan\delta = 0$, so $H = 90^\circ$ for every star, and each one is up for exactly $12$ sidereal hours.
+
+## Summary
+
+- Sides of a spherical triangle are angles, and the angles add up to between $180^\circ$ and $540^\circ$. The excess $E$ gives the area: $\text{Area} = E\,R^2$.
+- **Cosine rule:** $\cos a = \cos b\cos c + \sin b\sin c\cos A$. **Sine rule:** $\sin A/\sin a$ is the same for all three vertices. **Five-part:** $\sin a\cos B = \cos b\sin c - \sin b\cos c\cos A$.
+- Right triangles: **Napier's circle**. The sine of the middle part is the product of the tangents of its neighbours, or the product of the cosines of the parts opposite.
+- Sort out quadrants with both the sine and the cosine (or $\operatorname{atan2}$), never a single inverse trig function.
+- The **astronomical triangle** $PZX$ has sides $90^\circ - \varphi$, $90^\circ - \delta$, $90^\circ - h$, with the angle $H$ at the pole and one related to $A$ at the zenith. It gives every relation between $(h, A)$ and $(\delta, H)$.
+- Setting $h = 0$ gives $\cos H = -\tan\varphi\tan\delta$ and $\cos A_{\text{rise}} = \sin\delta/\cos\varphi$.
+
+**Next:** lesson 1.4 uses all of this to convert between coordinate systems step by step and to place objects on the sky for a given place and time.

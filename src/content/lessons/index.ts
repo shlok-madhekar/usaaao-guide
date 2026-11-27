@@ -6,4 +6,7 @@ import type { ComponentType } from "react";
  *   "mechanics-1": () => import("./mechanics-1.mdx"),
  * Lessons not listed here render the placeholder template.
  */
-export const LESSON_BODIES: Record<string, () => Promise<{ default: ComponentType }>> = {};
+export const LESSON_BODIES: Record<string, () => Promise<{ default: ComponentType }>> = {
+  "positional-1": () => import("./positional-1.mdx"),
+  "positional-3": () => import("./positional-3.mdx"),
+};
