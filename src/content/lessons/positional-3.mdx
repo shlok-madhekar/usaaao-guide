@@ -18,7 +18,10 @@ By the end you should be able to:
 
 Take three points on a sphere that don't all sit on one great circle. Join each pair with the shorter arc of the great circle through them. That's a **spherical triangle**.
 
-{/* FIGURE: a spherical triangle with vertices A, B, C on a sphere, centre O marked, sides a, b, c drawn as great-circle arcs, with the planes AOB, AOC shaded to show the angle at A. */}
+<figure className="fig">
+  <img src="/figures/positional-3-spherical-triangle.svg" alt="A spherical triangle ABC drawn on a sphere with centre O, with sides a, b and c as arcs of great circles and small arcs marking the angles at the corners" />
+  <figcaption>A spherical triangle. The sides a, b and c are arcs of great circles, and the little arcs mark the angles A, B and C at the corners.</figcaption>
+</figure>
 
 Two ideas make everything work.
 
@@ -109,7 +112,10 @@ $$
 
 and a whole family of neat relations falls out. You don't memorise them. **Napier's circle** generates all of them. It sounds like a magic trick, and honestly it kind of is, but it's one you can rebuild from scratch in about ten seconds, which is the point.
 
-{/* FIGURE: Napier's circle. A circle divided into five sectors in the order a, b, co-A, co-c, co-B, with the right angle omitted. */}
+<figure className="fig">
+  <img src="/figures/positional-3-napier.svg" alt="A circle split into five sectors labelled a, b, 90 degrees minus A, 90 degrees minus c and 90 degrees minus B, with a as the middle part" />
+  <figcaption>Napier&apos;s circle for a right triangle with the right angle at C. Pick a middle part (here a). The two parts beside it give the tangent rule and the two opposite give the cosine rule.</figcaption>
+</figure>
 
 **Build the circle.** Go around the triangle and list the five parts that aren't the right angle, in order: $a$, $b$, $A$, $c$, $B$. Put them around a circle in that order. Then swap the three parts that aren't legs ($A$, $c$, $B$) for their complements: $\overline A = 90^\circ - A$, $\overline c = 90^\circ - c$, $\overline B = 90^\circ - B$. The circle now reads $a,\ b,\ \overline A,\ \overline c,\ \overline B$.
 
@@ -148,7 +154,10 @@ Now the main event. Take the celestial sphere for an observer at latitude $\varp
 - $Z$, the zenith,
 - $X$, a star.
 
-{/* FIGURE: the celestial sphere with the horizon, the meridian through P and Z, and a star X to the west. The triangle PZX highlighted, with sides 90 - phi, 90 - delta, 90 - h marked and the angles H at P, A at Z, q at X. */}
+<figure className="fig">
+  <img src="/figures/positional-3-astro-triangle.svg" alt="The astronomical triangle with corners at the celestial pole P, the zenith Z and a star X, with its sides and angles labelled" />
+  <figcaption>The astronomical triangle PZX for a star west of the meridian. The sides are 90° − φ, 90° − δ and 90° − h. The angles are H at the pole, 360° − A at the zenith and the parallactic angle q at the star.</figcaption>
+</figure>
 
 That's the **astronomical triangle** (some books call it the parallactic triangle). Every part of it is something you already know:
 
@@ -333,7 +342,10 @@ This one uses a right spherical triangle. The ecliptic and its longitude $\lambd
 
 **Problem.** The obliquity of the ecliptic is $\varepsilon = 23.44^\circ$. Find the Sun's declination and right ascension when its ecliptic longitude is $\lambda = 60^\circ$.
 
-{/* FIGURE: right spherical triangle with vertices gamma (vernal equinox), S (Sun on the ecliptic) and D (the point on the equator with the same RA as the Sun). Right angle at D. Angle at gamma is epsilon, hypotenuse gamma-S is lambda, leg gamma-D is alpha, leg D-S is delta. */}
+<figure className="fig">
+  <img src="/figures/positional-3-sun-triangle.svg" alt="A right spherical triangle with corners at the vernal equinox, the Sun on the ecliptic, and the point on the equator directly below the Sun" />
+  <figcaption>The right triangle for the Sun. γ is the vernal equinox, S is the Sun on the ecliptic, and D is the point on the equator directly below it. The right angle is at D.</figcaption>
+</figure>
 
 **Solution.** Draw a triangle with three corners: the vernal equinox $\gamma$, the Sun $S$, and the point $D$ on the celestial equator directly below the Sun. The angle at $D$ is $90^\circ$. The angle at $\gamma$ is the tilt $\varepsilon$ between the ecliptic and the equator. The hypotenuse $\gamma S$ is $\lambda$, the leg $\gamma D$ is $\alpha$, and the leg $DS$ is $\delta$.
 

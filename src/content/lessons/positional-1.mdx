@@ -17,7 +17,10 @@ Lesson 1.3 gives us the maths to convert between the two systems exactly. Until 
 
 ## The celestial sphere
 
-{/* FIGURE: observer at the centre of a sphere, with the zenith, nadir, horizon plane, north/south/east/west points and the celestial poles marked. */}
+<figure className="fig">
+  <img src="/figures/positional-1-celestial-sphere.svg" alt="A sphere around an observer, with the zenith, nadir, horizon, the four compass points and the celestial poles marked" />
+  <figcaption>You&apos;re the dot in the middle and the whole sky is painted on the sphere around you. The dashed gold line is Earth&apos;s rotation axis poking out through the celestial poles (drawn for an observer at latitude 40° N).</figcaption>
+</figure>
 
 A few words you'll see everywhere:
 
@@ -35,6 +38,11 @@ You need two numbers to point at something:
 
 - **Altitude** $h$ (sometimes $a$) is how far above the horizon it is, measured up along the vertical circle through it. That's $0^\circ$ at the horizon and $+90^\circ$ at the zenith, and negative if it's below the horizon. People also use the **zenith distance** $z = 90^\circ - h$, which is the same thing counted down from the top.
 - **Azimuth** $A$ is which way you'd turn to face it. You measure along the horizon, starting at **north** and going **east**: north is $0^\circ$, east is $90^\circ$, south is $180^\circ$, west is $270^\circ$.
+
+<figure className="fig">
+  <img src="/figures/positional-1-altaz.svg" alt="A star above the horizon with its altitude h measured up from the horizon and its azimuth A measured along the horizon from north through east" />
+  <figcaption>Altitude h is how far up the star is. Azimuth A is how far around the horizon you turn, from north through east, to face it.</figcaption>
+</figure>
 
 > **Annoying but important.** Not everyone agrees on azimuth. Some books measure from the south, some go westward. Always check what a problem says before you use a formula. In this guide, north is zero and you go through east, which is what most olympiad problems use.
 
@@ -69,6 +77,11 @@ The **hour angle** $H$ of an object is the angle along the celestial equator fro
 - $H > 0$ means it's west of the meridian and has already passed.
 - $H < 0$ (or between $12^{\mathrm h}$ and $24^{\mathrm h}$) means it's east of the meridian and still on its way up.
 
+<figure className="fig">
+  <img src="/figures/positional-1-equatorial.svg" alt="The celestial sphere with a star, its declination measured up from the equator, its right ascension measured along the equator from the vernal equinox, and its hour angle measured from the meridian" />
+  <figcaption>Right ascension α is measured along the equator from the vernal equinox γ. Declination δ is the angle off the equator. The hour angle H is how far the star is from your meridian, so H = LST − α.</figcaption>
+</figure>
+
 Hour angle grows by $15^\circ$ per sidereal hour, because that's how fast the sky turns. Declination doesn't change at all overnight.
 
 Here's the relation that ties everything together. **Local sidereal time** (LST) is the hour angle of the vernal equinox, or equivalently the right ascension of whatever is on your meridian right now. Then
@@ -87,7 +100,10 @@ A **sidereal day**, the time for the sky to turn a full $360^\circ$, is $23^{\ma
 
 Put an observer at geographic latitude $\varphi$ (positive north, negative south). Four facts connect the two systems, and each one comes from simple geometry. They do most of the work in this lesson.
 
-{/* FIGURE: side view of the meridian plane. Horizon as a horizontal line, zenith up, NCP raised above the north point by angle phi, equator tilted down toward the south point. Label zenith distance of the equator = phi. */}
+<figure className="fig">
+  <img src="/figures/positional-1-latitude.svg" alt="The sky seen edge-on in the meridian plane, showing the celestial pole raised by the latitude above the north horizon and the celestial equator tilted down toward the south" />
+  <figcaption>The sky edge-on, looking along the meridian, for an observer at latitude φ = 40° N. The pole sits φ above the north horizon and the equator sits φ away from the zenith. The green line is the daily path of a star with δ = +20°, with its upper and lower culminations marked.</figcaption>
+</figure>
 
 **1. The altitude of the celestial pole equals your latitude.**
 Stand at the North Pole and the NCP is straight overhead, altitude $90^\circ$. Stand on the equator and it sits on your northern horizon, altitude $0^\circ$. In between it's just $\varphi$ (ignoring refraction).
