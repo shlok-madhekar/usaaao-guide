@@ -1,0 +1,239 @@
+## Your sky is a clock and a compass
+
+Before GPS, sailors got their latitude, the date and the time from the sky. Olympiad problems love this. Here's a description of the night sky, where in the world are you, and what day is it? None of it needs new maths. You already have everything from the last four lessons. The rest is knowing what's up there, and a handful of tricks.
+
+By the end of this lesson you should be able to:
+
+- recognise the main constellations and bright stars, and roughly where they sit in right ascension and declination,
+- find the celestial poles from the stars around them,
+- work out your latitude from star altitudes in several different ways,
+- work out the date or the time from which stars are where.
+
+## Learn the sky in chunks
+
+There are 88 official constellations, and each one is a patch of sky with firm borders. You don't need all of them. You need maybe twenty, and you need them in the right places.
+
+Here's what's up in the evening for mid-northern latitudes:
+
+- **Winter:** Orion (Betelgeuse and Rigel), Taurus (Aldebaran), Canis Major (Sirius), Canis Minor (Procyon), Gemini (Castor and Pollux), Auriga (Capella).
+- **Spring:** Leo (Regulus), Boötes (Arcturus), Virgo (Spica), with the Big Dipper high overhead.
+- **Summer:** the **Summer Triangle**, made of Vega (Lyra), Deneb (Cygnus) and Altair (Aquila), plus Scorpius (Antares) and Sagittarius low in the south.
+- **Autumn:** Pegasus (the Great Square), Andromeda, Perseus and Cassiopeia, with Fomalhaut skimming the southern horizon.
+- **Always up in the north** (circumpolar from mid-northern latitudes): Ursa Major, Ursa Minor, Cassiopeia, Draco and Cepheus.
+- **The deep south:** Crux (the Southern Cross), Centaurus (Alpha and Beta Centauri), Carina (Canopus) and Eridanus (Achernar).
+
+You can measure angles on the sky with your hand held at arm's length. Roughly: a fingertip is $1^\circ$, a thumb is $2^\circ$, three middle fingers are $5^\circ$, a fist is $10^\circ$, and an outstretched hand span is $20^\circ$. Hands vary, so it's good for a quick check and bad for anything precise.
+
+## Bright stars worth knowing
+
+Olympiad problems usually hand you a table of coordinates. But if you roughly know where these stars are, wrong answers jump out at you. Coordinates are J2000, rounded, and $V$ is the apparent magnitude (lower is brighter; we'll sort out magnitudes properly in lesson 3.1).
+
+- Sirius ($\alpha$ CMa): $6^{\mathrm h}45^{\mathrm m}$, $-16.7^\circ$, $V = -1.46$
+- Canopus ($\alpha$ Car): $6^{\mathrm h}24^{\mathrm m}$, $-52.7^\circ$, $V = -0.74$
+- Alpha Centauri ($\alpha$ Cen): $14^{\mathrm h}40^{\mathrm m}$, $-60.8^\circ$, $V = -0.27$ (both stars together)
+- Arcturus ($\alpha$ Boo): $14^{\mathrm h}16^{\mathrm m}$, $+19.2^\circ$, $V = -0.05$
+- Vega ($\alpha$ Lyr): $18^{\mathrm h}37^{\mathrm m}$, $+38.8^\circ$, $V = +0.03$
+- Capella ($\alpha$ Aur): $5^{\mathrm h}17^{\mathrm m}$, $+46.0^\circ$, $V = +0.08$
+- Rigel ($\beta$ Ori): $5^{\mathrm h}15^{\mathrm m}$, $-8.2^\circ$, $V = +0.13$
+- Procyon ($\alpha$ CMi): $7^{\mathrm h}39^{\mathrm m}$, $+5.2^\circ$, $V = +0.34$
+- Betelgeuse ($\alpha$ Ori): $5^{\mathrm h}55^{\mathrm m}$, $+7.4^\circ$, $V \approx +0.5$ (it varies)
+- Achernar ($\alpha$ Eri): $1^{\mathrm h}38^{\mathrm m}$, $-57.2^\circ$, $V = +0.46$
+- Altair ($\alpha$ Aql): $19^{\mathrm h}51^{\mathrm m}$, $+8.9^\circ$, $V = +0.76$
+- Aldebaran ($\alpha$ Tau): $4^{\mathrm h}36^{\mathrm m}$, $+16.5^\circ$, $V = +0.86$
+- Antares ($\alpha$ Sco): $16^{\mathrm h}29^{\mathrm m}$, $-26.4^\circ$, $V = +0.96$
+- Spica ($\alpha$ Vir): $13^{\mathrm h}25^{\mathrm m}$, $-11.2^\circ$, $V = +0.97$
+- Pollux ($\beta$ Gem): $7^{\mathrm h}45^{\mathrm m}$, $+28.0^\circ$, $V = +1.14$
+- Fomalhaut ($\alpha$ PsA): $22^{\mathrm h}58^{\mathrm m}$, $-29.6^\circ$, $V = +1.16$
+- Deneb ($\alpha$ Cyg): $20^{\mathrm h}41^{\mathrm m}$, $+45.3^\circ$, $V = +1.25$
+- Regulus ($\alpha$ Leo): $10^{\mathrm h}08^{\mathrm m}$, $+12.0^\circ$, $V = +1.35$
+- Polaris ($\alpha$ UMi): $2^{\mathrm h}32^{\mathrm m}$, $+89.3^\circ$, $V = +1.98$
+
+Quick things to notice. Sirius is by far the brightest. Antares, Aldebaran and Betelgeuse look orange or red, and Rigel and Vega look blue-white (that's temperature, lesson 3.3). Regulus, Spica, Antares and Aldebaran sit close to the ecliptic, which is why the Moon and planets keep passing them. And Polaris, the famous one, is only the 48th-ish brightest star, so don't go looking for the brightest thing.
+
+## Finding north (and south)
+
+In the north, the pole star is the easy way. Find the Big Dipper, take the two stars at the end of the bowl (Merak and Dubhe), and follow the line they make up and away from the bowl. About five times the gap between them, you hit Polaris. Cassiopeia, the W-shaped group, sits on the other side of the pole from the Dipper. And Polaris is the end of the handle of the Little Dipper.
+
+<figure className="fig">
+  <img src="/figures/positional-5-polar-chart.svg" alt="A chart of the sky around the north celestial pole, showing the Big Dipper, the Little Dipper and Cassiopeia, with a dashed line through the two pointer stars to Polaris" />
+  <figcaption>The sky around the north celestial pole, as you'd see it looking up. The dashed line through Merak and Dubhe leads to Polaris. Star positions are approximate, and right ascension runs counterclockwise.</figcaption>
+</figure>
+
+Polaris is not exactly at the pole. It sits about $0.7^\circ$ from it, and it circles the pole once a day, so it's good to a degree or so and not better. We'll correct for that below.
+
+In the south there's no bright pole star. Use the Southern Cross instead: extend the long axis of the cross (from Gacrux through Acrux) about four and a half times its own length and you land near the south celestial pole. A second way is to draw the perpendicular bisector of the line between the two pointer stars (Alpha and Beta Centauri). Where it meets the long axis of the cross is the pole. There is a faint star near the pole, Sigma Octantis, but at magnitude $5.4$ it's hard to see.
+
+One more piece of orientation. Stars rise in the east and set in the west. Looking north from the northern hemisphere they circle the pole counterclockwise, and looking south from the southern hemisphere they circle the south pole clockwise.
+
+## Latitude from the sky
+
+The pole's altitude equals your latitude. Everything below is a way of getting at that.
+
+### From Polaris, with a correction
+
+If you measure Polaris's altitude $h$, you've almost got the latitude, but Polaris is a small circle's width away from the pole. Say its polar distance is $p \approx 0.7^\circ$ and its hour angle is $H_P = \mathrm{LST} - \alpha_P$, with $\alpha_P \approx 2^{\mathrm h}32^{\mathrm m}$. When Polaris is at upper culmination ($H_P = 0$) it's directly above the pole, so $h = \varphi + p$. At lower culmination ($H_P = 12^{\mathrm h}$) it's directly below, so $h = \varphi - p$. At $H_P = \pm 6^{\mathrm h}$ it's level with the pole and $h = \varphi$. In general,
+
+$$
+\varphi \approx h - p\cos H_P .
+$$
+
+### From a star on the meridian
+
+If you know a star's declination and you catch it crossing the meridian, then its zenith distance $z = 90^\circ - h$ gives the latitude (for a northern observer):
+
+$$
+\varphi = \delta + z \quad (\text{star south of the zenith}), \qquad \varphi = \delta - z \quad (\text{star north of the zenith}).
+$$
+
+That's just lesson 1.1's culmination formula turned around. For a southern observer, flip the signs of $\varphi$ and $\delta$ first.
+
+### From two culminations of one star
+
+You don't even need to know the star. If a circumpolar star crosses the meridian twice, once high and once low, and you measure both altitudes $h_u$ and $h_l$, you can get $\varphi$ and $\delta$. From lesson 1.1, $h_u$ and $h_l$ depend on $\varphi$ and $\delta$ in two different ways depending on whether the star passes north or south of the zenith at upper culmination:
+
+- **North of the zenith** ($\delta \gt \varphi$): $\ \varphi = \dfrac{h_u + h_l}{2}$ and $\delta = 90^\circ - \dfrac{h_u - h_l}{2}$.
+- **South of the zenith** ($\delta \lt \varphi$): $\ \varphi = 90^\circ - \dfrac{h_u - h_l}{2}$ and $\delta = \dfrac{h_u + h_l}{2}$.
+
+Notice the roles of $\varphi$ and $\delta$ swap. Both answers are mathematically consistent, so the two altitudes alone can't tell you which is right. You need one extra fact, namely which side of the zenith the star was on when it was highest.
+
+### From a zenith star
+
+If a known star passes through your zenith, then $\varphi = \delta$. Polynesian navigators used exactly this: Arcturus has $\delta \approx +19^\circ$, so it passes overhead at about the latitude of Hawaii. They call it Hōkūleʻa, the "star of gladness".
+
+## Date and time from the sky
+
+Now for the clock and the calendar. The trick is to think of the Sun as just another star whose right ascension slowly changes: it goes through $24^{\mathrm h}$ in a year, so about $4$ minutes per day, or about $2$ hours per month. Its RA is $0^{\mathrm h}$ at the March equinox, $6^{\mathrm h}$ at the June solstice, $12^{\mathrm h}$ at the September equinox and $18^{\mathrm h}$ at the December solstice (lesson 1.2).
+
+Now use $\mathrm{LST} = H + \alpha$ on the Sun. **Local mean time** is the Sun's hour angle plus twelve hours, $\mathrm{LT} = H_\odot + 12^{\mathrm h}$. That's the clock time at your longitude, with the Sun pretended to move at a steady rate. Putting the two together,
+
+$$
+\mathrm{LST} = \alpha_\odot + (\mathrm{LT} - 12^{\mathrm h}).
+$$
+
+In words: the right ascension on your meridian is the Sun's right ascension plus the number of hours since noon. It's the same picture as a clock face.
+
+<figure className="fig">
+  <img src="/figures/positional-5-sky-clock.svg" alt="A view from above the north pole showing the Earth, the Sun to the right, and four observers whose meridian points at the Sun's right ascension at noon and at that plus 6, 12 and 18 hours at 6 pm, midnight and 6 am" />
+  <figcaption>Seen from above the north pole. At noon your meridian points straight at the Sun, so LST equals the Sun's RA. Every six hours later it has turned a quarter of the way round (counterclockwise) and LST has gone up by 6h.</figcaption>
+</figure>
+
+A few consequences are worth knowing by heart:
+
+- **At local midnight** the meridian points away from the Sun, so the stars crossing the meridian have $\alpha = \alpha_\odot + 12^{\mathrm h}$. The sky at midnight is the sky opposite the Sun.
+- **Stars rise earlier each night.** The sky turns once in a sidereal day, which is $3^{\mathrm m}56^{\mathrm s}$ shorter than a solar day. So a star rises, crosses the meridian and sets about $4$ minutes earlier each night, or about $2$ hours earlier each month.
+- **Stars near the Sun are lost in daylight.** That's why a star "comes out of the Sun's glare" at dawn and slowly moves to the evening sky over the months.
+
+Where's the Sun in the zodiac? These are the approximate dates it spends in each constellation along the ecliptic (the official boundaries aren't equal, and there are thirteen):
+
+- Capricornus: 20 Jan to 16 Feb. Aquarius: 16 Feb to 11 Mar. Pisces: 11 Mar to 18 Apr. Aries: 18 Apr to 13 May.
+- Taurus: 13 May to 21 Jun. Gemini: 21 Jun to 20 Jul. Cancer: 20 Jul to 10 Aug. Leo: 10 Aug to 16 Sep.
+- Virgo: 16 Sep to 30 Oct. Libra: 30 Oct to 23 Nov. Scorpius: 23 to 29 Nov. Ophiuchus: 29 Nov to 17 Dec. Sagittarius: 17 Dec to 20 Jan.
+
+How accurate is all this? The Sun's RA doesn't grow perfectly steadily (that's the obliquity effect from lesson 1.2), and mean time differs from the Sun's real position by up to about $16$ minutes (the equation of time, lesson 1.7). So you can get the date to within a few days and the time to within a quarter of an hour or so. That's plenty for most problems.
+
+You can also read the time straight off the circumpolar stars. The line from Polaris through a star of known right ascension points along that star's hour circle, so the angle it makes with straight up is its hour angle, and then $\mathrm{LST} = H + \alpha$. The sky is a 24-hour clock with one hand, turning $15^\circ$ per hour.
+
+## Worked examples
+
+### Example 1: latitude from Polaris
+
+**Problem.** You measure Polaris at an altitude of $41.9^\circ$ at the moment when $\mathrm{LST} = 2^{\mathrm h}32^{\mathrm m}$. What's your latitude?
+
+**Solution.** The hour angle of Polaris is $H_P = \mathrm{LST} - \alpha_P = 0$, so it's at upper culmination, directly above the pole. Then
+
+$$
+\varphi = h - p\cos 0 = 41.9^\circ - 0.7^\circ = 41.2^\circ\,\mathrm N .
+$$
+
+If you'd measured it when $\mathrm{LST} = 8^{\mathrm h}32^{\mathrm m}$ instead, $H_P = 6^{\mathrm h}$, $\cos H_P = 0$ and the altitude equals the latitude directly.
+
+### Example 2: latitude from Sirius
+
+**Problem.** Sirius has $\delta = -16.7^\circ$. It crosses your meridian at an altitude of $58.0^\circ$, due south. What's your latitude?
+
+**Solution.** The zenith distance is $z = 90^\circ - 58.0^\circ = 32.0^\circ$, and Sirius is south of the zenith, so
+
+$$
+\varphi = \delta + z = -16.7^\circ + 32.0^\circ = +15.3^\circ\,\mathrm N .
+$$
+
+Check with lesson 1.1: $h = 90^\circ - |\varphi - \delta| = 90^\circ - 32.0^\circ = 58.0^\circ$. ✓
+
+### Example 3: two culminations
+
+**Problem.** A circumpolar star has altitude $72^\circ$ at upper culmination and $22^\circ$ at lower culmination. Find $\varphi$ and $\delta$ if it passes north of the zenith at upper culmination. What if it passes south?
+
+**Solution.** North of the zenith:
+
+$$
+\varphi = \frac{72^\circ + 22^\circ}{2} = 47^\circ, \qquad \delta = 90^\circ - \frac{72^\circ - 22^\circ}{2} = 65^\circ .
+$$
+
+Check: $\delta = 65^\circ \gt \varphi = 47^\circ$, so it really is north of the zenith. ✓ South of the zenith the roles swap: $\varphi = 90^\circ - 25^\circ = 65^\circ$ and $\delta = 47^\circ$, which is also consistent. The altitudes alone can't tell the two cases apart, so you need to know which side of the zenith the star was on.
+
+### Example 4: date from the sky
+
+**Problem.** At 22:00 local mean time you notice Arcturus ($\alpha = 14^{\mathrm h}16^{\mathrm m}$) crossing your meridian. What's the date, roughly?
+
+**Solution.** Rearrange $\mathrm{LST} = \alpha_\odot + (\mathrm{LT} - 12^{\mathrm h})$ with $\mathrm{LST} = \alpha$:
+
+$$
+\alpha_\odot = 14^{\mathrm h}16^{\mathrm m} - (22^{\mathrm h} - 12^{\mathrm h}) = 4^{\mathrm h}16^{\mathrm m} .
+$$
+
+The Sun gains about $24^{\mathrm h}$ in $365.24$ days, so $4^{\mathrm h}16^{\mathrm m}$ is about $4.27/24 \times 365.24 \approx 65$ days after the March equinox, which is around 24 May. The true answer is a couple of days later, because the Sun's RA doesn't grow perfectly steadily.
+
+### Example 5: time from the sky
+
+**Problem.** On 21 December Betelgeuse ($\alpha = 5^{\mathrm h}55^{\mathrm m}$) is on your meridian. What's the local mean time?
+
+**Solution.** On 21 December $\alpha_\odot = 18^{\mathrm h}$. Then
+
+$$
+\mathrm{LT} = \alpha - \alpha_\odot + 12^{\mathrm h} = 5^{\mathrm h}55^{\mathrm m} - 18^{\mathrm h} + 12^{\mathrm h} = -0^{\mathrm h}05^{\mathrm m},
+$$
+
+which is $23^{\mathrm h}55^{\mathrm m}$, right around midnight. That's why Orion is the centrepiece of the midnight sky in the middle of winter.
+
+## Common mistakes
+
+- **Treating Polaris's altitude as the exact latitude.** It's off by up to $0.7^\circ$. For rough work that's fine. For a precise answer use the correction.
+- **Using northern formulas in the south.** Flip the signs of $\varphi$ and $\delta$ first, or you'll get nonsense.
+- **Forgetting the ambiguity with two culminations.** The altitudes give two consistent answers. You need to know which side of the zenith the star was on to pick one.
+- **Mixing mean time and sidereal time.** They're different clocks. LST gains $3^{\mathrm m}56^{\mathrm s}$ per day on LT, so don't swap one for the other.
+- **Taking $\alpha_\odot = 0$ on 1 January.** It's $0^{\mathrm h}$ on the March equinox, around 20 March.
+- **Treating "2 hours per month" as exact.** It's a good estimate, but the months aren't the same length and the RA isn't linear, so errors of a few days are normal.
+
+## Practice problems
+
+1. You measure Polaris's altitude as $52.3^\circ$ when $\mathrm{LST} = 14^{\mathrm h}32^{\mathrm m}$. What's your latitude? (Take $\alpha_P = 2^{\mathrm h}32^{\mathrm m}$ and $p = 0.7^\circ$.)
+2. A star with $\delta = -20^\circ$ crosses the meridian south of the zenith at an altitude of $55^\circ$. Find the latitude.
+3. A circumpolar star is seen at altitudes $70^\circ$ and $30^\circ$ at its two culminations, and passes north of the zenith when highest. Find $\varphi$ and $\delta$. What would they be if it passed south of the zenith instead?
+4. Vega ($\alpha = 18^{\mathrm h}37^{\mathrm m}$) crosses the meridian at 23:00 local mean time. What's the approximate date?
+5. On 21 March, at what local mean time does Sirius ($\alpha = 6^{\mathrm h}45^{\mathrm m}$) cross the meridian?
+6. Kochab ($\alpha = 14^{\mathrm h}51^{\mathrm m}$) is directly below Polaris. What's the local sidereal time?
+7. Orion's belt rises at 21:00 on 1 December. At about what time does it rise on 1 January?
+8. Using the fist rule, you find Polaris $3.5$ fists above the northern horizon. Estimate your latitude. Which is the bigger source of error, Polaris's offset from the pole, or the size of your fist?
+
+{/* TODO: link past USAAAO / IOAA problems on observing and reading the sky from the Problems page here. */}
+
+## Answers
+
+1. $H_P = 14^{\mathrm h}32^{\mathrm m} - 2^{\mathrm h}32^{\mathrm m} = 12^{\mathrm h}$, so it's at lower culmination and $\varphi = h + p = 52.3^\circ + 0.7^\circ = 53.0^\circ\,\mathrm N$.
+2. $z = 90^\circ - 55^\circ = 35^\circ$, and the star is south of the zenith, so $\varphi = \delta + z = -20^\circ + 35^\circ = 15^\circ\,\mathrm N$.
+3. North of the zenith: $\varphi = (70^\circ + 30^\circ)/2 = 50^\circ$ and $\delta = 90^\circ - 20^\circ = 70^\circ$. South of the zenith: $\varphi = 90^\circ - 20^\circ = 70^\circ$ and $\delta = 50^\circ$.
+4. $\alpha_\odot = 18^{\mathrm h}37^{\mathrm m} - 11^{\mathrm h} = 7^{\mathrm h}37^{\mathrm m}$, about $7.62/24\times 365.24 \approx 116$ days after 20 March, so around 13 July. (Mid-July is a good answer.)
+5. $\alpha_\odot \approx 0$, so $\mathrm{LT} = 6^{\mathrm h}45^{\mathrm m} - 0 + 12^{\mathrm h} = 18^{\mathrm h}45^{\mathrm m}$.
+6. Kochab below Polaris is at lower culmination, so $H = 12^{\mathrm h}$ and $\mathrm{LST} = H + \alpha = 12^{\mathrm h} + 14^{\mathrm h}51^{\mathrm m} = 26^{\mathrm h}51^{\mathrm m} = 2^{\mathrm h}51^{\mathrm m}$.
+7. 31 days at $3^{\mathrm m}56^{\mathrm s}$ per day is about $122$ minutes, so it rises about two hours earlier, near 19:00.
+8. $3.5\times 10^\circ \approx 35^\circ$, so $\varphi \approx 35^\circ\,\mathrm N$. Polaris's offset is under $1^\circ$, while a fist can easily be off by a degree or two each time you stack it, so the fist is the bigger source of error.
+
+## Summary
+
+- Know the main constellations by season and the dozen or so brightest stars with rough coordinates.
+- Find north with the Big Dipper's pointers (and Cassiopeia on the far side). In the south use the Southern Cross.
+- **Latitude:** from Polaris ($\varphi \approx h - p\cos H_P$), from a star on the meridian ($\varphi = \delta \pm z$), from two culminations (watch the ambiguity), or from a zenith star ($\varphi = \delta$).
+- **Date and time:** $\mathrm{LST} = \alpha_\odot + (\mathrm{LT} - 12^{\mathrm h})$. The Sun's RA is about $0^{\mathrm h}$, $6^{\mathrm h}$, $12^{\mathrm h}$, $18^{\mathrm h}$ at the four seasonal turning points and grows about $4$ minutes per day.
+- Stars rise about $4$ minutes earlier each night, and the midnight sky is the sky opposite the Sun.
+
+**Next:** lesson 1.6 follows the Sun itself: how its declination changes through the year, how long the day lasts, polar day and night, and shadows and sundials.
