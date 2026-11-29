@@ -286,8 +286,6 @@ The object is at about $(6^{\mathrm h}44^{\mathrm m},\ -20.7^\circ)$. Sanity che
 7. You convert a coordinate pair to a vector and find $x^2 + y^2 + z^2 = 1.07$. What's the most likely thing that went wrong?
 8. Vega is at $(l, b) = (67.45^\circ,\ +19.24^\circ)$ and Deneb at $(84.28^\circ,\ +2.00^\circ)$. Find their angular separation using galactic coordinates, then check it using their equatorial coordinates, $(279.23^\circ, +38.78^\circ)$ and $(310.36^\circ, +45.28^\circ)$.
 
-{/* TODO: link past USAAAO / IOAA problems on coordinate transformations from the Problems page here. */}
-
 ## Answers
 
 1. The arrow is $(\cos 10^\circ, 0, \sin 10^\circ) = (0.9848, 0, 0.1736)$. Apply $R_x(\varepsilon)$: $y' = 0.3978\times 0.1736 = 0.0691$ and $z' = 0.9175\times 0.1736 = 0.1593$. So $\lambda = \operatorname{atan2}(0.0691,\ 0.9848) = 4.0^\circ$ and $\beta = \arcsin(0.1593) = +9.2^\circ$.
@@ -298,6 +296,15 @@ The object is at about $(6^{\mathrm h}44^{\mathrm m},\ -20.7^\circ)$. Sanity che
 6. Horizon arrow: $(-\cos 60^\circ\cos 100^\circ,\ -\cos 60^\circ\sin 100^\circ,\ \sin 60^\circ) = (0.0868,\ -0.4924,\ 0.8660)$. Undo the tilt with $\varphi = 40^\circ$: $x_H = 0.7192$, $y_H = -0.4924$, $z_H = 0.4902$. So $\delta = +29.4^\circ$ and $H = \operatorname{atan2}(-0.4924,\ 0.7192) = -34.4^\circ = -2^{\mathrm h}17.5^{\mathrm m}$. Then $\alpha = 2^{\mathrm h}00^{\mathrm m} + 2^{\mathrm h}17.5^{\mathrm m} \approx 4^{\mathrm h}18^{\mathrm m}$. The object is $(4^{\mathrm h}18^{\mathrm m},\ +29.4^\circ)$, east of the meridian, which fits $H \lt 0$.
 7. A unit vector should have length exactly $1$, and rotations preserve length. So the usual culprit is the input: the RA or an angle was in the wrong units (hours instead of degrees, or radians instead of degrees), or there's an arithmetic slip in one component.
 8. In galactic coordinates: $\cos\Theta = \sin 19.24^\circ\sin 2.00^\circ + \cos 19.24^\circ\cos 2.00^\circ\cos(84.28^\circ - 67.45^\circ)$, which gives $\Theta \approx 23.84^\circ$. In equatorial coordinates the same formula with the other numbers gives $\Theta \approx 23.85^\circ$. They match to within the rounding of the inputs, because the separation doesn't depend on the system.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **IOAA 2025, Sky Map Observation, "Know your Time" (OM03)** (18 marks). Get an observer's latitude from how Orion sits on an altitude-azimuth map, then draw how it will look from another place and time, using the conversion formulas between hour angle, altitude, azimuth and declination. It's this lesson's positioning, drawn out. [Problem](https://olimpicos.net/files/ioaa/IOAA_2025_Q17-19.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2025_S17-19.pdf)
+- **USAAAO 2023 NAC, Long Question 2, "Interstellar Comet"** (40 points). A comet arrives from the direction of Altair. Find the orbit's eccentricity and size, then its inclination and node in the equatorial frame, its exit direction, and its proper motion in equatorial components. It needs coordinate transformations plus some orbital mechanics (unit 2). [Problem](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_S1-9.pdf)
+
+If you want one more, "Finding Friends" from lesson 1.3 is also a positioning problem, with the twist that the observer keeps moving.
 
 ## Summary
 
