@@ -1,0 +1,245 @@
+## The Sun is a slow star
+
+Everything in the last five lessons applies to the Sun. It's just a point on the sky with a right ascension and a declination, like Vega or Sirius. The only difference is that its coordinates change quickly enough to notice, about a degree a day, and that's what gives us seasons, long summer evenings, midnight sun and sundials.
+
+By the end of this lesson you should be able to:
+
+- find the Sun's declination for any date,
+- work out day length, sunrise and sunset times, and where on the horizon the Sun rises,
+- say where and when you get polar day, polar night, and an overhead Sun,
+- find the Sun's altitude and the length and direction of a shadow,
+- understand how a sundial works and why its hour lines are not evenly spaced.
+
+## Where the Sun is, by date
+
+From lesson 1.2 the Sun sits on the ecliptic, so its ecliptic latitude is zero and its longitude grows by about $0.9856^\circ$ per day from the March equinox. If $n$ is the number of days since 20 March,
+
+$$
+\lambda_\odot \approx \frac{360^\circ\, n}{365.242}, \qquad \sin\delta_\odot = \sin\varepsilon\,\sin\lambda_\odot .
+$$
+
+That second equation (derived in lesson 1.3) is the whole story of the seasons. The declination swings between $+\varepsilon$ at the June solstice and $-\varepsilon$ at the December solstice, with $\varepsilon \approx 23.44^\circ$.
+
+How fast does it change? Near the equinoxes the Sun's path crosses the equator at a slant, so the declination changes quickly, at about $\varepsilon \times 2\pi/365.24 \approx 0.40^\circ$ per day. Near the solstices the Sun is moving parallel to the equator, so the declination barely changes at all. That's why the days get longer fastest in spring and autumn and hardly change in midsummer.
+
+> **A rough calendar for $\delta_\odot$.** It's $0$ on 20 March, about $+10^\circ$ in mid-April, about $+15^\circ$ on 1 May, $+23.4^\circ$ on 21 June, then back down the same way. The southern half mirrors it.
+
+## Day length
+
+The Sun is up while its hour angle runs from $-H$ to $+H$, where $H$ is the hour angle at sunrise and sunset. From lesson 1.3,
+
+$$
+\cos H = -\tan\varphi\tan\delta_\odot , \qquad D = \frac{2H}{15^\circ/\mathrm{hr}} .
+$$
+
+Here $D$ is the length of the day in hours, with $H$ in degrees. A few things drop out of this:
+
+- **On the equator** ($\varphi = 0$): $\cos H = 0$, so $D = 12^{\mathrm h}$ all year, whatever the tilt.
+- **At an equinox** ($\delta = 0$): $\cos H = 0$ again, so $D = 12^{\mathrm h}$ everywhere. That's what "equinox" means.
+- **At a solstice** ($\delta = \pm\varepsilon$): $\cos H = \mp\tan\varphi\tan\varepsilon$. The longest and shortest days are mirror images, so $D_{\text{short}} = 24^{\mathrm h} - D_{\text{long}}$.
+- **Polar day or night:** the formula has no solution when $|\tan\varphi\tan\delta| \gt 1$, which means $|\delta| \gt 90^\circ - |\varphi|$. The Sun either never sets or never rises. Since $|\delta|$ can reach at most $\varepsilon$, this only happens poleward of $90^\circ - \varepsilon = 66.56^\circ$. Those are the Arctic and Antarctic Circles.
+- **An overhead Sun** needs $\delta = \varphi$, so it can only happen between $-\varepsilon$ and $+\varepsilon$. Those are the tropics.
+
+So the tilt of the axis literally draws the climate-zone lines on the map.
+
+<figure className="fig">
+  <img src="/figures/positional-6-day-length.svg" alt="A graph of hours of daylight through the year for latitudes 0, 20, 40, 60 and 70 degrees north, showing larger swings at higher latitude and a polar day and night plateau at 70 degrees" />
+  <figcaption>Hours of daylight through the year (geometric, no refraction). The equator is stuck at 12 hours. The higher the latitude, the bigger the swing. At 70° N the flat top is polar day and the flat bottom is polar night.</figcaption>
+</figure>
+
+### A more honest sunrise
+
+The formula treats the Sun as a single point and ignores the atmosphere. In real life sunrise is when the **top edge** of the Sun touches the horizon. Refraction lifts the Sun by about $34'$ near the horizon and its apparent radius is about $16'$, so the Sun's centre is at about $h_0 \approx -50' = -0.833^\circ$ at sunrise. Put $h = h_0$ into the altitude formula from lesson 1.3:
+
+$$
+\cos H = \frac{\sin h_0 - \sin\varphi\sin\delta}{\cos\varphi\cos\delta}, \qquad h_0 = -0.833^\circ .
+$$
+
+On the equator at an equinox that gives $D = 12^{\mathrm h}07^{\mathrm m}$ instead of exactly twelve hours. At higher latitudes the Sun skims the horizon at a shallow angle, so the effect is bigger.
+
+**Twilight** uses the same formula with a different $h_0$. Civil twilight ends when the Sun's centre is $6^\circ$ below the horizon, nautical at $12^\circ$ and astronomical at $18^\circ$. On the equator at an equinox, the Sun drops $15^\circ$ per hour straight down, so measured from sunset these end after about $21$ minutes, $45$ minutes and $1^{\mathrm h}09^{\mathrm m}$. If the right-hand side of the equation drops below $-1$, the Sun never gets that low. At $52^\circ\,\mathrm N$ near the June solstice that happens for $h_0 = -18^\circ$, so there's no real night at all. That's a "white night".
+
+## Where the Sun goes during the day
+
+At local solar noon the Sun is on the meridian, so lesson 1.1's culmination formula applies directly:
+
+$$
+h_{\text{noon}} = 90^\circ - |\varphi - \delta_\odot| .
+$$
+
+For the azimuth at any time you can use the equatorial-to-horizon relations from lessons 1.3 and 1.4. Measured from the south, going west:
+
+$$
+\tan A_S = \frac{\sin H}{\sin\varphi\cos H - \cos\varphi\tan\delta_\odot} .
+$$
+
+(Add $180^\circ$ if you want the usual north-based azimuth.) And at sunrise and sunset the formula from lesson 1.3 gives
+
+$$
+\cos A_{\text{rise}} = \frac{\sin\delta_\odot}{\cos\varphi} .
+$$
+
+In summer in the northern hemisphere $\delta_\odot \gt 0$, so $A_{\text{rise}} \lt 90^\circ$: the Sun rises north of east. In winter it rises south of east. Only at the equinoxes does it rise due east and set due west.
+
+<figure className="fig">
+  <img src="/figures/positional-6-sun-paths.svg" alt="The sky at latitude 40 degrees north with the Sun's daily path drawn for the June solstice, an equinox and the December solstice, showing how the path is higher, longer and rises further north in summer" />
+  <figcaption>The Sun's daily path at 40° N. In summer it rises north of east, climbs high and takes a long arc. In winter it rises south of east, stays low, and the arc is short. The faint dashed parts are the stretch below the horizon.</figcaption>
+</figure>
+
+## Shadows
+
+A vertical stick of height $L$ casts a shadow of length
+
+$$
+\ell = L\cot h = \frac{L}{\tan h},
+$$
+
+pointing directly away from the Sun, so the shadow's azimuth is the Sun's azimuth plus $180^\circ$. At local noon the shadow points due north or south and its length is
+
+$$
+\ell_{\text{noon}} = L\tan|\varphi - \delta_\odot| .
+$$
+
+It's zero when the Sun is overhead, and it's long when the Sun is low. In the northern tropics at noon, you can even see shadows flip direction through the year, from pointing south to pointing north when the Sun passes to the north of you.
+
+### Measuring the Earth with a shadow
+
+Eratosthenes used this idea. On the summer solstice the Sun was straight overhead at Syene (near the Tropic of Cancer), but at Alexandria, due north, a vertical stick still cast a shadow, corresponding to a Sun about $7.2^\circ$ from the zenith. That angle is the difference in latitude. If the two cities are a distance $s$ apart, the circumference of the Earth is
+
+$$
+C = \frac{360^\circ}{\Delta\varphi}\, s .
+$$
+
+With $\Delta\varphi = 7.2^\circ$ that's $50\,s$. It's the same trick as the star-altitude method in lesson 1.5, only with the Sun.
+
+## Sundials
+
+A sundial turns the Sun's hour angle into a direction on the ground. The classic design is a horizontal dial with a **gnomon**, a flat blade that points toward the north celestial pole (tilted up from the horizontal by the latitude $\varphi$). The shadow of the gnomon's edge falls along the plane containing the gnomon and the Sun, and the hour angle tells you which plane that is.
+
+Where do the hour lines go? In lesson 1.4's hour-angle frame, the plane through the pole axis and the Sun contains the point on the equator at the Sun's hour angle, $(\cos H, \sin H, 0)$. Tilt that into the horizon frame and find where the plane meets the horizontal ground, and you get a line at an angle $\theta$ from the noon line with
+
+$$
+\tan\theta = \sin\varphi\,\tan H .
+$$
+
+Since $\sin\varphi \lt 1$, the lines are bunched closer than $15^\circ$ per hour near noon and spread wider toward 6 am and 6 pm. At the pole ($\sin\varphi = 1$) the spacing is exactly $15^\circ$ per hour, and on the equator it degenerates to just three lines.
+
+<figure className="fig">
+  <img src="/figures/positional-6-sundial.svg" alt="A semicircular sundial plate showing the hour lines from 6 to 6 at latitude 40 degrees north, tightly packed near noon and widening toward the horizontal 6 o'clock lines, with evenly spaced 15 degree lines dashed for comparison" />
+  <figcaption>The hour lines of a horizontal sundial at 40° N (solid), against evenly spaced 15° lines (dashed). The lines crowd together near noon and spread out toward 6 am and 6 pm.</figcaption>
+</figure>
+
+This is the dial's local **apparent solar time**, with noon when the Sun crosses your meridian. The clock on the wall can differ from it, and by how much is lesson 1.7.
+
+A vertical stick is a different (and harder) animal: its shadow tip traces a curve, and the shadow *direction* is just the opposite of the Sun's azimuth, so the angles between successive hour shadows depend on the date. On the equinoxes the tip of a vertical stick's shadow moves along a straight line, east to west, because the Sun then moves along the celestial equator and its rays sweep out a plane.
+
+## Seasons aren't about distance
+
+It's tempting to think summer is when Earth is closest to the Sun. It isn't: Earth is closest (perihelion) in early January, when it's winter in the north. The seasons come from the tilt. In summer the Sun is higher (so sunlight is more concentrated) and up for longer.
+
+The seasons aren't equal in length either. The Earth moves fastest near perihelion, so the northern winter is the shortest season. The astronomical seasons in the northern hemisphere last about $92.8$ days (spring), $93.6$ (summer), $89.8$ (autumn) and $89.0$ (winter), which add up to $365.2$ days. Same orbit, same tilt, different lengths. That's Kepler's second law doing its thing.
+
+## Worked examples
+
+### Example 1: when is the declination $+10^\circ$?
+
+**Problem.** Roughly what date does the Sun reach $\delta = +10^\circ$ in spring?
+
+**Solution.** From $\sin\delta = \sin\varepsilon\sin\lambda$,
+
+$$
+\sin\lambda = \frac{\sin 10^\circ}{\sin 23.44^\circ} = 0.4365 \ \Rightarrow\ \lambda = 25.9^\circ .
+$$
+
+That's $n = 25.9^\circ\times 365.242/360^\circ \approx 26$ days after 20 March, so about 15 April.
+
+### Example 2: the longest day at $52^\circ$ N
+
+**Problem.** Find the length of the day at $\varphi = 52^\circ\,\mathrm N$ on the June solstice, first geometrically, then including refraction and the Sun's size.
+
+**Solution.** Geometrically, $\cos H = -\tan 52^\circ\tan 23.44^\circ = -1.2799\times 0.4335 = -0.5548$, so $H = 123.7^\circ$ and $D = 2H/15 = 16.49$ h, which is about $16^{\mathrm h}30^{\mathrm m}$.
+
+With $h_0 = -0.833^\circ$:
+
+$$
+\cos H = \frac{\sin(-0.833^\circ) - \sin 52^\circ\sin 23.44^\circ}{\cos 52^\circ\cos 23.44^\circ} = \frac{-0.0145 - 0.3135}{0.5649} = -0.5810,
+$$
+
+so $H = 125.5^\circ$ and $D = 16.74$ h, about $16^{\mathrm h}44^{\mathrm m}$. Including the atmosphere and the Sun's disk adds about a quarter of an hour.
+
+### Example 3: sunset in winter
+
+**Problem.** At $\varphi = 40^\circ\,\mathrm N$ on the December solstice, at what local solar time does the Sun set? (Geometric, no refraction.)
+
+**Solution.** Here $\delta = -23.44^\circ$, so $\cos H = -\tan 40^\circ\tan(-23.44^\circ) = +0.3637$ and $H = 68.7^\circ = 4^{\mathrm h}35^{\mathrm m}$. The Sun sets $4^{\mathrm h}35^{\mathrm m}$ after noon, at about 16:35 solar time. By symmetry sunrise is at about 07:25, and the day is $2H/15 = 9^{\mathrm h}09^{\mathrm m}$ long.
+
+### Example 4: noon shadows
+
+**Problem.** A $1$ m stick stands vertically at $\varphi = 40^\circ\,\mathrm N$. How long is its shadow at local noon on the June and December solstices?
+
+**Solution.** In June, $\ell = \tan|40^\circ - 23.44^\circ| = \tan 16.56^\circ = 0.30$ m. In December, $\ell = \tan|40^\circ + 23.44^\circ| = \tan 63.44^\circ = 2.00$ m. The winter shadow is almost seven times longer.
+
+### Example 5: spacing of sundial hour lines
+
+**Problem.** For a horizontal sundial at $\varphi = 40^\circ\,\mathrm N$, find the angle of the hour lines for 1, 2 and 3 pm from the noon line.
+
+**Solution.** The hour angles are $H = 15^\circ$, $30^\circ$, $45^\circ$, and $\tan\theta = \sin 40^\circ\tan H$:
+
+$$
+\theta_1 = \arctan(0.6428\times 0.2679) = 9.8^\circ, \quad \theta_2 = \arctan(0.6428\times 0.5774) = 20.4^\circ, \quad \theta_3 = \arctan(0.6428\times 1) = 32.7^\circ .
+$$
+
+The gaps are $9.8^\circ$, $10.6^\circ$ and $12.4^\circ$, all less than $15^\circ$ and growing, exactly as the diagram shows.
+
+## Common mistakes
+
+- **Using the wrong sign for $\delta$ in winter.** In the northern winter $\delta_\odot$ is negative, which makes $-\tan\varphi\tan\delta$ positive and the day short. Keep the signs.
+- **Forgetting that the geometric day isn't the real day.** Refraction and the Sun's size add several minutes. Check whether a problem wants them.
+- **Mixing up the hemispheres.** For the southern hemisphere flip the signs of $\varphi$ and $\delta$ first, then use the northern formulas.
+- **Using clock time instead of solar time.** $H = 15^\circ\times(t_{\text{solar}} - 12^{\mathrm h})$. A clock can be ahead or behind this, by amounts we'll sort out in lesson 1.7.
+- **Mixing up noon altitude with a general altitude.** $90^\circ - |\varphi - \delta|$ only holds on the meridian.
+- **Thinking the seasons come from distance.** They come from the tilt.
+
+## Practice problems
+
+1. Estimate the Sun's declination $30$ days after the March equinox.
+2. Find the length of the day at $\varphi = 60^\circ\,\mathrm N$ on the June solstice and on the December solstice (geometric).
+3. At what northern latitude does the longest day last exactly $15$ hours (geometric)?
+4. Find the Sun's noon altitude at $\varphi = 35^\circ\,\mathrm N$ on each equinox and solstice.
+5. A $2$ m pole stands vertically at $\varphi = 52^\circ\,\mathrm N$. How long is its shadow at local noon on the March equinox?
+6. For a horizontal sundial at $\varphi = 52^\circ\,\mathrm N$, find the angle between the noon line and the 3 pm hour line.
+7. At $\varphi = 52^\circ\,\mathrm N$, find the azimuth of sunrise on the June solstice.
+8. On a day when the Sun's declination is $-10^\circ$, poleward of what northern latitude does the Sun not rise at all?
+
+## Answers
+
+1. $\lambda = 360^\circ\times 30/365.242 = 29.6^\circ$, so $\sin\delta = 0.3978\times\sin 29.6^\circ = 0.196$ and $\delta \approx +11.3^\circ$.
+2. $\cos H = -\tan 60^\circ\tan 23.44^\circ = -0.7508$, so $H = 138.7^\circ$ and $D = 18.49$ h $\approx 18^{\mathrm h}29^{\mathrm m}$ in June. In December it's the mirror image, $24^{\mathrm h} - 18^{\mathrm h}29^{\mathrm m} = 5^{\mathrm h}31^{\mathrm m}$.
+3. $H = 15\times 15/2 = 112.5^\circ$, so $\cos H = -0.3827 = -\tan\varphi\tan 23.44^\circ$, giving $\tan\varphi = 0.883$ and $\varphi = 41.4^\circ\,\mathrm N$.
+4. Equinoxes: $90^\circ - 35^\circ = 55^\circ$. June solstice: $90^\circ - |35^\circ - 23.44^\circ| = 78.4^\circ$. December solstice: $90^\circ - (35^\circ + 23.44^\circ) = 31.6^\circ$.
+5. The noon altitude is $90^\circ - 52^\circ = 38^\circ$, so $\ell = 2\cot 38^\circ = 2.56$ m.
+6. $\tan\theta = \sin 52^\circ\tan 45^\circ = 0.788$, so $\theta = 38.2^\circ$ (not $45^\circ$).
+7. $\cos A = \sin 23.44^\circ/\cos 52^\circ = 0.6461$, so $A = 49.8^\circ$. The Sun rises $40.2^\circ$ north of east.
+8. No sunrise needs $|\delta| \gt 90^\circ - |\varphi|$, so $10^\circ \gt 90^\circ - \varphi$ and $\varphi \gt 80^\circ\,\mathrm N$. (Since $\delta$ is negative there, it's polar night in the north. The south pole region has polar day.)
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **USAAAO 2021 NAC, Short Question 5, "Winter sunset"** (5 points). An astronomer in Chicago on the winter solstice knows the local true solar time and wants to know how long until sunset. It's Example 3 with different numbers. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2021_Championship_Q1-10.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2021_Championship_S1-10.pdf)
+- **USAAAO 2022 NAC, Short Question 4, "Posidonius Earth Measurement"** (10 points). Estimate the Earth's radius from how high Canopus gets at two places on the same meridian, 800 km apart. It's the Eratosthenes idea with a star. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2022_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2022_Championship_S1-9.pdf)
+- **IOAA 2019, Theory Problem 6, "The height of the chimney of Tiszaújváros power plant"** (20 points). Use shadow lengths from satellite images taken near the solstices to decide which date has the longer shadow, when the satellite passes over, and how tall the chimney is. [Problem](https://olimpicos.net/files/ioaa/IOAA_2019_Q1-14.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2019_S1-14.pdf)
+- **USAAAO 2026 NAC, Problem 4, "Solar Observations"** (20 points). An astronomer logs the Sun's coordinates at the same clock time every day. From one day's change in declination, work out the dates. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2026_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2026_Championship_S1-9.pdf)
+- **USAAAO 2022 NAC, Long Question 2, "The Sundial I"** (45 points). A sundial on a south-facing wall has curves for the equinoxes and solstices. Match days to curves, prove that a vertical stick's shadow tip traces a straight line on equinox days, and work out the orientation of the wall. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2022_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2022_Championship_S1-9.pdf)
+- **USAAAO 2023 NAC, Long Question 1, "The Sundial II"** (45 points). A vertical stick was probably slightly tilted. From the measured angles between hourly shadow lines on 20 March at 40° N, reconstruct the tilt. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_S1-9.pdf)
+
+## Summary
+
+- The Sun sits on the ecliptic: $\lambda_\odot \approx 360^\circ n/365.242$ and $\sin\delta_\odot = \sin\varepsilon\sin\lambda_\odot$, so $\delta$ swings between $\pm 23.44^\circ$ and changes fastest, about $0.4^\circ$ per day, at the equinoxes.
+- **Day length:** $\cos H = -\tan\varphi\tan\delta$ and $D = 2H/15^\circ$. It's $12$ hours at the equator and at every equinox. Polar day and night happen when $|\delta| \gt 90^\circ - |\varphi|$, poleward of $66.56^\circ$. The Sun can be overhead only within $\pm 23.44^\circ$.
+- **More honest sunrise:** use $h_0 = -0.833^\circ$ for refraction and the Sun's size. Twilights use $-6^\circ$, $-12^\circ$ and $-18^\circ$.
+- **Noon altitude:** $90^\circ - |\varphi - \delta|$. **Sunrise azimuth:** $\cos A = \sin\delta/\cos\varphi$.
+- **Shadows:** $\ell = L\cot h$, pointing opposite to the Sun. A sundial's hour lines obey $\tan\theta = \sin\varphi\tan H$, so they bunch up near noon.
+- The seasons come from the tilt, not the distance, and they're not equal in length.
+
+**Next:** lesson 1.7 sorts out time: why the clock and the Sun disagree (the equation of time), Julian dates, time zones, calendars and precession.
