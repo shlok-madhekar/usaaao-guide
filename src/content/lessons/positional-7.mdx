@@ -1,0 +1,312 @@
+## Why there are so many clocks
+
+"What time is it?" has at least five honest answers. The sky has its own clock (the stars), the Sun has another, your phone has a third, and the calendar is a fourth thing that's only loosely related to any of them. Most of the headaches in positional astronomy come from mixing these up. This lesson sorts them out.
+
+By the end you should be able to:
+
+- explain the difference between sidereal and solar days, and convert between sidereal and clock intervals,
+- use the equation of time to go between a sundial and a watch,
+- turn a clock time, a date and a longitude into local sidereal time,
+- compute Julian dates and handle calendar dates correctly,
+- describe precession and use the formulas that update coordinates.
+
+## Sidereal day and solar day
+
+A **sidereal day** is the time for the Earth to turn $360^\circ$ relative to the stars: $23^{\mathrm h}56^{\mathrm m}04.09^{\mathrm s}$. A **solar day** is the time for the Sun to return to your meridian, and its mean value is exactly $24^{\mathrm h}$. Why the difference? During the day the Earth also moves about $1^\circ$ along its orbit, so after one full turn the Sun hasn't come back to the meridian yet. The Earth has to turn about $1^\circ$ more, which takes about $3^{\mathrm m}56^{\mathrm s}$.
+
+<figure className="fig">
+  <img src="/figures/positional-7-sidereal-solar.svg" alt="The Earth at two points on its orbit one sidereal day apart, with a line to the distant star staying parallel while the direction to the Sun has changed, so an extra turn is needed" />
+  <figcaption>After one sidereal day the distant star is back on your meridian, but the Sun has shifted because the Earth moved along its orbit. The extra turn is the extra 3 min 56 s.</figcaption>
+</figure>
+
+You can make that exact. If $T_{\text{rot}}$ is the rotation period relative to the stars and $P$ is the orbital period, the spin has to beat the orbit by one full turn, so
+
+$$
+\frac{1}{T_{\text{sol}}} = \frac{1}{T_{\text{rot}}} - \frac{1}{P} \quad (\text{prograde spin}), \qquad \frac{1}{T_{\text{sol}}} = \frac{1}{T_{\text{rot}}} + \frac{1}{P} \quad (\text{retrograde spin}).
+$$
+
+Multiply by $P$ and you get a counting rule that's easy to remember: a year contains one fewer solar day than sidereal days for prograde spin, and one more for retrograde. For Earth that's $365.256$ solar days against $366.256$ sidereal days per year, so
+
+$$
+T_{\text{sid}} = \frac{365.25636}{366.25636}\times 86400\ \mathrm s = 86164.1\ \mathrm s .
+$$
+
+This works for any planet. Venus spins backwards, so the Sun rises in the west there, and its solar day ($116.75$ Earth days) is *shorter* than its sidereal day ($243$ days).
+
+Because sidereal days are shorter, **sidereal time runs fast**. An interval measured in sidereal time is
+
+$$
+\Delta(\text{sidereal}) = 1.00273791\,\Delta(\text{solar}),
+$$
+
+so over one day LST gains $3^{\mathrm m}56.6^{\mathrm s}$ on the clock, about two hours per month. That's the same fact as "stars rise four minutes earlier each night" from lesson 1.5.
+
+## Apparent solar time and the equation of time
+
+A sundial reads **apparent solar time**, based on the real Sun's hour angle. But the real Sun doesn't move at a perfectly steady rate along the celestial equator. So we define **mean solar time**, the time kept by an imaginary "mean Sun" that does move at a constant rate. The difference is the **equation of time**,
+
+$$
+E = \text{(apparent time)} - \text{(mean time)} = \alpha_{\text{mean}} - \alpha_{\text{true}} ,
+$$
+
+and it's positive when a sundial is ahead of a good watch.
+
+It has two causes, and they have different periods:
+
+1. **The orbit is an ellipse.** By Kepler's second law Earth moves faster near perihelion (early January), so the Sun's ecliptic longitude races ahead of the mean value. This gives a once-a-year wobble.
+2. **The ecliptic is tilted.** Even a perfectly steady motion along the ecliptic gives an uneven motion in right ascension (lesson 1.2's $\tan\alpha = \cos\varepsilon\tan\lambda$). This gives a twice-a-year wobble.
+
+To first order in $e$ and the tilt, these add to
+
+$$
+E \approx -7.66\sin M + 9.86\sin 2\lambda \quad\text{(minutes)},
+$$
+
+where $M$ is the Sun's mean anomaly and $\lambda$ its true ecliptic longitude. The $7.66$ is $2e$ converted to minutes, and the $9.86$ is $\tan^2(\varepsilon/2)$ converted to minutes. (One radian of right ascension is $229.18$ minutes of time.) For a given date you can find the inputs with, where $d$ is the number of days since J2000.0 (JD $- 2451545.0$):
+
+$$
+M = 357.529^\circ + 0.98560028^\circ d, \qquad L = 280.460^\circ + 0.98564736^\circ d, \qquad \lambda = L + 1.915^\circ\sin M + 0.020^\circ\sin 2M .
+$$
+
+<figure className="fig">
+  <img src="/figures/positional-7-equation-of-time.svg" alt="A graph of the equation of time through 2026 showing the total curve, the once-a-year eccentricity wave and the twice-a-year obliquity wave, with a maximum of plus 16.4 minutes in early November and a minimum of minus 14.2 minutes in mid-February" />
+  <figcaption>The equation of time through the year, and the two waves that add up to it. The sundial is ahead of the clock by up to 16.4 minutes in early November and behind by up to 14.2 minutes in mid-February. It's zero four times a year.</figcaption>
+</figure>
+
+The curve is zero around 15 April, 13 June, 1 September and 25 December. Notice something that trips people up: the extremes of $E$ don't fall on the solstices. They fall where the *rate of change* of $E$ is zero, which is when the true solar day is exactly 24 hours long.
+
+### The analemma
+
+If you photograph the Sun at the same clock time every day for a year, it traces a **figure-8** called the analemma. Its height is the Sun's declination, swinging from $-23.4^\circ$ to $+23.4^\circ$. Its width is the equation of time: the Sun is ahead or behind where the mean Sun would be at that clock time. The lower loop is larger because in winter the two effects add up to the largest swings.
+
+<figure className="fig">
+  <img src="/figures/positional-7-analemma.svg" alt="A figure-eight analemma plotted as the Sun's declination against the equation of time, with the first of each month marked, a larger lower loop and a smaller upper loop" />
+  <figcaption>The analemma for 2026, with the 1st of each month marked. Height is the Sun's declination and width is the equation of time. West is to the right.</figcaption>
+</figure>
+
+## Longitude, zone time and universal time
+
+Because the Earth turns $15^\circ$ per hour, every $15^\circ$ of longitude to the east shifts local mean time one hour ahead. If $\lambda$ is the longitude (positive east):
+
+$$
+\mathrm{LMT} = \mathrm{UT} + \frac{\lambda}{15^\circ}\ \text{hours} .
+$$
+
+Nobody lives by that, because every town would have its own time. Instead we have time zones, where the clock reads a whole number of hours away from UT. If your zone's standard meridian is at $\lambda_{\text{std}}$, then
+
+$$
+\mathrm{LMT} - (\text{zone time}) = \frac{\lambda - \lambda_{\text{std}}}{15^\circ}\ \text{hours} = 4\ \text{minutes per degree}.
+$$
+
+To find when the Sun is on your meridian (apparent noon), combine this with the equation of time: apparent noon is when apparent time is $12^{\mathrm h}$, so mean time is $12^{\mathrm h} - E$, and the clock reads
+
+$$
+t_{\text{noon, clock}} = 12^{\mathrm h} - E - \frac{\lambda - \lambda_{\text{std}}}{15^\circ}\ \text{hours}.
+$$
+
+A quick word on the alphabet of universal times. **UT1** is tied to the Earth's actual rotation. **UTC** is the clock standard, kept within $0.9$ s of UT1 by occasional leap seconds, so for sidereal-time work you can treat UTC as UT. **TT** (terrestrial time) is a perfectly uniform scale used for ephemerides, and it currently runs about $69$ s ahead of UTC. None of that matters for olympiad calculations unless a problem says so.
+
+## Julian dates
+
+Calendars are a mess (months of different lengths, leap years), so astronomers just count days. The **Julian date** (JD) is the number of days since noon UT on 1 January 4713 BC. Two things to remember: a JD day starts at *noon*, so midnight UT always ends in $.5$, and the standard reference epoch **J2000.0** is JD $= 2451545.0$ (2000 January 1, 12:00 UT).
+
+To get the JD for a Gregorian date with year $Y$, month $M$, and day $D$ (including the fraction of the day), first, if $M \le 2$, replace $Y \to Y - 1$ and $M \to M + 12$. Then
+
+$$
+A = \lfloor Y/100\rfloor, \qquad B = 2 - A + \lfloor A/4\rfloor,
+$$
+
+$$
+\mathrm{JD} = \lfloor 365.25\,(Y + 4716)\rfloor + \lfloor 30.6001\,(M + 1)\rfloor + D + B - 1524.5 .
+$$
+
+(The floor brackets mean "round down". This works for any Gregorian date after 15 October 1582.) Two cousins you'll see: the **Julian century** $T = (\mathrm{JD} - 2451545.0)/36525$, and the **modified Julian date** $\mathrm{MJD} = \mathrm{JD} - 2400000.5$, which has smaller numbers and starts at midnight.
+
+For subtracting two dates JD is wonderful, because the difference is just the number of days between them.
+
+## Sidereal time from the clock
+
+Now the big one. Lesson 1.1 gave $H = \mathrm{LST} - \alpha$, but that's no use if all you know is the date, the time and where you are. The **Greenwich mean sidereal time** at a given instant is, to a very good approximation,
+
+$$
+\mathrm{GMST} = 18.697374558^{\mathrm h} + 24.06570982441908^{\mathrm h}\times(\mathrm{JD} - 2451545.0) \pmod{24^{\mathrm h}},
+$$
+
+with JD in UT. That big coefficient is just $24^{\mathrm h}\times 1.0027379$, because sidereal time runs fast. Your own longitude shifts it:
+
+$$
+\mathrm{LST} = \mathrm{GMST} + \frac{\lambda}{15^\circ}\quad(\lambda\ \text{positive east}).
+$$
+
+Sanity check: at J2000.0 itself the JD difference is zero and $\mathrm{GMST} = 18^{\mathrm h}41^{\mathrm m}50.5^{\mathrm s}$, the well-known value.
+
+To go backwards (find the clock time when LST has a given value) find the GMST at $0^{\mathrm h}$ UT on your date, then
+
+$$
+\mathrm{UT} = \frac{\mathrm{LST} - \lambda/15^\circ - \mathrm{GMST}_0}{1.00273791},
+$$
+
+reducing the numerator into $[0^{\mathrm h}, 24^{\mathrm h})$ first. The factor at the bottom converts a sidereal interval back to a solar one.
+
+## Calendars and years
+
+There are several kinds of year, and each is "the" year for a different question:
+
+- **Sidereal year**, $365.25636$ d: Earth returns to the same place among the stars.
+- **Tropical year**, $365.24219$ d: the Sun returns to the vernal equinox. This is the year of the seasons, and it's the one calendars have to follow.
+- **Anomalistic year**, $365.25964$ d: Earth returns to perihelion.
+
+The tropical year is shorter than the sidereal year because the equinox moves toward the Sun (we'll see how in a moment). If $T_{\text{prec}} \approx 25\,772$ yr is the precession period,
+
+$$
+\frac{1}{T_{\text{trop}}} = \frac{1}{T_{\text{sid}}} + \frac{1}{T_{\text{prec}}} \quad\Longrightarrow\quad T_{\text{trop}} \approx T_{\text{sid}} - 0.01417\ \text{d}.
+$$
+
+Calendars try to keep the seasons in place:
+
+- The **Julian calendar** has a leap year every $4$ years, giving a mean year of $365.25$ days. That's $0.0078$ d too long, so it drifts by one day every $\approx 128$ years. By 1582 the drift had reached about $10$ days.
+- The **Gregorian calendar** drops three leap years every $400$ years (century years not divisible by $400$), so its mean year is $365 + 97/400 = 365.2425$ days. The error is only $0.0003$ d per year, about one day in $3\,300$ years.
+
+The 1582 reform removed $10$ days (4 October was followed by 15 October) to put the equinox back where it was in AD 325.
+
+## Precession
+
+The Earth is a spinning top with the Sun and the Moon tugging on its equatorial bulge. The axis doesn't stay fixed. It traces a cone of half-angle $\varepsilon$ around the ecliptic pole $K$, once every $\approx 25\,800$ years. As a result the celestial pole wanders and the vernal equinox slides **westward** along the ecliptic at
+
+$$
+p \approx 50.3'' \text{ per year} \ (\approx 1^\circ\text{ per }72\text{ years}).
+$$
+
+<figure className="fig">
+  <img src="/figures/positional-7-precession.svg" alt="A polar chart centred on the north ecliptic pole K showing the circle traced by the north celestial pole over 25800 years, with the stars it passes near marked with dates, from Thuban in 2800 BC through Polaris around AD 2100 to Vega around AD 13800" />
+  <figcaption>The north celestial pole circles the ecliptic pole K once every 25 800 years. Thuban was the pole star when the pyramids were built, Polaris is now, and Vega will be in about 11 800 years.</figcaption>
+</figure>
+
+What this does to the coordinates, for a fixed star:
+
+- Its ecliptic **longitude** increases by $p \approx 50.3''$ per year. Its ecliptic **latitude** doesn't change.
+- Both its right ascension and its declination change, because the equator and the equinox both moved.
+- So catalogues quote positions for an **epoch**. The modern default is **J2000.0**.
+
+To update $(\alpha, \delta)$ over a few decades, take the change in ecliptic longitude $d\lambda = p\,dt$ at fixed latitude. Differentiating the conversion formulas from lesson 1.4 gives
+
+$$
+\frac{d\alpha}{dt} = m + n\sin\alpha\tan\delta, \qquad \frac{d\delta}{dt} = n\cos\alpha ,
+$$
+
+with $m = p\cos\varepsilon = 46.1''$ per year ($3.07^{\mathrm s}$ per year) and $n = p\sin\varepsilon = 20.0''$ per year. Notice the $\tan\delta$: right ascension changes fastest for stars near the poles, and this first-order formula breaks down very near them. (For Polaris use the full rotation matrices.) It also leaves out each star's own proper motion.
+
+Precession has a few other consequences:
+
+- The Earth's **obliquity** isn't constant either. It's slowly shrinking, by about $47''$ per century.
+- Smaller, faster wobbles on top of the 25 800-year cycle are called **nutation**. The main one has a period of $18.6$ years and an amplitude of about $9''$.
+- The pole star changes. The pole passes near **Thuban** (about 2800 BC), **Kochab** (about 1100 BC), **Polaris** (AD 2100), **Alderamin** (about AD 7500), **Deneb** (about AD 10 200) and **Vega** (about AD 13 800, when it comes within $5^\circ$ of the pole).
+
+## Worked examples
+
+### Example 1: apparent noon in Mumbai
+
+**Problem.** On 3 November the equation of time is $E = +16.4$ min. When is the Sun on the meridian in Mumbai ($\lambda = 72.83^\circ$ E), where the clock runs on IST, the time zone with standard meridian $82.5^\circ$ E?
+
+**Solution.** Mean time at apparent noon is $12^{\mathrm h} - 16.4^{\mathrm m} = 11{:}43.6$. Mumbai is $9.67^\circ$ west of the standard meridian, so its local mean time is $9.67\times 4 = 38.7$ min *behind* the clock. So the clock reads
+
+$$
+11{:}43.6 + 38.7\ \text{min} = 12{:}22 .
+$$
+
+Solar noon in Mumbai comes at about 12:22 IST that day.
+
+### Example 2: Julian date
+
+**Problem.** Find the Julian date of 2030 January 1 at 12:00 UT.
+
+**Solution.** From J2000.0 (2000 January 1, 12:00) to 2030 January 1, 12:00 is $30$ years, and the leap days at 2000, 2004, 2008, 2012, 2016, 2020, 2024 and 2028 add $8$ days: $30\times 365 + 8 = 10\,958$ days. So $\mathrm{JD} = 2451545.0 + 10958 = 2462503.0$. The Gregorian formula gives the same.
+
+### Example 3: sidereal time from the clock
+
+**Problem.** Find the GMST at JD $2451645.0$ (100 days after J2000.0). What's the LST at longitude $90^\circ$ E at that instant?
+
+**Solution.**
+
+$$
+\mathrm{GMST} = 18.697374558^{\mathrm h} + 24.06570982^{\mathrm h}\times 100 = 2425.2684^{\mathrm h} \equiv 1.2684^{\mathrm h} = 1^{\mathrm h}16^{\mathrm m}06^{\mathrm s} .
+$$
+
+(We subtracted $101\times 24 = 2424$.) For longitude $90^\circ$ E, $\lambda/15 = 6^{\mathrm h}$, so $\mathrm{LST} = 7^{\mathrm h}16^{\mathrm m}06^{\mathrm s}$.
+
+### Example 4: updating a star's coordinates
+
+**Problem.** Aldebaran has $\alpha = 68.98^\circ$, $\delta = +16.51^\circ$ at J2000.0. By roughly how much have its coordinates changed by 2026 ($26$ years)?
+
+**Solution.** The yearly rates are
+
+$$
+\frac{d\alpha}{dt} = 3.075^{\mathrm s} + 1.336^{\mathrm s}\sin 68.98^\circ\tan 16.51^\circ = 3.44^{\mathrm s}\ \text{per year},
+$$
+
+$$
+\frac{d\delta}{dt} = 20.04''\cos 68.98^\circ = 7.19''\ \text{per year}.
+$$
+
+Over $26$ years that's $\Delta\alpha \approx 89.6^{\mathrm s}$ (about $1^{\mathrm m}30^{\mathrm s}$) and $\Delta\delta \approx 187'' = 3.1'$. So Aldebaran has moved to about $4^{\mathrm h}37^{\mathrm m}25^{\mathrm s}$, $+16^\circ 34'$.
+
+### Example 5: a planet's solar day
+
+**Problem.** A planet spins prograde with a sidereal rotation period of $10$ h and orbits its star in $300$ Earth days. How long is its solar day?
+
+**Solution.** $P = 300\times 24 = 7200$ h, so
+
+$$
+\frac{1}{T_{\text{sol}}} = \frac{1}{10} - \frac{1}{7200} = 0.099861\ \mathrm h^{-1} \ \Rightarrow\ T_{\text{sol}} = 10.0139\ \mathrm h = 10^{\mathrm h}00^{\mathrm m}50^{\mathrm s}.
+$$
+
+## Common mistakes
+
+- **Mixing up sidereal and solar clocks.** LST isn't clock time. It gains $3^{\mathrm m}56^{\mathrm s}$ per day, so you can't just add the same number of hours to both.
+- **Getting the sign of the equation of time wrong.** $E = $ apparent $-$ mean, so a positive $E$ means the sundial is *ahead*, and apparent noon comes *earlier* on the clock.
+- **Mixing up the time zone sign.** East of the standard meridian means noon comes *earlier* by the clock. West of it, later.
+- **Forgetting JD starts at noon.** $.5$ for midnight UT.
+- **Using the wrong longitude sign.** In every formula here, east is positive.
+- **Treating the first-order precession formula as exact.** It fails near the poles and ignores proper motion.
+
+## Practice problems
+
+1. Find the length of the solar day on a planet that spins retrograde with $T_{\text{rot}} = 20$ h and orbits in $P = 400$ Earth days.
+2. About how many minutes does LST gain on the clock in one month ($30.44$ days)?
+3. On a date when $M = 40^\circ$ and $\lambda = 325^\circ$, find the equation of time. (This is near 11 February.)
+4. At a longitude of $88.37^\circ$ E where the clock uses a zone with standard meridian $82.5^\circ$ E, find the clock time of apparent noon when $E = -14.2$ min.
+5. Find the JD of 2000 March 1 at 00:00 UT. (J2000.0 is 2000 January 1, 12:00 UT, and 2000 was a leap year.)
+6. Use the GMST formula to find the LST at longitude $0^\circ$ at JD $2451545.5$ (J2000.0 plus half a day).
+7. For a star at $\alpha = 0^{\mathrm h}$, $\delta = 0^\circ$, find $d\alpha/dt$ and $d\delta/dt$ per year, and how long it takes for the equinox to move $1^\circ$.
+8. The Julian calendar was in effect between the Council of Nicaea (AD 325) and the reform of 1582. By about how many days had it drifted from the seasons by then?
+
+## Answers
+
+1. $1/T_{\text{sol}} = 1/20 + 1/9600 = 0.0501042\ \mathrm h^{-1}$, so $T_{\text{sol}} = 19.958$ h $= 19^{\mathrm h}57^{\mathrm m}$.
+2. $3.9426^{\mathrm m}\times 30.44 \approx 120$ min, so about two hours.
+3. $E = -7.66\sin 40^\circ + 9.86\sin 650^\circ = -4.92 - 9.27 = -14.2$ min.
+4. Mean time $= 12^{\mathrm h} + 14.2^{\mathrm m} = 12{:}14.2$. The longitude is $5.87^\circ$ east of the standard meridian, so subtract $5.87\times 4 = 23.5$ min: the clock reads $11{:}50.7$ (about $11{:}51$).
+5. From 1 January 12:00 to 1 March 12:00 is $31 + 29 = 60$ days (2000 was a leap year), so 1 March at 00:00 is $59.5$ days after J2000.0, and $\mathrm{JD} = 2451545.0 + 59.5 = 2451604.5$.
+6. $\mathrm{GMST} = 18.697374558^{\mathrm h} + 24.0657098^{\mathrm h}\times 0.5 = 30.7302^{\mathrm h} \equiv 6.7302^{\mathrm h} = 6^{\mathrm h}43^{\mathrm m}49^{\mathrm s}$. At longitude $0^\circ$ that's the LST.
+7. $d\alpha/dt = m = 3.07^{\mathrm s}$ per year and $d\delta/dt = n = 20.0''$ per year. The equinox moves $1^\circ = 3600''$ in $3600/50.3 \approx 72$ years.
+8. $(1582 - 325)\times 0.0078 \approx 9.8$ days, which is why the reform removed $10$ days.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **IOAA 2018, Theory Problem 5, "Sidereal Time"** (10 points). On one date each year the mean sidereal time reads 00:00:00 twice. Find the Sun's right ascension then, and estimate the date in 2018. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+- **USAAAO 2023 NAC, Short Question 3, "Culmination Time"** (15 points). Find the local clock time when Vega culminates, from a given longitude, date and equation of time. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_S1-9.pdf)
+- **USAAAO 2019 NAO, Medium Question 5, "Terrestrial Precession"** (15 points). A star map on the floor of a plaza shows the path of Earth's axis around the ecliptic pole. From the map and the age of the structure, find the precession period, the precession rate in arcseconds per day, and the forces involved. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_Q1-11.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_S1-11.pdf)
+- **USAAAO 2024 NAC, Long Question 2, "The Analemma"** (50 points). Derive the shape of the analemma: first the Sun's ecliptic longitude in terms of the mean longitude, then its declination, then the equation of time, and finally explain why the curve is a figure-8. It's the equation-of-time derivation from this lesson, done by hand. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2024_Championship_Q1-8.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2024_Championship_S1-8.pdf)
+
+## Summary
+
+- A **sidereal day** is $23^{\mathrm h}56^{\mathrm m}04^{\mathrm s}$, a **solar day** is $24^{\mathrm h}$, and $1/T_{\text{sol}} = 1/T_{\text{rot}} \mp 1/P$. Sidereal time runs fast by a factor $1.0027379$.
+- The **equation of time** $E = $ apparent $-$ mean $\approx -7.66\sin M + 9.86\sin 2\lambda$ minutes. It peaks at $+16.4$ min (early November) and $-14.2$ min (mid-February) and traces the analemma.
+- **Zone time:** $\mathrm{LMT} - \text{zone} = 4\ \text{min}\times(\lambda - \lambda_{\text{std}})$. Apparent noon on the clock is $12^{\mathrm h} - E - (\lambda - \lambda_{\text{std}})/15^\circ$.
+- **Julian date:** $\mathrm{JD}$ starts at noon, J2000.0 is $2451545.0$, and $\mathrm{GMST} = 18.6974^{\mathrm h} + 24.0657098^{\mathrm h}(\mathrm{JD} - 2451545.0)$, with $\mathrm{LST} = \mathrm{GMST} + \lambda/15^\circ$.
+- **Calendars:** the tropical year is $365.2422$ d. The Julian calendar drifts by a day per $128$ years and the Gregorian by a day per $\approx 3300$ years.
+- **Precession:** the pole circles the ecliptic pole in $\approx 25\,800$ years, moving the equinox $50.3''$ per year westward. Coordinates change by $d\alpha/dt = m + n\sin\alpha\tan\delta$ and $d\delta/dt = n\cos\alpha$.
+
+**Next:** lesson 1.8 covers the small corrections that sit on top of all this: dip of the horizon, atmospheric refraction, geocentric parallax, and the aberration of light.
