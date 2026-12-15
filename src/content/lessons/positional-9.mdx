@@ -1,0 +1,247 @@
+## Why Mars comes back every 780 days, not 687
+
+Mars takes $687$ days to go once around the Sun. So why does it line up with the Earth and Sun again only every $780$ days or so? Because we're not standing still. The Earth is a moving platform, and everything we see of another planet is a mix of its motion and ours. Synodic motion is the bookkeeping for that, and it explains both when planets are visible and why they sometimes seem to run backwards.
+
+By the end you should be able to:
+
+- tell sidereal and synodic periods apart and convert between them for planets and the Moon,
+- name the configurations of inferior and superior planets and say what each looks like in the sky,
+- find the greatest elongation of an inferior planet and how long it takes to get there,
+- explain retrograde motion and estimate how fast a planet backs up at opposition,
+- relate a planet's phase to its phase angle.
+
+## Sidereal and synodic periods
+
+The **sidereal period** $P$ is the time to go once around the Sun relative to the fixed stars. It's the "real" orbital period. The **synodic period** $S$ is the time between two successive repeats of the same *configuration* as seen from the Earth, for example from one opposition to the next.
+
+Think of two runners on a circular track. The faster one laps the slower one at a rate equal to the difference of their lap rates, so the time between laps is the inverse of that difference. Same thing here, with the Earth as one of the runners.
+
+For an **inferior planet** (Mercury, Venus), the planet is the faster runner:
+
+$$
+\frac{1}{S} = \frac{1}{P} - \frac{1}{P_\oplus}.
+$$
+
+For a **superior planet** (Mars and beyond), the Earth is the faster runner:
+
+$$
+\frac{1}{S} = \frac{1}{P_\oplus} - \frac{1}{P}.
+$$
+
+Both are one formula, $1/S = |1/P_1 - 1/P_2|$. Always put the shorter period first and you'll never get a negative answer.
+
+Here are the numbers worth knowing:
+
+| Planet | $P$ | $S$ |
+| --- | --- | --- |
+| Mercury | $87.97$ d | $115.9$ d |
+| Venus | $224.7$ d | $583.9$ d |
+| Mars | $1.881$ yr | $779.9$ d |
+| Jupiter | $11.86$ yr | $398.9$ d |
+| Saturn | $29.46$ yr | $378.1$ d |
+
+Notice the pattern for the outer planets: the farther out you go, the closer $S$ gets to one year. Jupiter and Saturn crawl so slowly that the Earth laps them again after just a little more than a year.
+
+**The Moon is the same problem.** The "other runner" is the Earth going round the Sun, so the phase cycle of the Moon (relative to the Sun) is its synodic period:
+
+$$
+\frac{1}{S_{\text{Moon}}} = \frac{1}{27.32\ \text{d}} - \frac{1}{365.25\ \text{d}} \quad\Longrightarrow\quad S_{\text{Moon}} = 29.53\ \text{d}.
+$$
+
+The Moon completes an orbit relative to the stars in $27.3$ days, but by then the Earth has moved on about $27^\circ$ around the Sun, so the Moon has to travel about $2$ days further to line up with the Sun again.
+
+Going the other way, if you measure $S$ you can get $P$ (this is how the first planetary periods were found):
+
+$$
+P = \frac{S}{S - 1\,\text{yr}} \ \text{(superior, in years)}, \qquad P = \frac{S}{S + 1\,\text{yr}}\ \text{(inferior, in years)}.
+$$
+
+## Configurations
+
+The names for where a planet sits relative to the Sun and the Earth:
+
+**Inferior planets**
+
+- **Inferior conjunction:** the planet is between the Earth and the Sun. It's closest to us but lost in the glare.
+- **Superior conjunction:** the planet is on the far side of the Sun.
+- **Greatest elongation:** the largest angle between the planet and the Sun in our sky. **East** of the Sun means the evening sky after sunset. **West** means the morning sky before sunrise.
+
+The order of events is: inferior conjunction, greatest western elongation, superior conjunction, greatest eastern elongation, and back to inferior conjunction.
+
+**Superior planets**
+
+- **Opposition:** the planet is opposite the Sun in the sky, with the Earth in between. It rises at sunset, is up all night, and is closest and brightest.
+- **Conjunction:** the planet is behind the Sun and invisible.
+- **Quadrature:** the planet is $90^\circ$ from the Sun, **east** or **west**.
+
+The order is: conjunction, western quadrature (morning sky), opposition, eastern quadrature (evening sky), and back to conjunction.
+
+Inferior planets can never be at opposition or quadrature, because they can't get far from the Sun in our sky.
+
+<figure className="fig">
+  <img src="/figures/positional-9-configurations.svg" alt="The Sun at the centre, the Earth on a circular orbit at the right, and a smaller orbit for an inferior planet, with the planet shown at greatest elongation where the line from the Earth is tangent to its orbit, plus the inferior and superior conjunction positions marked" />
+  <figcaption>An inferior planet at greatest elongation. The line of sight from the Earth just touches the planet's orbit, so the angle at the planet is $90^\circ$. The planet is at inferior conjunction on the Earth's side of the Sun and at superior conjunction on the far side.</figcaption>
+</figure>
+
+## Greatest elongation
+
+For an inferior planet on a circular orbit of radius $a$ (in AU), the elongation $\varepsilon$ is biggest when the line of sight from the Earth is **tangent** to the planet's orbit. Then the triangle Sun, planet, Earth has a right angle at the planet, and the hypotenuse is the Earth–Sun distance of $1$ AU. So
+
+$$
+\sin\varepsilon_{\max} = a .
+$$
+
+- **Venus:** $a = 0.723$ gives $\varepsilon_{\max} = 46.3^\circ$.
+- **Mercury:** $a = 0.387$ gives $\varepsilon_{\max} = 22.8^\circ$. Its real orbit is quite eccentric, so the actual value ranges from about $18^\circ$ to $28^\circ$.
+
+Since the sky turns $15^\circ$ per hour, Venus can never be more than about $46/15 \approx 3$ hours behind or ahead of the Sun. It's only visible shortly after sunset or shortly before sunrise.
+
+**How long does it take to get there?** The angle at the Sun, Earth–Sun–planet, is $\gamma$ at greatest elongation. In the right triangle,
+
+$$
+\cos\gamma = a .
+$$
+
+From inferior conjunction ($\gamma = 0$) the planet and Earth separate as seen from the Sun at a rate of $360^\circ/S$, so the time to greatest elongation is
+
+$$
+t = \frac{\gamma}{360^\circ}\,S .
+$$
+
+## Retrograde motion
+
+Most of the time planets drift **eastward** among the stars (prograde). But around opposition a superior planet slows down, stops, moves **westward** for a while, stops again, and then goes back to moving east. This is **retrograde** motion.
+
+The planet hasn't reversed direction, it's a perspective effect. Think of overtaking a slower car on the highway. As you pass it, it seems to slide *backward* against the distant scenery for a moment. In the same way the Earth, on the inside track and moving faster, overtakes a superior planet near opposition. The line of sight from the Earth to the planet swings backward against the stars.
+
+<figure className="fig">
+  <img src="/figures/positional-9-retrograde.svg" alt="The Sun, the Earth on an inner circular orbit and Mars on an outer one at five equally spaced times around opposition, with lines of sight from the Earth through Mars to a distant line of stars, whose positions along that line rise, then reverse, then rise again" />
+  <figcaption>Five positions of the Earth and Mars around opposition. The lines of sight from the Earth through Mars hit the distant stars at points that first move one way, then back, then forward again.</figcaption>
+</figure>
+
+Two more facts:
+
+- For **superior** planets, retrograde happens around **opposition**. For **inferior** planets it happens around **inferior conjunction**, when the planet passes between us and the Sun and overtakes us on the inside.
+- The points where the apparent motion changes direction are called **stationary points**. A retrograde loop of Mars lasts about two months, and Venus is retrograde for about $40$ days.
+
+How fast does a superior planet back up at opposition? There the Earth and the planet both move perpendicular to the line of sight, in the same direction, at $v_\oplus$ and $v_p$, and the distance between them is $a - 1$ AU. The apparent angular rate is the relative transverse velocity divided by the distance:
+
+$$
+\omega_{\text{app}} = \frac{v_p - v_\oplus}{(a-1)\ \text{AU}} ,
+$$
+
+which is negative, so the planet moves westward. Circular orbits give $v = 29.78\ \text{km/s}/\sqrt a$.
+
+Historically this was the main headache of geocentric models, which needed epicycles to produce loops. The heliocentric picture produced them for free.
+
+## Phases
+
+Seen from the Earth, a planet or the Moon shows a lit fraction that depends on the **phase angle** $\varphi$, the angle at the planet between the directions to the Sun and the Earth:
+
+$$
+k = \frac{1+\cos\varphi}{2}.
+$$
+
+- $\varphi = 0^\circ$: full (Sun, Earth on the same side, as at superior conjunction of Venus or at full Moon).
+- $\varphi = 90^\circ$: half.
+- $\varphi = 180^\circ$: new (the planet is between us and the Sun).
+
+Venus goes through the whole sequence, which was one of Galileo's observational arguments against a geocentric system. Superior planets never pass much beyond gibbous because $\varphi$ stays small. At **greatest elongation** the angle at the planet is $90^\circ$, so an inferior planet is always exactly half lit then.
+
+## Worked examples
+
+### Example 1: Mars's synodic period
+
+**Problem.** Mars has $P = 1.881$ yr. Find the time between oppositions.
+
+**Solution.**
+
+$$
+\frac{1}{S} = 1 - \frac{1}{1.881} = 0.4684\ \text{yr}^{-1} \ \Rightarrow\ S = 2.135\ \text{yr} = 780\ \text{d}.
+$$
+
+So oppositions of Mars come about every $26$ months, and missions to Mars launch on the same cycle.
+
+### Example 2: Venus at greatest elongation
+
+**Problem.** Find Venus's greatest elongation and how long after inferior conjunction it occurs. Use circular orbits with $a = 0.723$ AU and $S = 583.9$ d.
+
+**Solution.** The elongation is $\varepsilon = \arcsin 0.723 = 46.3^\circ$. At that moment $\gamma = \arccos 0.723 = 43.7^\circ$. The Earth and Venus separate at $360^\circ/583.9\ \text{d} = 0.6165^\circ/\text{d}$, so
+
+$$
+t = \frac{43.7^\circ}{0.6165^\circ/\text{d}} = 71\ \text{days}.
+$$
+
+The real value differs by a few days because of eccentricity.
+
+### Example 3: The Moon's sidereal period
+
+**Problem.** The Moon's phases repeat every $29.53$ days. What is its sidereal period?
+
+**Solution.** The Moon is the faster runner, so $1/S = 1/P - 1/P_\oplus$, which gives $1/P = 1/S + 1/P_\oplus$:
+
+$$
+\frac{1}{P} = \frac{1}{29.53} + \frac{1}{365.25} = 0.036601\ \text{d}^{-1} \ \Rightarrow\ P = 27.32\ \text{d}.
+$$
+
+### Example 4: Mars backing up at opposition
+
+**Problem.** How fast does Mars appear to move at opposition? Use $a = 1.524$ AU.
+
+**Solution.** Mars's speed is $v_p = 29.78/\sqrt{1.524} = 24.12$ km/s. The distance is $0.524$ AU $= 7.84\times 10^7$ km. So
+
+$$
+\omega_{\text{app}} = \frac{24.12 - 29.78}{7.84\times 10^7}\ \text{rad/s} = -7.2\times 10^{-8}\ \text{rad/s} = -0.36^\circ/\text{day}.
+$$
+
+The minus sign means westward. That's about $0.36^\circ$ per day, roughly the Moon's diameter every day and a half.
+
+## Common mistakes
+
+- **Adding the rates instead of subtracting.** Synodic motion is about the *difference* in angular speeds. Sum them and you've computed something else.
+- **Mixing up which planet is the fast runner.** For inferior planets it's the planet, for superior planets it's the Earth. Using the wrong sign gives a negative $S$.
+- **Treating retrograde motion as real.** The planet never reverses. It's the Earth overtaking it.
+- **Putting an inferior planet at opposition.** It can't get there. Elongation is capped by $\sin\varepsilon = a$.
+- **Mixing up east and west.** Eastern elongation is the *evening* sky, and western is the *morning* sky.
+- **Forgetting units.** Keep $P_\oplus$ and $P$ in the same units, and convert $S$ to days only at the end.
+
+## Practice problems
+
+1. Find the synodic period of Mercury ($P = 87.97$ d).
+2. Successive oppositions of a planet are $2.0$ years apart. Find its sidereal period and orbital radius.
+3. A planet orbits at $0.5$ AU, with a sidereal period of $129$ days. Find its greatest elongation and the time from inferior conjunction to greatest elongation.
+4. Jupiter is at opposition on 1 January. About when is its next opposition?
+5. An inferior planet has a synodic period of $1.5$ years. Find its sidereal period, orbital radius, and greatest elongation.
+6. Find how fast Jupiter ($a = 5.2$ AU) appears to move at opposition.
+7. What fraction of Venus's disk is lit at greatest elongation?
+8. How many sidereal months and how many synodic months are there in one year?
+
+## Answers
+
+1. $1/S = 1/87.97 - 1/365.25 = 0.008629$ d$^{-1}$, so $S = 115.9$ d.
+2. $1/2 = 1 - 1/P$ gives $P = 2$ yr. By Kepler's third law $a = 2^{2/3} = 1.59$ AU.
+3. $\sin\varepsilon = 0.5$, so $\varepsilon = 30^\circ$. Then $\gamma = \arccos 0.5 = 60^\circ$. $1/S = 1/129 - 1/365.25$ gives $S = 199.4$ d, so $t = (60/360)\times 199.4 = 33$ days.
+4. $S = 398.9$ d, which is $34$ days after the same date the following year, so around 4 February.
+5. $P = 1.5/2.5 = 0.6$ yr. $a = 0.6^{2/3} = 0.711$ AU, so $\varepsilon_{\max} = \arcsin 0.711 = 45.3^\circ$.
+6. $v_p = 29.78/\sqrt{5.2} = 13.06$ km/s and the distance is $4.2$ AU $= 6.28\times 10^8$ km. So $\omega = (13.06 - 29.78)/6.28\times 10^8 = -2.66\times 10^{-8}$ rad/s $= -0.13^\circ$/day.
+7. Exactly half, because the angle at the planet is $90^\circ$ and $k = (1 + \cos 90^\circ)/2 = 1/2$.
+8. Sidereal: $365.25/27.32 = 13.37$. Synodic: $365.25/29.53 = 12.37$. One fewer, because the Earth's own motion costs one lap.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **USAAAO 2020 NAC, Short Question 1, "Quadrature"** (5 points). Given the sidereal periods of Earth and Mars and the date of the last opposition (27 July 2018), predict every date in 2020 when Mars is at quadrature, assuming circular orbits, and say why the answer could be inaccurate. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2020_Championship_Q1-12.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2020_Championship_S1-12.pdf)
+- **IOAA 2022, Theory Problem 2, "Circumbinary planet"** (10 points). Two stars of 2 solar masses orbit each other with a period of 4 years, and a planet circles the pair at 20 au in the same plane and direction. Find the time for the planet to reappear at the same position relative to the binary, then the maximum fraction of its surface lit by at least one star. Part (a) is a synodic-period calculation. [Problem](https://olimpicos.net/files/ioaa/IOAA_2022_Q1-13.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf)
+- **IOAA 2022, Theory Problem 9, "Solar Retrograde Motion on Mercury"** (20 points). Mercury's eccentric orbit and its spin of two thirds of a sidereal year make the Sun move backwards in Mercury's sky near perihelion. Find the total duration of this apparent retrograde motion during one orbit, in Earth days. [Problem](https://olimpicos.net/files/ioaa/IOAA_2022_Q1-13.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf)
+- **USAAAO 2021 NAC, Long Question 2, "Conjunction"** (35 points). Built around the 2020 Jupiter–Saturn great conjunction. The first parts ask whether planets on circular, concentric orbits with rational sidereal periods must line up again, and the later parts cover telescope resolution, the combined magnitude and atmospheric extinction. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2021_Championship_Q1-10.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2021_Championship_S1-10.pdf)
+
+## Summary
+
+- **Synodic period:** $1/S = |1/P_1 - 1/P_2|$. For the Moon, $S = 29.53$ d against a sidereal $P = 27.32$ d.
+- **Configurations:** inferior planets have inferior and superior conjunctions and greatest elongations. Superior planets have conjunction, opposition and quadratures.
+- **Greatest elongation:** $\sin\varepsilon_{\max} = a$ and $\cos\gamma = a$, so $t = (\gamma/360^\circ)\,S$ after inferior conjunction.
+- **Retrograde motion** is the Earth overtaking another planet. At opposition, $\omega_{\text{app}} = (v_p - v_\oplus)/(a-1)$ AU, which is negative.
+- **Phases:** $k = (1 + \cos\varphi)/2$. An inferior planet is half lit at greatest elongation.
+
+**Next:** that completes Unit 1. Unit 2 turns from *where* things are to *why* they move the way they do: celestial mechanics.

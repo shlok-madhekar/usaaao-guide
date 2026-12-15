@@ -1,0 +1,293 @@
+## Why the sky never quite matches the catalogue
+
+Everything so far assumed an ideal observer: sitting at the centre of the Earth, looking through no air, on an Earth that isn't moving. You aren't that observer. You're standing on a spinning, orbiting ball, looking up through a thick blanket of gas. Each of those facts nudges where an object appears, and olympiad problems love these nudges because every one has a clean formula and a physical picture behind it.
+
+By the end you should be able to:
+
+- find how far below the horizontal the sea horizon lies, and how far away it is,
+- correct an observed altitude for atmospheric refraction,
+- use the horizontal parallax to find distances and to convert between geocentric and topocentric positions,
+- explain aberration, find its size and shape over a year, and tell it apart from parallax,
+- say which of these effects depends on distance and which doesn't.
+
+Quick map of what's coming. Sizes are typical, not limits.
+
+| Effect | Caused by | Size |
+| --- | --- | --- |
+| Dip of the horizon | Your height above the ground | a few arcminutes for a person on a beach, about $45'$ from the top of a very tall tower |
+| Refraction | Light bending in air | $58''$ at $45^\circ$ from the zenith, $34'$ at the horizon |
+| Geocentric parallax | Standing on the surface, not at the centre | $57'$ for the Moon, $8.8''$ for the Sun |
+| Annual parallax | The Earth's orbit | under $0.8''$ for any star |
+| Aberration | The Earth's velocity | up to $20.5''$ |
+
+## Dip of the horizon
+
+Stand on a ship's deck, a height $h$ above the sea. Your eye isn't at the surface, so the true horizon, the line from you tangent to the sea, sits *below* the horizontal plane through your eye. The angle between them is the **dip** $D$.
+
+<figure className="fig">
+  <img src="/figures/positional-8-dip.svg" alt="A circle for the Earth with an observer standing a height h above the top, a horizontal line through the observer, and a line tangent to the Earth meeting the surface at the sea horizon, with the angle D between the two lines" />
+  <figcaption>The dip of the horizon, exaggerated a lot. The tangent line from the observer touches the surface at the sea horizon, and the angle between it and the horizontal is $D$.</figcaption>
+</figure>
+
+The tangent line is perpendicular to the Earth's radius at the point where it touches. In the right triangle formed with the Earth's centre, the angle at the centre is also $D$ (the two angles share the same perpendicular sides), so
+
+$$
+\cos D = \frac{R}{R+h} .
+$$
+
+For $h \ll R$ expand the cosine, $1 - D^2/2 \approx 1 - h/R$, and you get
+
+$$
+D \approx \sqrt{\frac{2h}{R}}\ \text{rad} \quad\Longrightarrow\quad D \approx 1.93'\sqrt{h\,[\mathrm m]} .
+$$
+
+The distance to the horizon along the tangent is $d = \sqrt{(R+h)^2 - R^2} \approx \sqrt{2Rh}$, which comes out to
+
+$$
+d \approx 3.57\ \text{km}\times\sqrt{h\,[\mathrm m]} .
+$$
+
+Light near the ground is also bent a little, which lets you see slightly further and shrinks the dip. Navigators fold this into the coefficient and use $D \approx 1.76'\sqrt{h\,[\mathrm m]}$. Unless a problem tells you to include refraction, use the geometric $1.93'$.
+
+Two things to notice. Both quantities grow like $\sqrt h$, so doubling your height only gains you $41\%$. And the horizon isn't at altitude $0^\circ$ any more: a sextant measuring the Sun's altitude from the sea horizon reads too high by $D$, so navigators subtract it.
+
+## Atmospheric refraction
+
+Air gets denser as you come down. Light from a star passes through layers of increasing refractive index $n$ and bends *toward the vertical* at every step. Your eye traces the final ray straight back, so the star looks **higher** than it really is. Refraction acts along the vertical only. It changes altitude and never azimuth.
+
+<figure className="fig">
+  <img src="/figures/positional-8-refraction.svg" alt="A flat stack of atmosphere layers with a light ray from a star bending toward the vertical on its way down to an observer, and a dashed straight line showing where the observer thinks the star is, higher than the true direction" />
+  <figcaption>A ray from a star bends toward the vertical as it goes down through denser air. The observer sees the star along the final direction of the ray, which is closer to the zenith than the true direction.</figcaption>
+</figure>
+
+For a star that isn't too low, you can treat the atmosphere as flat parallel layers. Snell's law then works layer by layer, so only the *ground-level* index $n$ matters: if $z$ is the apparent zenith distance and $z_0$ the true one,
+
+$$
+\sin z_0 = n\sin z .
+$$
+
+Write $z_0 = z + R$ with $R$ tiny, and $\sin(z+R) \approx \sin z + R\cos z$. Then $R\cos z \approx (n-1)\sin z$, so
+
+$$
+R \approx (n-1)\tan z .
+$$
+
+At sea level with $1010$ mbar and $10\,^\circ$C, $n - 1 \approx 2.8\times 10^{-4}$, which is
+
+$$
+R \approx 58''\,\tan z \qquad (z \lesssim 70^\circ).
+$$
+
+At $z = 45^\circ$ that's $58''$, just under an arcminute. At $z = 60^\circ$ it's $101''$. Close to the horizon the $\tan z$ blows up, which is a sign the flat-layer model has stopped working. In reality refraction levels off at about **$34'$ at the horizon**.
+
+Colder, denser air bends light more, so scale the result:
+
+$$
+R \approx R_{0}\cdot\frac{P}{1010\ \text{mbar}}\cdot\frac{283\ \text{K}}{T} .
+$$
+
+A few consequences:
+
+- **Sign convention:** true altitude $=$ apparent altitude $- R$, and true zenith distance $=$ apparent zenith distance $+ R$. Everything looks too high.
+- **Rise and set come early (or late).** At the horizon refraction is $34'$ and the Sun's diameter is about $32'$. When the Sun's lower edge seems to touch the horizon, the whole disk is already below it. Sunrise comes a little earlier and sunset a little later than geometry says.
+- **The setting Sun looks squashed.** Refraction is about $34'$ at the horizon but only about $29'$ at $0.5^\circ$ above it, so the bottom of the disk is lifted by about $5'$ more than the top. The Sun gets shorter, not narrower.
+- **Colours separate.** Blue light refracts slightly more than red, which is why the Sun's upper rim sometimes flashes green just before it vanishes.
+
+## Geocentric parallax
+
+Coordinates in an almanac are given as they'd be seen from the centre of the Earth. You observe from the surface, up to $6371$ km away from that point. For anything distant that doesn't matter. For nearby bodies it does.
+
+Take an object at distance $d$, seen from the surface at zenith distance $z$ (the topocentric value). The angle at the object between the directions to you and to the Earth's centre is the **parallax** $p$, and the sine rule in that triangle gives
+
+$$
+\sin p = \frac{R_\oplus}{d}\sin z .
+$$
+
+<figure className="fig">
+  <img src="/figures/positional-8-parallax.svg" alt="The Earth's centre C, an observer O on the surface, and a nearby object, with lines from both C and O to the object and the angle p marked at the object, plus the zenith distance z measured at the observer" />
+  <figcaption>Geocentric parallax. The object is in a slightly different direction from the observer than from the centre of the Earth. The difference is $p$, and it is largest when the object is on the horizon.</figcaption>
+</figure>
+
+It's largest when $z = 90^\circ$, which is the **horizontal parallax** $\pi$:
+
+$$
+\sin\pi = \frac{R_\oplus}{d} .
+$$
+
+Then $\sin p = \sin\pi\,\sin z$, and since $\pi$ is small for everything except the Moon,
+
+$$
+p \approx \pi \sin z = \pi\cos h .
+$$
+
+The surface observer always sees the object **farther from the zenith** than an observer at the centre, so
+
+$$
+z_{\text{topocentric}} = z_{\text{geocentric}} + p, \qquad h_{\text{topocentric}} = h_{\text{geocentric}} - p .
+$$
+
+Careful: that is the opposite direction to refraction, which raises things.
+
+The values worth remembering:
+
+- **The Moon:** $d \approx 384\,400$ km gives $\pi \approx 57'$, nearly two Moon diameters. That's why almanacs list the Moon's position geocentrically and why a solar eclipse looks different from different places.
+- **The Sun:** $\pi = 8.8''$.
+- **Anything in the Solar System:** $\pi'' \approx 8.8''/d_{\text{AU}}$. Mars at its closest ($0.37$ AU) has $\pi \approx 24''$.
+
+Parallax is also how you *measure* distances. Two observers far apart on Earth record the Moon's position against the stars, subtract, and the difference gives $\pi$ and therefore $d$.
+
+## Aberration of starlight
+
+Imagine rain falling straight down while you walk forward. The rain seems to hit you at a slant, as if coming from slightly ahead of you. Starlight does the same thing to a moving Earth: it's an effect of *your velocity*, not of the star.
+
+Let the Earth move with velocity $\vec v$, and let $\theta$ be the angle between $\vec v$ and the true direction to the star. In the Earth's frame the light's velocity is $-c\,\hat n - \vec v$, where $\hat n$ points to the star, so the apparent direction to the star is along $c\,\hat n + \vec v$. Split that into a part along $\vec v$ and a part across it:
+
+$$
+\tan\theta' = \frac{c\sin\theta}{c\cos\theta + v}.
+$$
+
+The apparent angle $\theta'$ is smaller than $\theta$, so the star seems **shifted toward the direction the Earth is heading** (the apex). For $v \ll c$ the shift is
+
+<figure className="fig">
+  <img src="/figures/positional-8-aberration.svg" alt="A vector diagram with the Earth's velocity v pointing right, the true direction to the star as a dashed line at angle theta from the velocity, and the apparent direction as a solid line tilted slightly toward the velocity, with the small angle between them labelled delta theta" />
+  <figcaption>Aberration, exaggerated. The apparent direction to the star is tilted toward the direction of the Earth's motion.</figcaption>
+</figure>
+
+$$
+\Delta\theta \approx \frac{v}{c}\sin\theta = \kappa\sin\theta ,
+$$
+
+and the maximum, at $\theta = 90^\circ$, is the **constant of aberration**
+
+$$
+\kappa = \frac{v}{c} = \frac{29.78\ \text{km/s}}{299\,792\ \text{km/s}} = 9.93\times 10^{-5}\ \text{rad} \approx 20.5'' .
+$$
+
+Notice that the *distance* to the star never appears. Every star, near or far, gets the same treatment. (The relativistic formula differs from this one by about $0.002''$.)
+
+Over a year the Earth's velocity swings all the way round, so the star's apparent position traces a small closed curve:
+
+- A star at the **ecliptic pole** traces a circle of radius $\kappa = 20.5''$.
+- A star at **ecliptic latitude $\beta$** traces an ellipse with semi-major axis $\kappa$ and semi-minor axis $\kappa\sin\beta$.
+- A star **in the ecliptic** goes back and forth along a line of total length $2\kappa = 41''$.
+
+The apex sits on the ecliptic $90^\circ$ west of the Sun, and it moves around the sky once a year as the Earth goes round its orbit.
+
+**Diurnal aberration** is the same effect from the Earth's rotation. At latitude $\varphi$ the rotation speed is $0.465\cos\varphi$ km/s, so the shift is at most $0.32''\cos\varphi$. It's small enough that it only matters in precision problems.
+
+### Parallax versus aberration
+
+Both make a star trace an ellipse over a year, and both are about the Earth's orbit, so students mix them up. They aren't hard to tell apart:
+
+| | Annual parallax | Aberration |
+| --- | --- | --- |
+| Depends on | the star's distance, $p = 1/d$ (pc) | only the Earth's speed |
+| Size | at most $0.77''$ | $20.5''$ for every star |
+| Points toward | the Sun's direction | the Earth's direction of motion |
+| Timing | the reference | a quarter of a year out of step with parallax |
+
+So they never get confused in practice: aberration is more than $25$ times the largest parallax, it's the same for all stars, and the two ellipses are offset by a quarter of a year. Historically, hunters for stellar parallax in the 1700s found aberration first, and it took until 1838 to detect parallax itself.
+
+### Two more small effects
+
+- **Proper motion.** Stars really do move. Combining the components, $\mu = \sqrt{(\mu_\alpha\cos\delta)^2 + \mu_\delta^2}$, and with a distance you get a tangential velocity $v_t\,[\text{km/s}] = 4.74\,\mu\,[''/\text{yr}]\,d\,[\text{pc}]$. Barnard's Star, with $\mu = 10.3''/\text{yr}$ at $1.83$ pc, has $v_t \approx 89$ km/s.
+- **Light-time.** Light takes time to arrive from objects in the Solar System, so you see where a planet *was*, not where it is. A planet $d$ AU away is seen about $8.3\,d$ minutes in the past.
+
+## Putting the corrections in order
+
+An observatory converting a raw measurement into a catalogue position undoes the effects in a sensible order: first remove refraction from the observed altitude, then geocentric parallax for anything nearby, then aberration, then annual parallax and proper motion to bring the star to a chosen epoch, and finally precession and nutation (lesson 1.7) to put it in a standard equinox. In a problem you almost never do all of them. Your job is to spot which *one* the problem is really about.
+
+## Worked examples
+
+### Example 1: a lookout on a ship
+
+**Problem.** A lookout stands $25$ m above the sea. How far below the horizontal is the sea horizon, and how far away is it?
+
+**Solution.** $\sqrt{25} = 5$, so
+
+$$
+D \approx 1.93'\times 5 = 9.6', \qquad d \approx 3.57\ \text{km}\times 5 = 17.9\ \text{km}.
+$$
+
+With terrestrial refraction folded in, the dip drops to about $1.76'\times 5 = 8.8'$.
+
+### Example 2: refraction goes the right way
+
+**Problem.** A star is observed at an apparent zenith distance of $60^\circ$ under standard conditions. What is its true zenith distance and true altitude?
+
+**Solution.** $R = 58.3''\tan 60^\circ = 101'' = 1'41''$. The star looks too high, so its true zenith distance is larger:
+
+$$
+z_{\text{true}} = 60^\circ + 1'41'' = 60^\circ 01'41'', \qquad h_{\text{true}} = 30^\circ - 1'41'' = 29^\circ 58'19'' .
+$$
+
+### Example 3: the Moon from the surface
+
+**Problem.** The Moon's horizontal parallax is $57.0'$. Find its distance, and find how much lower it appears from a point on Earth when it is at altitude $30^\circ$ than from the Earth's centre.
+
+**Solution.** $\sin\pi = \sin 0.95^\circ = 0.01658$, so
+
+$$
+d = \frac{R_\oplus}{\sin\pi} = \frac{6371\ \text{km}}{0.01658} = 3.84\times 10^5\ \text{km}.
+$$
+
+At altitude $30^\circ$ the zenith distance is $60^\circ$, so $p \approx \pi\sin 60^\circ = 57.0'\times 0.866 = 49.4'$. That's about one and a half Moon diameters, and it moves the Moon *down* (away from the zenith).
+
+### Example 4: an aberration ellipse
+
+**Problem.** A star has ecliptic latitude $30^\circ$. What are the semi-axes of the ellipse it traces because of aberration over a year?
+
+**Solution.** The semi-major axis is always $\kappa = 20.5''$. The semi-minor axis is
+
+$$
+\kappa\sin\beta = 20.5''\times\sin 30^\circ = 10.25'' .
+$$
+
+## Common mistakes
+
+- **Getting the direction of refraction wrong.** It lifts things. True altitude is *smaller* than apparent altitude.
+- **Getting the direction of parallax wrong.** It drops things, because the surface observer sees the object farther from the zenith than the centre does. It's the opposite of refraction, and the two enter with opposite signs.
+- **Using $58''\tan z$ near the horizon.** It fails past $z \approx 70^\circ$. Use $34'$ at the horizon instead.
+- **Thinking aberration depends on distance.** It doesn't. If a problem gives you a distance for an aberration question, that's a distractor.
+- **Mixing up the parallax of a star and the horizontal parallax of the Moon.** One uses a baseline of $1$ AU, the other a baseline of $R_\oplus$.
+- **Forgetting the $\cos\delta$ in proper motion.** Right ascension shifts are not angles on the sky until you multiply by it.
+
+## Practice problems
+
+1. Find the distance to the horizon and the dip for (a) a person with eyes $1.7$ m above the sea, and (b) the observation deck of a tower $555$ m above the ground.
+2. Find the refraction at $z = 60^\circ$ when $P = 900$ mbar and $T = 263$ K.
+3. The Moon's horizontal parallax is $57.0'$ and the Sun's is $8.8''$. Find the distance to each, in km.
+4. The Moon is at a geocentric altitude of $40^\circ$ and has $\pi = 57.0'$. Find the parallax in altitude and the topocentric altitude.
+5. Mars moves at about $24.1$ km/s. What would be the constant of aberration for an observer on Mars?
+6. A star has ecliptic latitude $60^\circ$. Find the semi-axes of its aberration ellipse.
+7. At the equator on the day of an equinox, by how much earlier does the Sun's upper limb appear at the horizon because of $34'$ of refraction? Use $32'$ for the Sun's diameter, and remember the Sun moves $15'$ per minute of time.
+8. What is the maximum diurnal aberration at latitude $45^\circ$?
+
+## Answers
+
+1. (a) $d = 3.57\sqrt{1.7} = 4.65$ km and $D = 1.93'\sqrt{1.7} = 2.5'$. (b) $d = 3.57\sqrt{555} = 84$ km and $D = 1.93'\sqrt{555} = 45'$.
+2. $R_0 = 58.3''\tan 60^\circ = 101''$, so $R = 101''\times\dfrac{900}{1010}\times\dfrac{283}{263} = 97''$.
+3. Moon: $6371/\sin 0.95^\circ = 3.84\times 10^5$ km. Sun: $\sin\pi = 8.8''/206\,265 = 4.27\times 10^{-5}$, so $d = 6371/4.27\times 10^{-5} = 1.49\times 10^8$ km.
+4. $z = 50^\circ$, so $p = 57.0'\sin 50^\circ = 43.7'$ and $h_{\text{topo}} = 40^\circ - 43.7' = 39^\circ 16'$.
+5. $\kappa = 24.1/299\,792 = 8.04\times 10^{-5}$ rad $= 16.6''$.
+6. Semi-major $20.5''$, semi-minor $20.5''\sin 60^\circ = 17.8''$.
+7. The Sun's centre is at $-(34' + 16') = -50'$ when its upper limb appears at the horizon, which at $15'$ per minute takes $50/15 = 3.3$ minutes. So sunrise is about $3.3$ min earlier, and (with sunset) the day is about $6.7$ min longer.
+8. $0.32''\cos 45^\circ = 0.23''$.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **IOAA 2018, Theory Problem 3, "Atmospheric Refraction"** (10 points). Sunrise at Beijing (latitude 40°) on the vernal equinox. Rank the four radii of the Sun's disc (left, down, right, up) just after sunrise, then find how much refraction changes the rising time of the top edge, taking 35′ of refraction at the horizon and considering only the apparent diurnal motion. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+- **IOAA 2018, Theory Problem 4, "Height of a Hill"** (10 points). A friend on a hill top signals the moment she sees the Sun set on 21 March, and her friend in the village (latitude 40°) sees the signal 4.1 minutes after sunset in the village. Estimate the height of the hill and the horizon distance from the top, ignoring refraction. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+- **IOAA 2019, Theory Problem 12, "Distance to a Near-Earth Asteroid"** (25 points). Two observers on the same meridian, one in Hungary and one in Namibia, see an asteroid cross it at the same instant, at zenith distances of 25° south and 45° north. Find the asteroid's distance from the centre of the Earth, in Earth radii and in Earth–Moon distances, using all the information given. It's geocentric parallax with two stations. [Problem](https://olimpicos.net/files/ioaa/IOAA_2019_Q1-14.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2019_S1-14.pdf)
+
+## Summary
+
+- **Dip:** $D \approx 1.93'\sqrt{h\,[\mathrm m]}$ and the horizon distance is $d \approx 3.57\sqrt{h\,[\mathrm m]}$ km.
+- **Refraction** lifts objects: $R \approx 58''\tan z$ for $z \lesssim 70^\circ$, $34'$ at the horizon, and scales with $(P/1010)(283/T)$. True altitude is apparent altitude minus $R$.
+- **Geocentric parallax** drops objects: $\sin p = \sin\pi\sin z$, with $\sin\pi = R_\oplus/d$. The Moon has $\pi \approx 57'$, the Sun $8.8''$.
+- **Aberration:** $\Delta\theta = \kappa\sin\theta$ with $\kappa = v/c = 20.5''$. It points toward the apex, doesn't depend on distance, and traces a circle, ellipse or line over a year.
+- **Parallax vs aberration:** parallax depends on distance (at most $0.77''$) and points toward the Sun. Aberration is $20.5''$ for every star and runs a quarter of a year out of step.
+
+**Next:** lesson 1.9 turns to the motion of the planets as seen from a moving Earth: synodic periods, planetary configurations, elongations, and why planets sometimes run backwards.
