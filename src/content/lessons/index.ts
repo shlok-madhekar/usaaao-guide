@@ -16,4 +16,7 @@ export const LESSON_BODIES: Record<string, () => Promise<{ default: ComponentTyp
   "positional-7": () => import("./positional-7.mdx"),
   "positional-8": () => import("./positional-8.mdx"),
   "positional-9": () => import("./positional-9.mdx"),
+  "cosmology-1": () => import("./cosmology-1.mdx"),
+  "cosmology-2": () => import("./cosmology-2.mdx"),
+  "cosmology-3": () => import("./cosmology-3.mdx"),
 };

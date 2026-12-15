@@ -1,0 +1,232 @@
+## Space itself is stretching
+
+At the end of lesson 7.1 we ran into a wall. Hubble's law says $v = H_0 d$, so a galaxy at $d = 5$ Gpc would have to be receding faster than light. And at redshift $z = 5$, the simple $v = cz$ would give $5c$. Something has to give, and what gives is the picture. Galaxies are not flying *through* space away from us. The space between them is growing, and the galaxies are carried along for the ride. Once you take that seriously, redshift, Hubble's law, densities and even temperature all fall out of a single function of time.
+
+By the end you should be able to:
+
+- state the cosmological principle,
+- use the scale factor to relate physical and comoving distances,
+- explain redshift as the stretching of light, $1 + z = 1/a$,
+- derive Hubble's law from the scale factor, and say why a recession speed above $c$ doesn't break relativity,
+- scale matter, radiation and dark energy densities with $a$ and $z$,
+- tell the comoving, angular-diameter and luminosity distances apart and use them,
+- find the temperature of the universe at any redshift.
+
+## The cosmological principle
+
+On scales larger than about $100$ Mpc the universe looks the same everywhere and in every direction. That's the **cosmological principle**. "The same everywhere" is **homogeneity**, and "the same in every direction" is **isotropy**. Together they make the universe *maximally symmetric*: no special place and no special direction.
+
+An infinite flat plane is a maximally symmetric surface. Can you think of a curved one? Yes: the surface of a sphere. No point on it is special, and from every point every direction looks alike. This is a useful picture, because the surface of an inflating balloon is a good model of an expanding universe: mark dots on it, blow it up, and every dot sees every other dot move away, with the farther dots receding faster. There is no centre on the surface. The "Big Bang" wasn't an explosion at one place in space. It happened everywhere.
+
+## The scale factor
+
+Picture a lattice of galaxies. As space expands, the lattice just scales up. Label each galaxy by its **comoving coordinate** $\chi$, which doesn't change with time, and let the **scale factor** $a(t)$ carry all the growth:
+
+$$
+r(t) = a(t)\,\chi .
+$$
+
+Here $r$ is the **physical (proper) distance** and $\chi$ is the **comoving distance**. By convention $a = 1$ today, so today the comoving and physical distances agree. When the universe was half its present size, $a = 0.5$.
+
+<figure className="fig">
+  <img src="/figures/cosmology-2-scale-factor.svg" alt="Three snapshots of the same grid of galaxies at scale factors 0.4, 0.7 and 1, with the grid getting bigger but the galaxies keeping the same positions on the grid" />
+  <figcaption>The same galaxies at three times. The comoving grid stays fixed and the physical spacing grows in proportion to $a$.</figcaption>
+</figure>
+
+## Redshift is the stretching of light
+
+Light moving through an expanding universe is stretched along with space. Its wavelength grows in proportion to $a$. If it's emitted at time $t_e$ and received today ($a = 1$),
+
+$$
+\frac{\lambda_{\text{obs}}}{\lambda_{e}} = \frac{a(t_0)}{a(t_e)} = \frac{1}{a(t_e)} = 1 + z .
+$$
+
+So $1 + z = 1/a$. Light with $z = 1$ was emitted when the universe was half its present size, and $z = 1100$ means $a = 1/1101$. We never needed to follow the photon along its path: the answer depends only on the scale factor at emission and at reception.
+
+Three consequences:
+
+- **This isn't a Doppler shift.** The galaxy isn't moving through space and the wavelength is stretched by the expansion of the space in between. For small $z$ the two agree and $z \approx v/c$, which is why Hubble's law works in the nearby universe.
+- **A photon loses momentum.** Its wavelength grows, so its momentum $p = h/\lambda$ falls as $1/a$ and its energy falls with it.
+- **Everything about the source happens in slow motion.** If two events are $\Delta t$ apart when emitted, the light from them arrives $(1+z)\Delta t$ apart, because the gap between successive wave crests (or pulses) is stretched in just the same way. This is the time dilation seen in the light curves of distant supernovae.
+
+## Hubble's law from the scale factor
+
+Differentiate $r = a\chi$. The comoving $\chi$ is constant, so
+
+$$
+\dot r = \dot a\,\chi = \frac{\dot a}{a}\,a\chi = H\,r, \qquad H \equiv \frac{\dot a}{a}.
+$$
+
+That's Hubble's law, exactly, for galaxies sitting still on the comoving grid. The **Hubble parameter** $H$ is the fractional expansion rate and it changes with time. Its value today is $H_0$.
+
+Now look at the speed $\dot r = Hr$. It grows with distance, so beyond a distance $c/H_0 \approx 4.3$ Gpc (for $H_0 = 70$), galaxies recede from us faster than light. Does that violate special relativity? No. Relativity says nothing can move faster than light *through space*, past a neighbouring observer. Here nothing is moving through space: the space between two far-apart galaxies is simply growing, and the "speed" is the rate at which the proper distance between them increases. Light from such a galaxy can still reach us, because the galaxy was once closer, when its recession speed was lower.
+
+## Densities in an expanding universe
+
+How does the density of each component change as the volume grows like $a^3$?
+
+**Matter** (ordinary and dark): the number of particles is fixed and the volume grows as $a^3$,
+
+$$
+\rho_M \propto a^{-3}, \qquad \rho_M(z) = \rho_{M,0}\,(1+z)^3 .
+$$
+
+**Radiation**: the number density of photons falls as $a^{-3}$ for the same reason. But each photon's energy $hc/\lambda$ also drops as $1/a$ because its wavelength is stretched. So
+
+$$
+\rho_{\text{rad}} \propto a^{-4}, \qquad \rho_{\text{rad}}(z) = \rho_{\text{rad},0}\,(1+z)^4 .
+$$
+
+**Dark energy**: if it is the energy of empty space, making more space makes more of it, and the density stays the same,
+
+$$
+\rho_\Lambda = \text{constant}.
+$$
+
+<figure className="fig">
+  <img src="/figures/cosmology-2-densities.svg" alt="A log-log plot of density against scale factor with a steep line for radiation falling as a to the minus four, a less steep line for matter falling as a to the minus three, and a flat line for dark energy, with markers where radiation equals matter at a of about 0.0003 and where matter equals dark energy at a of about 0.75, and a vertical line for today" />
+  <figcaption>Densities (in units of today's critical density) against the scale factor. Radiation dominates early, then matter, and today dark energy takes over.</figcaption>
+</figure>
+
+Because they fall off at different rates, different components win at different times. Radiation dominated at the start. The two cross at
+
+$$
+\rho_{\text{rad},0}(1+z)^4 = \rho_{M,0}(1+z)^3 \quad\Longrightarrow\quad 1 + z_{\text{eq}} = \frac{\rho_{M,0}}{\rho_{\text{rad},0}} = \frac{\Omega_{M,0}}{\Omega_{\text{rad},0}},
+$$
+
+and after that matter dominated. Matter and dark energy cross later, at
+
+$$
+(1+z)^3 = \frac{\Omega_{\Lambda,0}}{\Omega_{M,0}} .
+$$
+
+(Here $\Omega = \rho/\rho_{\text{crit}}$ is the density in units of the critical density; we'll define it properly in lesson 7.3.)
+
+## Distances in an expanding universe
+
+When light left a source at redshift $z$, the source was at proper distance $a\chi$ from where we are now, and by the time the light arrives it has gone a long way. There are three useful distances, all built from the comoving distance $\chi$ to the source:
+
+- the **comoving distance** $\chi$: what the proper distance to the source is *today*,
+- the **angular-diameter distance** $D_A$, defined by $\theta = s/D_A$ for an object of true size $s$ and angular size $\theta$,
+- the **luminosity distance** $D_L$, defined by $F = L/(4\pi D_L^2)$.
+
+At emission the object was a distance $a\chi = \chi/(1+z)$ from the observer, and its true size $s$ subtended $\theta = s/(a\chi)$. So
+
+$$
+D_A = \frac{\chi}{1+z} .
+$$
+
+For the luminosity distance, the light spreads over a sphere of area $4\pi\chi^2$ today. But the photons arrive with their energy reduced by a factor $1+z$, *and* they arrive at a rate reduced by another $1+z$. So the flux is $F = L/[4\pi\chi^2(1+z)^2]$, which means
+
+$$
+D_L = (1+z)\,\chi, \qquad D_L = (1+z)^2 D_A .
+$$
+
+For small $z$ all three are the same, $\approx cz/H_0$. For large $z$ they differ a lot. Which one a problem wants depends on what is measured: an angular size gives $D_A$, a flux (and a distance modulus) gives $D_L$.
+
+For a flat universe the comoving distance is $\chi = c\int_0^z dz'/H(z')$, an integral we'll set up in lesson 7.3. For a flat universe with $H_0 = 70$, $\Omega_M = 0.3$, $\Omega_\Lambda = 0.7$ the results are:
+
+| $z$ | $\chi$ (Mpc) | $D_A$ (Mpc) | $D_L$ (Mpc) |
+| --- | --- | --- | --- |
+| $0.1$ | $419$ | $380$ | $460$ |
+| $0.5$ | $1889$ | $1259$ | $2833$ |
+| $1$ | $3304$ | $1652$ | $6608$ |
+| $2$ | $5180$ | $1727$ | $15\,540$ |
+| $3$ | $6356$ | $1589$ | $25\,420$ |
+
+Notice that $D_A$ *stops growing* and even shrinks beyond $z \approx 1.6$. Very distant objects were so close to us when they emitted the light we see that they can look *larger* than similar objects at lower redshift.
+
+## Temperature
+
+The radiation filling the universe is a blackbody whose energy density goes as $T^4$. Since $\rho_{\text{rad}} \propto a^{-4}$,
+
+$$
+T \propto \frac{1}{a} \qquad\Longrightarrow\qquad T(z) = T_0\,(1+z), \qquad T_0 = 2.725\ \text{K}.
+$$
+
+The universe was hotter in the past and cools as it expands. At $z = 1100$ the temperature was about $3000$ K, hot enough to keep hydrogen ionised. When it dropped below that, atoms formed, the fog cleared, and the light released then is the **cosmic microwave background**. Its blackbody shape survives the expansion, only the temperature changes: it was emitted peaking around $1\ \mu$m, and has been stretched by a factor $1101$ to the $1$ mm we see today.
+
+## Worked examples
+
+### Example 1: stretching and temperature
+
+**Problem.** The hydrogen Lyman-$\alpha$ line ($121.6$ nm) in a quasar is observed at $486.4$ nm. Find $z$, the scale factor at emission, and the temperature of the radiation field at that time.
+
+**Solution.** $1 + z = 486.4/121.6 = 4.00$, so $z = 3$. The universe was a quarter of its present size, $a = 0.25$. The radiation temperature then was $T = 2.725\times4 = 10.9$ K.
+
+### Example 2: the CMB at emission
+
+**Problem.** The CMB was released at $z = 1100$. Find the temperature then, and the wavelength of the blackbody peak then and now.
+
+**Solution.** $T = 2.725\times1101 = 3000$ K. Wien's law gives $\lambda_{\text{peak}} = 2.898\times10^{-3}/3000 = 0.97\ \mu$m at emission. Today it is stretched by $1101$: $0.97\ \mu\text{m}\times1101 = 1.06$ mm, which agrees with $2.898\times10^{-3}/2.725 = 1.06$ mm.
+
+### Example 3: matter–radiation equality
+
+**Problem.** Today $\Omega_M = 0.3$ and $\Omega_{\text{rad}} = 8.5\times10^{-5}$ (photons and neutrinos). Find the redshift at which matter and radiation had equal densities, and the temperature then.
+
+**Solution.** $1 + z_{\text{eq}} = 0.3/(8.5\times10^{-5}) = 3530$, so $z_{\text{eq}} \approx 3500$. The temperature was $T = 2.725\times3530 = 9600$ K. This is before the CMB was released at $z = 1100$, which means the universe was still radiation-influenced when the CMB formed (radiation was about $31\%$ as dense as matter, since $1101/3530 = 0.31$).
+
+### Example 4: sizes and distances at $z = 1$
+
+**Problem.** A galaxy at $z = 1$ is $30$ kpc across. What angle does it subtend, if $D_A = 1652$ Mpc? And a Type Ia supernova in it has $D_L = 6608$ Mpc: what peak apparent magnitude does it have?
+
+**Solution.** The angular size is $\theta = s/D_A = 0.030/1652 = 1.8\times10^{-5}$ rad $= 3.75''$. For the supernova the distance modulus is $m - M = 5\log(6.608\times10^{9}/10) = 44.1$, so with $M = -19.3$ the peak apparent magnitude is $m = 44.1 - 19.3 = 24.8$.
+
+### Example 5: faster than light?
+
+**Problem.** A galaxy is at a proper distance of $5$ Gpc today. How fast is it receding for $H_0 = 70$? Is that a problem?
+
+**Solution.** $v = H_0 r = 70\times5000 = 3.5\times10^5$ km/s $= 1.17c$. It isn't a problem: this is the rate at which the proper distance grows because space is expanding, and no signal travels through space faster than $c$.
+
+## Common mistakes
+
+- **Writing $1 + z = a$ instead of $1/a$.** At $z = 1$ the universe was *smaller*, so $a = 0.5$.
+- **Using $T = T_0/(1+z)$.** The past was *hotter*, so $T = T_0(1+z)$.
+- **Mixing the exponents.** Matter $a^{-3}$, radiation $a^{-4}$, dark energy constant. A common mistake is to forget the extra $a^{-1}$ that photon energy loses.
+- **Using $v = cz$ at large redshift.** The cosmological redshift is not a Doppler shift.
+- **Confusing $D_A$ and $D_L$.** They differ by $(1+z)^2$. Use $D_A$ for sizes and $D_L$ for fluxes and magnitudes.
+- **Looking for the "centre" of the expansion.** There isn't one: every observer sees the same thing.
+
+## Practice problems
+
+1. The $\text{H}\alpha$ line ($656.3$ nm) from a galaxy is observed at $1312.6$ nm. Find $z$, the scale factor at emission, the temperature of the CMB then, and the factor by which matter densities were higher.
+2. The Lyman-$\alpha$ line ($121.6$ nm) of a quasar is observed at $700$ nm. Find $z$ and how large the universe was, as a fraction of its present size.
+3. Today $\rho_{M,0} = 2.7\times10^{-27}$ kg/m$^3$. Find the matter density at $z = 1100$.
+4. Today $\rho_{\text{rad},0} = 7.8\times10^{-31}$ kg/m$^3$. Find the radiation density at $z = 1100$ and compare it with the matter density you found above.
+5. A $50$ kpc object has $D_A = 1.6$ Gpc. What is its angular size?
+6. A galaxy is at a proper distance of $6$ Gpc today. Find its recession speed in units of $c$ for $H_0 = 70$.
+7. Carbon monoxide molecules in a gas cloud at $z = 2.34$ are excited by the CMB. What temperature should that CMB have had?
+8. A supernova at $z = 0.5$ takes $30$ days to fade by a given amount, as we observe it. How long did that take in the supernova's own frame?
+
+## Answers
+
+1. $1 + z = 1312.6/656.3 = 2.00$ so $z = 1$ and $a = 0.5$. $T = 2.725\times2 = 5.45$ K and matter densities were $2^3 = 8$ times higher.
+2. $1 + z = 700/121.6 = 5.76$, so $z = 4.76$. The universe was $1/5.76 = 0.17$ of its present size.
+3. $\rho = 2.7\times10^{-27}\times1101^3 = 3.6\times10^{-18}$ kg/m$^3$.
+4. $\rho_{\text{rad}} = 7.8\times10^{-31}\times1101^4 = 1.1\times10^{-18}$ kg/m$^3$, about $0.31$ of the matter density, as in Example 3.
+5. $\theta = 0.050/1600 = 3.1\times10^{-5}$ rad $= 6.4''$.
+6. $v = 70\times6000 = 4.2\times10^5$ km/s $= 1.4c$.
+7. $T = 2.725\times3.34 = 9.1$ K.
+8. In the supernova's frame the interval was shorter by $1+z = 1.5$: $30/1.5 = 20$ days.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **IOAA 2018, Theory Problem 1, "Super Luminal Galaxies"** (10 points). Five true-or-false statements about recession speeds above the speed of light, Hubble–Lemaître's law, special relativity, and photons that can never reach us. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+- **IOAA 2022, Theory Problem 4, "Journey Between Galaxies"** (10 points). A rocket sets off for a planet 10 Mpc away while space keeps expanding with a constant Hubble parameter. Find the minimum speed that reaches it, and whether 1000 km/s is enough and how long the trip takes. [Problem](https://olimpicos.net/files/ioaa/IOAA_2022_Q1-13.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2022_S1-13.pdf)
+- **IOAA 2016, Theory Problem 3, "Early Universe"** (10 points). Using the present density parameters of radiation and matter, find the redshift of matter–radiation equality, the radiation temperature then, and the typical photon energy. [Problem](https://olimpicos.net/files/ioaa/IOAA_2016_Q1-12.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2016_S1-12.pdf)
+- **USAAAO 2019 NAC, Short Question 1, "Nucleosynthesis"** (7 points). Scale today's baryon density back to the time of Big Bang nucleosynthesis, when the temperature was about 10¹⁰ K. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_Q1-11.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_S1-11.pdf)
+- **IOAA 2008, Theory Part 1, Problem 5** (20 points). Given today's dark energy, dark matter and normal matter densities and the redshift of the CMB, find the ratio of dark matter to dark energy density when the CMB was emitted. [Problem](https://olimpicos.net/files/ioaa/IOAA_2008_Q1-15.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2008_S1-15.pdf)
+- **IOAA 2019, Theory Problem 5, "Cosmic Microwave Background Oven"** (10 points). An astronaut in intergalactic space absorbs CMB radiation at 2.728 K. Find the power absorbed, the number of photons per second, and the time to warm by 1 K. [Problem](https://olimpicos.net/files/ioaa/IOAA_2019_Q1-14.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2019_S1-14.pdf)
+
+## Summary
+
+- **Cosmological principle:** homogeneous and isotropic on large scales. No centre, no edge.
+- **Scale factor:** $r = a\chi$ with $a_0 = 1$. Hubble's law follows: $\dot r = Hr$ with $H = \dot a/a$.
+- **Redshift** is the stretching of light: $1 + z = 1/a$. It isn't a Doppler shift. Time intervals are stretched by $1+z$ too.
+- **Densities:** $\rho_M \propto (1+z)^3$, $\rho_{\text{rad}} \propto (1+z)^4$, $\rho_\Lambda$ constant. Radiation and matter were equal at $1 + z = \Omega_M/\Omega_{\text{rad}}$, and matter and dark energy at $(1+z)^3 = \Omega_\Lambda/\Omega_M$.
+- **Distances:** $D_A = \chi/(1+z)$ and $D_L = (1+z)\chi$, so $D_L = (1+z)^2 D_A$.
+- **Temperature:** $T = T_0(1+z)$, with $T_0 = 2.725$ K.
+
+**Next:** lesson 7.3 asks what controls $a(t)$ itself. Gravity from everything in the universe gives the Friedmann equation, and solving it gives the geometry, the age and the fate of the universe.

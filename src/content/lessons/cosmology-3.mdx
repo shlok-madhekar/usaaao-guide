@@ -1,0 +1,259 @@
+## What decides how the universe expands?
+
+Lesson 7.2 described expansion through the scale factor $a(t)$, but it didn't say what makes $a(t)$ behave the way it does. The answer is gravity. Everything in the universe pulls on everything else, and the rate of expansion depends on what the universe contains. Alexander Friedmann turned Einstein's general relativity into one equation for this, and the whole of modern cosmology hangs on it. With it you can find the age of the universe, its geometry, and what will happen to it.
+
+By the end you should be able to:
+
+- derive the Friedmann equation from Newtonian mechanics and say what each term means,
+- define the critical density and the density parameters, and use $\Omega_k$ to read off geometry,
+- write $H(z)$ for a universe with matter, radiation, dark energy and curvature,
+- solve for $a(t)$ in a flat universe dominated by radiation, matter or dark energy,
+- compute the age and the Hubble time of the universe,
+- explain cosmic acceleration and find when it began.
+
+## The Friedmann equation, the Newtonian way
+
+A fully correct derivation needs general relativity, but a Newtonian one gets the right equation, and it's enough to remember in an exam.
+
+Take a uniform sphere of density $\rho$ and radius $r = a\chi$, and put a test particle of mass $m$ on its surface. Only the mass $M = \tfrac43\pi r^3\rho$ inside the sphere matters, and the particle moves with $\dot r = Hr$ (lesson 7.2). Its energy is
+
+$$
+E = \tfrac12 m\dot r^2 - \frac{GMm}{r} = \tfrac12 m r^2\left(H^2 - \frac{8\pi G}{3}\rho\right).
+$$
+
+<figure className="fig">
+  <img src="/figures/cosmology-3-newtonian.svg" alt="A circle of radius r filled with uniform density, with a test particle of mass m on its edge moving outward with speed H times r, and the enclosed mass M labelled" />
+  <figcaption>A test particle on the edge of a uniform sphere. Only the mass inside matters, and the particle moves outward at $\dot r = Hr$.</figcaption>
+</figure>
+
+Solve for $H^2$:
+
+$$
+H^2 = \frac{8\pi G}{3}\rho + \frac{2E}{mr^2}.
+$$
+
+The energy $E$ is constant for a particle on the comoving grid, and $r = a\chi$, so the last term goes as $1/a^2$. Writing it as $-kc^2/(R_0^2 a^2)$ gives the **Friedmann equation**:
+
+$$
+\left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\,\rho - \frac{kc^2}{R_0^2\,a^2}
+$$
+
+where $\rho = \rho_M + \rho_{\text{rad}} + \rho_\Lambda$ is the sum of all the energy densities, each as a mass density. The constant $k$ describes the geometry, and general relativity gives the same equation with $k = +1$, $0$ or $-1$ and $R_0$ the present radius of curvature:
+
+- $k > 0$: negative energy, a **closed** universe (a bound system, like the surface of a sphere),
+- $k = 0$: zero energy, a **flat** universe (the particle can just escape),
+- $k < 0$: positive energy, an **open** universe.
+
+Since $\dot r = Hr$ and $E = 0$ is the borderline between recollapse and expansion forever, a flat universe has exactly the density at which the expansion speed equals the escape speed. That density is the next idea.
+
+## Critical density and density parameters
+
+Set $k = 0$ in the Friedmann equation. The density that makes a universe flat is the **critical density**,
+
+$$
+\rho_{\text{crit}} = \frac{3H^2}{8\pi G} .
+$$
+
+For $H_0 = 70$ km/s/Mpc this is $\rho_{\text{crit},0} = 9.2\times10^{-27}$ kg/m$^3$, about $5.5$ proton masses per cubic metre. It's a remarkably empty universe.
+
+The **density parameter** of any component is its density in units of the critical density, $\Omega_i = \rho_i/\rho_{\text{crit}}$. Dividing the Friedmann equation by $H^2$ gives
+
+$$
+1 = \Omega_M + \Omega_{\text{rad}} + \Omega_\Lambda + \Omega_k, \qquad \Omega_k \equiv -\frac{kc^2}{R_0^2 a^2 H^2}.
+$$
+
+This holds at every moment, so the sum of the density parameters is always $1$. The individual ones change with time, but the sum doesn't. The curvature term $\Omega_k$ plays the role of "the missing density":
+
+$$
+\Omega_k = 1 - \Omega_{\text{total}}, \qquad \Omega_{\text{total}} = \Omega_M + \Omega_{\text{rad}} + \Omega_\Lambda .
+$$
+
+- $\Omega_{\text{total}} > 1$ ($\Omega_k < 0$, $k > 0$): **closed**,
+- $\Omega_{\text{total}} = 1$ ($\Omega_k = 0$): **flat**,
+- $\Omega_{\text{total}} < 1$ ($\Omega_k > 0$, $k < 0$): **open**.
+
+Watch the signs: $\Omega_k$ has the *opposite* sign to $k$.
+
+Measurements give $\Omega_M \approx 0.3$ (of which only about $5\%$ of the critical density is ordinary matter, the rest dark matter), $\Omega_\Lambda \approx 0.7$, $\Omega_{\text{rad}} \approx 8.5\times10^{-5}$, and a total consistent with $1$: the universe is, as far as we can tell, flat.
+
+## The Friedmann equation in terms of redshift
+
+Each component scales in its own way (lesson 7.2), and the curvature term goes as $a^{-2}$. Dividing by $H_0^2$ and using $1/a = 1 + z$:
+
+$$
+H^2(z) = H_0^2\left[\Omega_{M,0}(1+z)^3 + \Omega_{\text{rad},0}(1+z)^4 + \Omega_{\Lambda,0} + \Omega_{k,0}(1+z)^2\right].
+$$
+
+This is the workhorse of cosmology. Radiation matters only at very high $z$ and can be dropped for $z \lesssim 100$; for a flat universe the last term is zero. From it you get the comoving distance of lesson 7.2:
+
+$$
+\chi = c\int_0^z \frac{dz'}{H(z')} .
+$$
+
+The density parameters themselves depend on time. Using $\Omega_M(z) = \rho_M(z)/\rho_{\text{crit}}(z) = \Omega_{M,0}(1+z)^3 H_0^2/H^2$ and $H^2$ from above, a flat universe with only matter and dark energy has
+
+$$
+\Omega_M(z) = \frac{\Omega_{M,0}(1+z)^3}{\Omega_{M,0}(1+z)^3 + 1 - \Omega_{M,0}} .
+$$
+
+At large $z$ this tends to $1$: the early universe was matter-dominated (and before that, radiation-dominated), so dark energy is a recent arrival.
+
+## The fluid equation and acceleration
+
+Energy conservation for an expanding fluid with pressure $p$ and density $\rho$ gives the **fluid equation**,
+
+$$
+\dot\rho + 3H\left(\rho + \frac{p}{c^2}\right) = 0 .
+$$
+
+For a component with $p = w\rho c^2$ this integrates to $\rho \propto a^{-3(1+w)}$. It reproduces everything in lesson 7.2:
+
+| Component | $w$ | $\rho \propto$ |
+| --- | --- | --- |
+| Matter | $0$ | $a^{-3}$ |
+| Radiation | $1/3$ | $a^{-4}$ |
+| Dark energy (cosmological constant) | $-1$ | constant |
+
+The second equation of general relativity describes the acceleration of the expansion:
+
+$$
+\frac{\ddot a}{a} = -\frac{4\pi G}{3}\left(\rho + \frac{3p}{c^2}\right).
+$$
+
+Ordinary matter and radiation have positive pressure, so they always decelerate the expansion. To *accelerate* it you need $\rho + 3p/c^2 < 0$, which means $w < -1/3$: a negative pressure. A cosmological constant has $w = -1$ and does exactly that.
+
+For a universe with matter and dark energy only, $\rho + 3p/c^2 = \rho_M + \rho_\Lambda - 3\rho_\Lambda = \rho_M - 2\rho_\Lambda$, so the expansion stops decelerating when $\rho_M = 2\rho_\Lambda$:
+
+$$
+\Omega_{M,0}(1+z)^3 = 2\Omega_{\Lambda,0} .
+$$
+
+## Model universes
+
+If a single component dominates and the universe is flat, the Friedmann equation reduces to $H^2 \propto \rho \propto a^{-3(1+w)}$. Solving for $a(t)$:
+
+$$
+a \propto t^{\,2/[3(1+w)]}.
+$$
+
+<figure className="fig">
+  <img src="/figures/cosmology-3-expansion.svg" alt="Scale factor against time, measured from today in units of the Hubble time, for four flat universes that all have the same expansion rate today: a radiation-only curve, a matter-only curve, a curve for matter and dark energy that bends upward, and a pure exponential curve for dark energy only" />
+  <figcaption>Scale factor against time, with all four models given the same $a = 1$ and the same $H_0$ today. Dark energy makes the expansion speed up.</figcaption>
+</figure>
+
+| Dominant component | $w$ | $a(t)$ | age $t_0$ |
+| --- | --- | --- | --- |
+| Radiation | $1/3$ | $\propto t^{1/2}$ | $\dfrac{1}{2H_0}$ |
+| Matter | $0$ | $\propto t^{2/3}$ | $\dfrac{2}{3H_0}$ |
+| Dark energy | $-1$ | $\propto e^{Ht}$ | no beginning |
+
+The ages follow from $a \propto t^n$: then $H = \dot a/a = n/t$, so today $t_0 = n/H_0$. For dark energy alone $H$ is constant and the universe expands exponentially for ever, with no finite age. The Hubble time $1/H_0$ is just a timescale there.
+
+Our universe went through all three phases in order: radiation-dominated for the first $\sim 50\,000$ years, matter-dominated until $z \approx 0.3$, and since then increasingly dominated by dark energy. Its age comes from integrating over all three. For a flat universe with matter and dark energy only,
+
+$$
+t_0 = \frac{2}{3H_0\sqrt{\Omega_\Lambda}}\ln\frac{1 + \sqrt{\Omega_\Lambda}}{\sqrt{\Omega_M}} .
+$$
+
+For $H_0 = 70$, $\Omega_M = 0.3$ and $\Omega_\Lambda = 0.7$ this gives $13.5$ Gyr, close to the Hubble time of $14.0$ Gyr. A matter-only universe with the same $H_0$ would be just $9.3$ Gyr old, younger than the oldest stars, which was a real puzzle until dark energy turned up.
+
+## Worked examples
+
+### Example 1: Hubble time and critical density
+
+**Problem.** For $H_0 = 70$ km/s/Mpc, find the Hubble time and the critical density.
+
+**Solution.** $H_0 = 70/(3.086\times10^{19}) = 2.27\times10^{-18}\ \text{s}^{-1}$. The Hubble time is $1/H_0 = 4.41\times10^{17}$ s $= 14.0$ Gyr. The critical density is
+
+$$
+\rho_{\text{crit}} = \frac{3H_0^2}{8\pi G} = \frac{3\times(2.27\times10^{-18})^2}{8\pi\times6.674\times10^{-11}} = 9.2\times10^{-27}\ \text{kg/m}^3 .
+$$
+
+### Example 2: $H$ and $\Omega_M$ at $z = 1$
+
+**Problem.** For a flat universe with $\Omega_M = 0.3$, $\Omega_\Lambda = 0.7$ and $H_0 = 70$, find $H$ and $\Omega_M$ at $z = 1$.
+
+**Solution.**
+
+$$
+H(1) = 70\sqrt{0.3\times2^3 + 0.7} = 70\sqrt{3.1} = 123\ \text{km/s/Mpc}.
+$$
+
+$$
+\Omega_M(1) = \frac{0.3\times8}{0.3\times8 + 0.7} = \frac{2.4}{3.1} = 0.77 .
+$$
+
+So at $z = 1$ matter was already $77\%$ of the total, versus $30\%$ today.
+
+### Example 3: ages of simple universes
+
+**Problem.** With $H_0 = 70$, find the age of a flat matter-only universe and of a flat radiation-only one, and the cosmic time at which $z = 1$ in the matter-only case.
+
+**Solution.** The Hubble time is $14.0$ Gyr. Matter only: $t_0 = \tfrac23\times14.0 = 9.3$ Gyr. Radiation only: $t_0 = \tfrac12\times14.0 = 7.0$ Gyr. In the matter-only universe $a \propto t^{2/3}$, so at $z = 1$ ($a = 0.5$), $t = t_0\,a^{3/2} = 9.3\times0.354 = 3.3$ Gyr.
+
+### Example 4: when did the expansion start to accelerate?
+
+**Problem.** For $\Omega_M = 0.3$ and $\Omega_\Lambda = 0.7$, find the redshift at which $\ddot a$ changed sign, and the redshift at which the matter and dark energy densities were equal.
+
+**Solution.** Acceleration began when $\rho_M = 2\rho_\Lambda$:
+
+$$
+(1+z)^3 = \frac{2\times0.7}{0.3} = 4.67 \quad\Rightarrow\quad 1 + z = 1.67, \quad z = 0.67 .
+$$
+
+The densities were equal when $(1+z)^3 = 0.7/0.3 = 2.33$, so $1 + z = 1.33$ and $z = 0.33$. The acceleration started *earlier* than the equality: the dark energy only needs half the matter density to win.
+
+### Example 5: geometry from the density parameters
+
+**Problem.** A universe has $\Omega_M = 0.35$, $\Omega_\Lambda = 0.60$ and negligible radiation. Is it open, flat or closed?
+
+**Solution.** $\Omega_k = 1 - 0.35 - 0.60 = 0.05 > 0$, so $k < 0$ and the universe is **open**. Its total density is below critical, so the curvature term must make up the difference.
+
+## Common mistakes
+
+- **Using today's $\Omega$ at a different time.** $\Omega_M(z) \neq \Omega_{M,0}$. Only the *sum* of the parameters is constant ($=1$).
+- **Using $t_0 = 1/H_0$ for any universe.** That's only the dark-energy case. A matter-only universe is $2/(3H_0)$ old, and a radiation-only one $1/(2H_0)$.
+- **Mixing up the sign of $\Omega_k$ and $k$.** $\Omega_k > 0$ is *open*. Open means $k < 0$.
+- **Dropping the radiation term when it matters.** For $z \gtrsim 1000$ you can't ignore it, and at early times it dominates.
+- **Forgetting units.** Convert $H_0$ to $\text{s}^{-1}$ before using $G$ or computing a time.
+- **Treating dark energy as diluting.** Its density is constant, so it eventually dominates any expanding universe.
+
+## Practice problems
+
+1. Convert $H_0 = 73$ km/s/Mpc to $\text{s}^{-1}$ and find the Hubble time in Gyr.
+2. Find the critical density for $H_0 = 73$ km/s/Mpc.
+3. For a flat universe with $\Omega_M = 0.3$ and $\Omega_\Lambda = 0.7$ and $H_0 = 70$, find $H$ at $z = 2$.
+4. A flat matter-only universe has $H_0 = 70$ km/s/Mpc. Find its age today, and its age when it was half its present size.
+5. During the radiation era $T \propto 1/a$ and $a \propto t^{1/2}$. If $T = 10^{10}$ K at $t = 1$ s, what was $T$ at $t = 100$ s?
+6. A universe has $\Omega_M = 0.3$, $\Omega_\Lambda = 0.8$. Is it open, flat or closed?
+7. For $\Omega_M = 0.27$ and $\Omega_\Lambda = 0.73$, find the redshift at which the matter and dark energy densities were equal.
+8. For the same universe, find the redshift at which acceleration began.
+
+## Answers
+
+1. $H_0 = 73/(3.086\times10^{19}) = 2.37\times10^{-18}\ \text{s}^{-1}$, so $1/H_0 = 4.23\times10^{17}$ s $= 13.4$ Gyr.
+2. $\rho_{\text{crit}} \propto H_0^2$, so it's $9.2\times10^{-27}\times(73/70)^2 = 1.0\times10^{-26}$ kg/m$^3$.
+3. $H = 70\sqrt{0.3\times27 + 0.7} = 70\sqrt{8.8} = 208$ km/s/Mpc.
+4. Hubble time $= 14.0$ Gyr, so $t_0 = \tfrac23\times14.0 = 9.3$ Gyr. At $a = 0.5$, $t = 9.3\times0.5^{3/2} = 3.3$ Gyr.
+5. $T \propto t^{-1/2}$. A factor of $100$ in time gives a factor of $10$ in temperature, so $T = 10^9$ K.
+6. $\Omega_{\text{total}} = 1.1 > 1$, so $\Omega_k = -0.1$, $k > 0$: **closed**.
+7. $(1+z)^3 = 0.73/0.27 = 2.70$, so $1 + z = 1.39$ and $z = 0.39$.
+8. $(1+z)^3 = 2\times0.73/0.27 = 5.41$, so $1 + z = 1.76$ and $z = 0.76$.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **IOAA 2023, Theory Problem 5, "Dark Energy"** (12 points). The critical density and the measured matter density give the density of dark energy. Then find the redshift at which the matter density equalled the dark energy density. [Problem](https://olimpicos.net/files/ioaa/IOAA_2023_Q1-5.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2023_S1-5.pdf)
+- **USAAAO 2019 NAC, Medium Question 8, "A weird universe"** (15 points). In a universe where the gravitational constant varies with the scale factor, find the present age of a flat matter-only universe from the Friedmann equation, and its behaviour as the scale factor grows without limit. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_Q1-11.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2019_Championship_S1-11.pdf)
+- **IOAA 2018, Theory Problem 11, "Thermal History of the Universe"** (75 points). A long tour of this lesson: the Hubble time, the critical density, density parameters from the Friedmann equation, the fluid equation, Planck units, the CMB temperature law, matter–radiation equality and the time of neutrino decoupling. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+
+## Summary
+
+- **Friedmann equation:** $H^2 = \dfrac{8\pi G}{3}\rho - \dfrac{kc^2}{R_0^2a^2}$, with $k > 0$ closed, $k = 0$ flat and $k < 0$ open.
+- **Critical density:** $\rho_{\text{crit}} = 3H^2/(8\pi G)$, which is $9.2\times10^{-27}$ kg/m$^3$ today for $H_0 = 70$. $\Omega_i = \rho_i/\rho_{\text{crit}}$ and $\Omega_M + \Omega_{\text{rad}} + \Omega_\Lambda + \Omega_k = 1$ always.
+- **Expansion history:** $H^2(z) = H_0^2\left[\Omega_M(1+z)^3 + \Omega_{\text{rad}}(1+z)^4 + \Omega_\Lambda + \Omega_k(1+z)^2\right]$.
+- **Fluid and acceleration equations:** $\rho \propto a^{-3(1+w)}$ and $\ddot a/a = -\tfrac{4\pi G}{3}(\rho + 3p/c^2)$. Acceleration needs $w < -1/3$.
+- **Model universes:** radiation $a \propto t^{1/2}$ ($t_0 = 1/2H_0$), matter $a \propto t^{2/3}$ ($t_0 = 2/3H_0$), dark energy $a \propto e^{Ht}$. Our universe is about $13.5$ Gyr old, with acceleration starting at $z \approx 0.7$.
+
+**Next:** that completes the cosmology units. From here, the guide turns to the supplementary topics.

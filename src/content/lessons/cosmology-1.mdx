@@ -1,0 +1,262 @@
+## No tape measure reaches a galaxy
+
+Almost everything you want to know about a star or a galaxy, its luminosity, its size, its mass, depends on how far away it is. And nothing we own can be stretched out to a galaxy and read off. So astronomers measure distance the way you'd cross a river on stepping stones: each method works over a limited range, and each one is calibrated by the one below it. Together they're called the **distance ladder**.
+
+By the end you should be able to:
+
+- turn a parallax into a distance, and say when parallax stops being useful,
+- use the distance modulus, with and without interstellar extinction,
+- find the distance to a cluster by main-sequence fitting,
+- use standard candles (Cepheids, RR Lyrae, Type Ia supernovae) to get distances,
+- use redshift and Hubble's law to get distances to far galaxies, and say when Hubble's law fails.
+
+<figure className="fig">
+  <img src="/figures/cosmology-1-ladder.svg" alt="A logarithmic distance axis from a millionth of a parsec to ten billion parsecs, with horizontal bars showing the rough range of radar ranging, parallax, main-sequence fitting, Cepheids and RR Lyrae, the Tully-Fisher relation, Type Ia supernovae, and Hubble's law, overlapping in a staircase" />
+  <figcaption>The distance ladder. The bars are rough ranges on a logarithmic axis. Each rung overlaps the next one so it can be calibrated against it.</figcaption>
+</figure>
+
+## Rung 1: parallax
+
+You met parallax in lesson 1.8. Seen from opposite sides of the Earth's orbit, a nearby star shifts against the distant background. The **parallax angle** $p$ is the angle that $1$ AU subtends at the star, which is *half* of the total shift between observations six months apart. From the right triangle with the Sun and the Earth,
+
+$$
+\tan p = \frac{1\ \text{AU}}{d} .
+$$
+
+For such small angles $\tan p \approx p$, and this is where the parsec comes from: $1$ pc is the distance at which $1$ AU subtends $1''$,
+
+$$
+1\ \text{pc} = \frac{1\ \text{AU}}{\tan 1''} = 206\,265\ \text{AU} = 3.086\times 10^{16}\ \text{m} = 3.26\ \text{ly},
+$$
+
+so that
+
+$$
+d\,[\text{pc}] = \frac{1}{p\,['']} .
+$$
+
+Parallax is the only rung that needs no assumptions about the star itself. That's why every other rung is ultimately tied to it. Its limit is how small an angle you can measure. A parallax of $1$ mas means $1$ kpc. Ground telescopes struggle below about $10$ mas, while the Gaia satellite measures parallaxes to a few tens of microarcseconds for bright stars, so it gives good distances out to several kpc.
+
+The fractional error carries straight through:
+
+$$
+\frac{\sigma_d}{d} = \frac{\sigma_p}{p} .
+$$
+
+A star with $p = 1.00 \pm 0.03$ mas is at $1$ kpc with a $3\%$ error. At $10$ kpc, $p = 0.1$ mas and the same $0.03$ mas error is $30\%$.
+
+There's a statistical trap here. Because $d = 1/p$ is not linear, symmetric noise in $p$ gives *skewed* noise in $d$. If you have many noisy parallaxes of stars at the same distance, averaging the individual distances overestimates the true one. Average the parallaxes first, then invert.
+
+Closer than parallax, distances inside the Solar System come from **radar ranging**: bounce a pulse off a planet and use $d = ct/2$. That gives the size of the AU itself, the baseline for everything above.
+
+## Distance modulus
+
+The brightness of a source at distance $d$ is $F = L/(4\pi d^2)$. The **absolute magnitude** $M$ is the apparent magnitude the source would have at $10$ pc. Using $m_1 - m_2 = -2.5\log(F_1/F_2)$ and comparing the flux at $d$ with the flux at $10$ pc,
+
+$$
+m - M = 5\log\frac{d}{10\ \text{pc}} = 5\log d - 5 \qquad (d \text{ in pc}),
+$$
+
+and the other way around,
+
+$$
+d = 10^{(m - M + 5)/5}\ \text{pc}.
+$$
+
+The quantity $m - M$ is the **distance modulus**. It's positive for anything farther than $10$ pc and zero at exactly $10$ pc. A distance modulus of $5$ is $100$ pc, and of $10$ is $1$ kpc. Every $5$ magnitudes is a factor of $10$ in distance.
+
+Dust between you and the source dims it, so the observed $m$ is too faint. If the extinction is $A$ magnitudes,
+
+$$
+m - M = 5\log d - 5 + A .
+$$
+
+Forgetting $A$ makes you overestimate the distance. Extinction also reddens the colour, which is how it's usually measured: $A_V \approx 3.1\,E(B-V)$, where $E(B-V)$ is the colour excess.
+
+## Rung 2: main-sequence fitting
+
+All the stars in a cluster are at essentially the same distance, and born from the same material. Plot their apparent magnitude $m$ against colour. The main sequence in that plot has the same shape as the calibrated main sequence in absolute magnitude, but it's shifted **vertically** by the distance modulus. Slide one onto the other and read off $m - M$.
+
+<figure className="fig">
+  <img src="/figures/cosmology-1-ms-fitting.svg" alt="A colour-magnitude diagram with a reference main sequence in absolute magnitude drawn as a line, and a cluster's main sequence drawn as dots along the same shape but shifted down by a vertical arrow labelled distance modulus" />
+  <figcaption>Main-sequence fitting. The cluster's stars trace the same curve as the reference main sequence, shifted fainter by the distance modulus $m - M$.</figcaption>
+</figure>
+
+Two cautions. The cluster needs enough stars to define the main sequence clearly, and reddening has to be removed first, because dust shifts both the colour and the brightness.
+
+## Rung 3: standard candles
+
+A **standard candle** is any class of object whose absolute magnitude we can find from something that doesn't depend on distance. Measure $m$, know $M$, and the distance modulus gives $d$.
+
+**Cepheid variables** pulsate with a period that is tied to their luminosity. Henrietta Leavitt found this in the Magellanic Clouds, where all stars are at nearly the same distance, so apparent brightness could stand in for luminosity. The longer the period, the brighter the star:
+
+$$
+M_V = a\log P + b .
+$$
+
+A representative relation for classical Cepheids is $M_V \approx -2.43(\log P - 1) - 4.05$ with $P$ in days. A $10$-day Cepheid has $M_V \approx -4$ and a $100$-day one has $M_V \approx -6.5$, which is why Cepheids can be seen in galaxies tens of Mpc away. A problem will always give you the relation to use.
+
+<figure className="fig">
+  <img src="/figures/cosmology-1-cepheids.svg" alt="A plot of absolute magnitude against the logarithm of the pulsation period in days, showing a downward sloping straight line for classical Cepheids with scattered points around it, and a flat line near plus 0.6 for RR Lyrae stars" />
+  <figcaption>The period–luminosity relation of classical Cepheids (illustrative), and the nearly constant luminosity of RR Lyrae stars.</figcaption>
+</figure>
+
+There are two kinds of Cepheids: classical (Type I, younger, metal-rich) and Type II (older, fainter by about $1.5$ magnitudes at the same period). Mixing them up is a real error with a real history. In the 1950s Baade realised that the Cepheids Hubble had used were of a different kind from those used to calibrate them, and the distance scale to other galaxies had to be roughly doubled.
+
+**RR Lyrae stars** are old pulsating stars with nearly the same luminosity, $M_V \approx +0.6$, about $100$ times the Sun. They're fainter than Cepheids but they're everywhere in globular clusters and the Galactic halo, so they're good for distances inside and near the Milky Way.
+
+**Type Ia supernovae** are white dwarfs that explode when they approach the Chandrasekhar limit of about $1.4\,M_\odot$. Since the trigger mass is nearly the same every time, so is the peak brightness: $M_V \approx -19.3$, around $5\times10^9\,L_\odot$. That's bright enough to be seen across billions of parsecs. They aren't *perfectly* identical. Brighter ones fade more slowly, and correcting the peak for the decline rate tightens the calibration a lot. At large redshift the whole light curve is also stretched by a factor $1+z$ (we'll see why in lesson 7.2).
+
+**The Tully–Fisher relation** is the same idea for spiral galaxies: the faster a galaxy rotates, the more luminous it is, roughly $L \propto v_{\max}^{4}$. The rotation speed comes from the width of the $21$ cm line, which doesn't depend on distance, so luminosity and then distance follow.
+
+Notice the weakness of the whole ladder. Each rung is calibrated on the one below, so an error in the lower rungs passes up to every rung above it.
+
+## Rung 4: redshift and Hubble's law
+
+For distant galaxies, the thing we can measure precisely is the **redshift**,
+
+$$
+z = \frac{\lambda_{\text{obs}} - \lambda_{e}}{\lambda_e} = \frac{\Delta\lambda}{\lambda_e}.
+$$
+
+For a source receding at $v \ll c$, the Doppler effect gives
+
+$$
+z \approx \frac{v}{c}.
+$$
+
+When $v$ is comparable to $c$ you need the relativistic Doppler formula,
+
+$$
+1 + z = \sqrt{\frac{1+\beta}{1-\beta}}, \qquad \beta = \frac{v}{c}.
+$$
+
+Edwin Hubble used Cepheid distances to a handful of galaxies and found that the farther the galaxy, the faster it recedes:
+
+$$
+v = H_0\, d .
+$$
+
+The constant $H_0$ is the **Hubble constant**, around $70\ \text{km s}^{-1}\,\text{Mpc}^{-1}$. Measurements by different methods land between roughly $67$ and $73$, and the mismatch is known as the Hubble tension, so always use the value a problem gives you. (Hubble's own first value was about $500$, mostly because of his calibration errors. The ladder matters!)
+
+Two numbers come straight from $H_0$:
+
+$$
+t_H = \frac{1}{H_0} \approx 14\ \text{Gyr}, \qquad d_H = \frac{c}{H_0} \approx 4.3\ \text{Gpc},
+$$
+
+the **Hubble time** and the **Hubble distance**. To get a time out of $H_0$ you have to convert the units: $1$ Mpc $= 3.086\times10^{19}$ km, so $70$ km/s/Mpc $= 2.27\times10^{-18}\ \text{s}^{-1}$.
+
+Hubble's law fails in two places:
+
+- **Nearby**, galaxies also move because of gravity. These *peculiar velocities* are a few hundred km/s, which swamps the Hubble velocity of $70$ km/s at $1$ Mpc. The Andromeda galaxy is at $0.78$ Mpc and approaching us at about $300$ km/s, when Hubble's law would predict recession at $55$ km/s. Use Hubble's law only for galaxies tens of Mpc or more away.
+- **Far away**, $v = cz$ is no longer accurate once $z$ gets near $0.1$, and the word "distance" itself splits into several meanings. We'll untangle this in lesson 7.2.
+
+## Worked examples
+
+### Example 1: parallax and its error
+
+**Problem.** Proxima Centauri has a parallax of $0.768''$. Find its distance. Separately, a distant star has $p = 1.00 \pm 0.03$ mas. What range of distances is allowed?
+
+**Solution.**
+
+$$
+d = \frac{1}{0.768} = 1.30\ \text{pc} = 4.25\ \text{ly}.
+$$
+
+For the second star, $d = 1/(1.00\times10^{-3}) = 1000$ pc. The extremes of $p$ are $0.97$ and $1.03$ mas, giving $1031$ pc and $971$ pc, so $d = 1000^{+31}_{-29}$ pc.
+
+### Example 2: main-sequence fitting with extinction
+
+**Problem.** In a cluster, stars with the Sun's colour ($M_V = 4.8$) appear at $V = 19.8$. Find the distance, first ignoring extinction and then with $A_V = 0.5$.
+
+**Solution.** Without extinction, $m - M = 15.0$, so $d = 10^{(15+5)/5} = 10^4$ pc $= 10$ kpc. With extinction the star's true apparent magnitude would have been $0.5$ brighter, so $m - M = 19.8 - 4.8 - 0.5 = 14.5$ and
+
+$$
+d = 10^{(14.5+5)/5} = 10^{3.9} = 7.9\ \text{kpc}.
+$$
+
+Ignoring the dust would have overestimated the distance by $26\%$.
+
+### Example 3: a Cepheid
+
+**Problem.** A classical Cepheid has $P = 30$ days and $V = 19.5$. Use $M_V = -2.43(\log P - 1) - 4.05$ to find its distance, ignoring extinction.
+
+**Solution.** $\log 30 = 1.477$, so $M_V = -2.43\times0.477 - 4.05 = -5.21$. Then $m - M = 19.5 + 5.21 = 24.71$ and
+
+$$
+d = 10^{(24.71+5)/5} = 8.7\times10^{5}\ \text{pc} \approx 0.87\ \text{Mpc}.
+$$
+
+### Example 4: a Type Ia supernova
+
+**Problem.** A Type Ia supernova peaks at $m = 18.5$. Find its distance and the recession speed that Hubble's law (with $H_0 = 70$) predicts.
+
+**Solution.** With $M = -19.3$, $m - M = 37.8$, so
+
+$$
+d = 10^{(37.8+5)/5} = 3.6\times10^{8}\ \text{pc} = 360\ \text{Mpc}.
+$$
+
+Hubble's law gives $v = 70\times363 = 2.5\times10^4$ km/s, which is $v/c = 0.085$. So $z \approx 0.085$: a measurement of the host galaxy's redshift would be a direct check of the calibration.
+
+### Example 5: from a redshift to a distance
+
+**Problem.** A galaxy has $z = 0.035$. Find its distance for $H_0 = 70$, and check how much the relativistic formula matters.
+
+**Solution.** $v = cz = 299\,792\times0.035 = 1.05\times10^{4}$ km/s, so $d = v/H_0 = 150$ Mpc. (With $H_0 = 73$ you'd get $144$ Mpc, which is why the value matters.)
+
+The relativistic formula gives $\beta = \dfrac{(1+z)^2 - 1}{(1+z)^2+1} = 0.0344$, so $v = 1.03\times10^4$ km/s: only $2\%$ lower. At small $z$ the simple formula is fine.
+
+## Common mistakes
+
+- **Getting the sign of the distance modulus backwards.** For $d > 10$ pc, $m > M$ and $m - M$ is positive.
+- **Ignoring extinction** when a problem gives it, or applying it with the wrong sign. Dust makes things look *fainter*, so subtract $A$ from $m$ to get the true distance modulus.
+- **Averaging distances instead of parallaxes**, which biases the answer high.
+- **Taking $p$ to be the whole shift between January and July.** The parallax angle is half of it.
+- **Using Hubble's law for nearby galaxies** where peculiar velocities dominate, or $v = cz$ at large $z$.
+- **Leaving $H_0$ in km/s/Mpc** when you need a time. Convert to $\text{s}^{-1}$ first.
+- **Using the Type II Cepheid relation for a Type I Cepheid**, or vice versa.
+
+## Practice problems
+
+1. A star has a parallax of $0.0125''$. How far is it, in pc and in ly?
+2. Gaia measures a parallax with an uncertainty of $0.03$ mas. At what distance does the fractional error reach $10\%$?
+3. A star has $m = 8.2$ and $M = +1.2$. Find its distance.
+4. A Cepheid has $P = 10$ days and $V = 22.0$. Use the relation in the lesson to find its distance, ignoring extinction.
+5. A Type Ia supernova peaks at $V = 22.0$. What distance does its distance modulus give? Then compare $H_0 d$ with $c$ and say what this tells you about using $v = H_0 d$ here.
+6. The $\text{H}\alpha$ line ($656.3$ nm) of a galaxy is observed at $662.9$ nm. Find $z$, the recession speed and the distance for $H_0 = 70$.
+7. A galaxy recedes with $\beta = 0.5$. What is its redshift? What would the non-relativistic formula give?
+8. Convert $H_0 = 70\ \text{km s}^{-1}\,\text{Mpc}^{-1}$ to $\text{s}^{-1}$ and find the Hubble time in Gyr.
+
+## Answers
+
+1. $d = 1/0.0125 = 80$ pc $= 261$ ly.
+2. $\sigma_p/p = 0.1$ gives $p = 0.3$ mas, so $d = 3.3$ kpc.
+3. $m - M = 7.0$, so $d = 10^{(7+5)/5} = 10^{2.4} = 251$ pc.
+4. $M_V = -4.05$, so $m - M = 26.05$ and $d = 10^{31.05/5} = 1.6\times10^6$ pc $= 1.6$ Mpc.
+5. $m - M = 41.3$ gives $d = 10^{9.26} = 1.8\times10^9$ pc $= 1.8$ Gpc. Then $H_0 d = 1.3\times10^5$ km/s $\approx 0.42c$. That's too large for the simple formula, so $v = H_0 d$ and $v = cz$ aren't valid here, and the "distance" from the modulus (the luminosity distance) needs the ideas of lesson 7.2.
+6. $z = (662.9-656.3)/656.3 = 0.0101$, $v = cz = 3.0\times10^3$ km/s, and $d = 3015/70 = 43$ Mpc.
+7. $1 + z = \sqrt{1.5/0.5} = \sqrt 3$, so $z = 0.73$. The non-relativistic formula gives $z = 0.5$.
+8. $H_0 = 70/(3.086\times10^{19}) = 2.27\times10^{-18}\ \text{s}^{-1}$, so $1/H_0 = 4.41\times10^{17}$ s $= 14.0$ Gyr.
+
+## Past-year problems
+
+These are real exam problems, so they read differently from the ones above: more words, fewer hints. The points come from the original papers, which gives you a feel for difficulty. Try each one cold before you open the solution. The PDFs are hosted on olimpicos.net, and the originals live on the USAAAO and IOAA sites.
+
+- **USAAAO 2023 NAC, Short Question 2, "The Large Magellanic Cloud"** (10 points). Given the LMC's redshift of 8.75×10⁻⁴, find its radial velocity and its Hubble-law distance, then say whether Hubble's law is a reasonable method for the LMC. [Problem](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_Q1-9.pdf) · [Solution](https://olimpicos.net/files/usaaao/USAAAO_2023_Championship_S1-9.pdf)
+- **IOAA 2018, Theory Problem 2, "Distance"** (10 points). Four students estimate the distance to a cluster from noisy parallaxes by averaging distances, averaging parallaxes, or taking medians of each. Decide which estimates are biased and give the correct relations. [Problem](https://olimpicos.net/files/ioaa/IOAA_2018_Q1-11.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2018_S1-11.pdf)
+- **IOAA 2016, Theory Problem 6, "Cepheid Pulsations"** (20 points). For the Cepheid β Doradus, use its magnitude range, the shift of its spectral peak and the speed of its surface to find its two radii and then its distance. [Problem](https://olimpicos.net/files/ioaa/IOAA_2016_Q1-12.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2016_S1-12.pdf)
+- **IOAA 2008, Theory Part 1, Problem 12** (20 points). A Type Ia supernova with a peak luminosity of 5.8×10⁹ solar luminosities appears 1.6×10⁻⁷ times as bright as Vega. Find the distance to its host galaxy, and the Hubble time. [Problem](https://olimpicos.net/files/ioaa/IOAA_2008_Q1-15.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2008_S1-15.pdf)
+- **IOAA 2019, Theory Problem 13, "Distance to the Coma galaxy cluster"** (40 points). Use the mean radial velocity of 20 member galaxies to get the cluster's distance and physical size. The later parts use the virial theorem to estimate its mass. [Problem](https://olimpicos.net/files/ioaa/IOAA_2019_Q1-14.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2019_S1-14.pdf)
+- **IOAA 2016, Data Analysis Problem 3, "Type IA Supernovae"** (50 points). Rescale three supernova light curves to a common shape, calibrate the link between stretch and peak magnitude, and use the third supernova to estimate the Hubble constant and the Hubble time. [Problem](https://olimpicos.net/files/ioaa/IOAA_2016_Q13-15.pdf) · [Solution](https://olimpicos.net/files/ioaa/IOAA_2016_S13-15.pdf)
+
+## Summary
+
+- **Parallax:** $d\,[\text{pc}] = 1/p\,['']$ and $\sigma_d/d = \sigma_p/p$. Average parallaxes, not distances.
+- **Distance modulus:** $m - M = 5\log d - 5 + A$, so $d = 10^{(m-M+5)/5}$ pc. It's positive beyond $10$ pc, and extinction makes things look farther.
+- **Main-sequence fitting** reads $m - M$ from the vertical shift between a cluster's main sequence and the calibrated one.
+- **Standard candles:** Cepheids ($M_V$ from the period), RR Lyrae ($M_V \approx +0.6$), Type Ia supernovae ($M_V \approx -19.3$) and Tully–Fisher. Each rung is calibrated by the one below.
+- **Redshift and Hubble's law:** $z = \Delta\lambda/\lambda_e \approx v/c$ for small $v$, relativistic $1+z = \sqrt{(1+\beta)/(1-\beta)}$, and $v = H_0 d$ with $H_0 \approx 70$ km/s/Mpc, valid only beyond tens of Mpc and for $z \ll 1$.
+
+**Next:** lesson 7.2 explains what a redshift really is. The galaxies aren't flying through space, space itself is stretching, and that changes wavelengths, densities, temperatures and even what we mean by distance.
